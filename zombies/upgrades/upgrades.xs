@@ -268,12 +268,12 @@ void addEconomicGuildCommands(){
                     }
                 );
         addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 1, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Movement Speed for self",
-                    "+5% Movement Speed for self",
+                    "+2% Movement Speed for self",
+                    "+2% Movement Speed for self",
                     "resources\\in_game\\stat_speed.png",
                     [](int unitId = -1) -> void {
-                        applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectSpeed, 1.05, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 2.0);
+                        applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectSpeed, 1.02, cXSRelativityPercent);
+                        increaseCommandCost(unitId, 1.0);
                     }
                 );
         addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 2, pow(humanBaseGoldCost, 1), "Gold",

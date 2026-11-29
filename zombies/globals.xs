@@ -53,7 +53,7 @@ const float humanBaseGoldCost = 2.0;
 const float g_alphaSensitivity = 2.5; // Responsiveness weight for zombie performance adjustments
 const float g_exponentK = 0.7; // Sub-linear team size exponent
 
-const float g_baseT1ZombieHP = 300.0;
+const float g_baseT1ZombieHP = 200.0;
 const float g_baseT1ZombieAttack = 10.0;
 const float g_baseT1ZombieHackArmor = 0.35;
 const float g_baseT1ZombiePierceArmor = 0.40;
@@ -189,7 +189,7 @@ void initializeGlobals(){
     g_zombieT3Trainables.add(createTrainableUnitData(cUnitTypeQuinametzin, pow(zombieBaseGoldCost, 8)));
 
     // g_zombieT4Trainables.add(createTrainableUnitData(cUnitTypeQiongQi, pow(zombieBaseGoldCost, 3)));
-    g_zombieT4Trainables.add(createTrainableUnitData(cUnitTypeOnmoraki, pow(zombieBaseGoldCost, 5)));
+    g_zombieT4Trainables.add(createTrainableUnitData(cUnitTypeOnmoraki, pow(zombieBaseGoldCost, 6)));
     g_zombieT4Trainables.add(createTrainableUnitData(cUnitTypePolyphemus, pow(zombieBaseGoldCost, 6)));
     g_zombieT4Trainables.add(createTrainableUnitData(cUnitTypeNidhogg, pow(zombieBaseGoldCost, 7)));
     g_zombieT4Trainables.add(createTrainableUnitData(cUnitTypeMictlantecuhtli, pow(zombieBaseGoldCost, 7)));
