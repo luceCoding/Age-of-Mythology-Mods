@@ -108,6 +108,19 @@ void initializeHumans(){
         return;
     }
 
+    for (int i = 0; i < g_humanSpawnPoints.size(); i++) {
+        selectSingle(g_humanSpawnPoints[i]);
+        if (trUnitAlive() == false) {
+            g_humanSpawnPoints[i] = g_humanSpawnPoints[g_humanSpawnPoints.size() - 1];
+            g_humanSpawnPoints.removeIndex(g_humanSpawnPoints.size() - 1);
+            i--;
+        }
+    }
+    if (g_humanSpawnPoints.size() == 0) {
+        errorLog("Cannot spawn the human players: no living human spawn points are available.");
+        return;
+    }
+
     for (int p = 1; p < cNumberPlayers; p++) {
         if (g_finalTeams[p] != 1 || kbPlayerIsHuman(p) == false) {
             continue;

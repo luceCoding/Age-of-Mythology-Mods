@@ -11,7 +11,9 @@ int addCommandWrapper(int p = 1, int targetProtoType = -1, int row = 0, int col 
                     string resource = "", string name = "", string description = "", string icon = "", 
                     void(int) event = [](int unitId = -1) -> void {}) {
                         int plantType = addCommand(p, targetProtoType, row, col, initialCost, resource, name, description, icon, event);
+                        trProtoUnitMovementType(kbProtoUnitGetName(plantType), p, "Water");
                         g_unitTypeToCostHashMap.put(getCommadCostKey(p, plantType), initialCost);
+                        setupForCommands(targetProtoType, plantType, p);
                         return plantType;
                     }
 

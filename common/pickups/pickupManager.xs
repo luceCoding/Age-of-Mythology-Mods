@@ -72,7 +72,7 @@ class PickupManager {
         for (int i = 0; i < m_pickerSize; i++) {
             int pickerId = m_pickerUnitIDs[i];
             selectSingle(pickerId);
-            if (trUnitDead() == true) {
+            if (trUnitAlive() == false) {
                 removePicker(i);
                 i--;
                 continue;
@@ -85,7 +85,7 @@ class PickupManager {
             for (int j = 0; j < m_pickupSize; j++) {
                 int pickupId = m_pickupUnitIDs[j];
                 selectSingle(pickupId);
-                if (trUnitDead() == true) {
+                if (trUnitAlive() == false) {
                     removePickup(j);
                     j--;
                     continue;

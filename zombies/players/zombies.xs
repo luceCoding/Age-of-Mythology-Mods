@@ -4,7 +4,10 @@ int countLivingHumanPlayers(){
     for (int i = 0; i < g_humanUnitIDs.size(); i++){
         int unitId = g_humanUnitIDs[i];
         selectSingle(unitId);
-        if (trUnitDead()){
+        if (trUnitAlive() == false){
+            g_humanUnitIDs[i] = g_humanUnitIDs[g_humanUnitIDs.size() - 1];
+            g_humanUnitIDs.removeIndex(g_humanUnitIDs.size() - 1);
+            i--;
             continue;
         }
         int p = kbUnitGetPlayerID(unitId);
@@ -285,17 +288,18 @@ void onNightStartZombies(){
 
 // Returns a random living human unit, or -1 if none (dead ones are pruned).
 int getRandomLivingHumanPlayer(){
-    if (g_humanUnitIDs.size() == 0) {
-        return -1;
+    while (g_humanUnitIDs.size() > 0) {
+        int rdmIdx = xsRandInt(0, g_humanUnitIDs.size() - 1);
+        int humanID = g_humanUnitIDs[rdmIdx];
+        selectSingle(humanID);
+        if (trUnitAlive() == false){
+            g_humanUnitIDs[rdmIdx] = g_humanUnitIDs[g_humanUnitIDs.size() - 1];
+            g_humanUnitIDs.removeIndex(g_humanUnitIDs.size() - 1);
+            continue;
+        }
+        return kbUnitGetPlayerID(humanID);
     }
-    int rdmIdx = xsRandInt(0, g_humanUnitIDs.size() - 1);
-    int humanID = g_humanUnitIDs[rdmIdx];
-    selectSingle(humanID);
-    if (trUnitDead()){
-        g_humanUnitIDs[rdmIdx] = g_humanUnitIDs[g_humanUnitIDs.size() - 1];
-        return -1;
-    }
-    return kbUnitGetPlayerID(humanID);
+    return -1;
 }
 
 int getRandomAliveBuilding(){

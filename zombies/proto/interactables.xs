@@ -1,6 +1,13 @@
 void processHumanInteractables(){
     for (int i = 0; i < g_humanInteractableObjects.size(); i++){
         int interactableId = g_humanInteractableObjects[i];
+        selectSingle(interactableId);
+        if (trUnitAlive() == false) {
+            g_humanInteractableObjects[i] = g_humanInteractableObjects[g_humanInteractableObjects.size() - 1];
+            g_humanInteractableObjects.removeIndex(g_humanInteractableObjects.size() - 1);
+            i--;
+            continue;
+        }
         int numberContained = kbUnitGetNumberContained(interactableId);
         int owner = kbUnitGetPlayerID(interactableId);
         if (numberContained > 0 && owner == cHumanAIPlayer) {
@@ -24,6 +31,13 @@ void processHumanInteractables(){
 void processTreasureChests(){
     for (int i = 0; i < g_treasureChestObjects.size(); i++){
         int interactableId = g_treasureChestObjects[i];
+        selectSingle(interactableId);
+        if (trUnitAlive() == false) {
+            g_treasureChestObjects[i] = g_treasureChestObjects[g_treasureChestObjects.size() - 1];
+            g_treasureChestObjects.removeIndex(g_treasureChestObjects.size() - 1);
+            i--;
+            continue;
+        }
         int numberContained = kbUnitGetNumberContained(interactableId);
         if (numberContained > 0) {
             selectSingle(interactableId);
@@ -48,7 +62,8 @@ void processTreasureChests(){
                 });
                 return false;
             });
-            g_treasureChestObjects.removeIndex(i);
+            g_treasureChestObjects[i] = g_treasureChestObjects[g_treasureChestObjects.size() - 1];
+            g_treasureChestObjects.removeIndex(g_treasureChestObjects.size() - 1);
             break;
         }
     }

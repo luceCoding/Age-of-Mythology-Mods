@@ -2,6 +2,13 @@ void spawnBossTileUnits() {
     if (g_dayNumber <= 1) return; // Skip the first day
     for (int i = 0; i < g_bossTileIds.size(); i++) {
         int unitId = g_bossTileIds[i];
+        selectSingle(unitId);
+        if (trUnitAlive() == false) {
+            g_bossTileIds[i] = g_bossTileIds[g_bossTileIds.size() - 1];
+            g_bossTileIds.removeIndex(g_bossTileIds.size() - 1);
+            i--;
+            continue;
+        }
         vector position = kbUnitGetTruePosition(unitId);
         bool bossNearby = false;
         for (int t = 0; t < g_bossTileUnitTypes.size(); t++) {
