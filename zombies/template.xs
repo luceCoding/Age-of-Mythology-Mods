@@ -9,6 +9,8 @@ const int configMapBaseHeight = 4;
 
 void generate()
 {
+    // common/shuffle.xs
+
     // zombies/upgrades/godPowerData.xs
     // zombies/upgrades/trainableUnitData.xs
     // common/math.xs

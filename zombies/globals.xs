@@ -2,6 +2,8 @@ const int configMapTileX = 159;
 const int configMapTileZ = 159;
 const int configMapBaseHeight = 4;
 
+int roundRobinIndex = 0;
+
 const int cHumanAIPlayer = cNumberPlayers;
 
 const int cDefaultcUnitTypeWall = cUnitTypeWallConnector;
@@ -12,7 +14,7 @@ const int cDefaultcUnitTypeGate2 = cUnitTypeWallGate;
 const int cStartingWood = 50;
 const int cStartingGold = 10;
 const int cGaiaBaseGateHealth = 1000;
-const int cGaiaBaseWallHealth = 3000;
+const int cGaiaBaseWallHealth = 4000;
 const int cBaseJailWallHealth = 100000;
 const float cBaseHumanLOS = 10.0;
 const float cHumanWallHealthMultiplier = 2.0;
@@ -99,13 +101,18 @@ int[] g_bossTileIds = default;
 int[] g_bossTileUnitTypes = default;
 
 void initializeGlobals(){
+
     // Lowest weight for first interactable, higher for later ones to make them rarer
+    g_humanInteractableTypes.add(cUnitTypeArmory);
+    g_humanInteractableTypes.add(cUnitTypeSiegeWorks);
+    g_humanInteractableTypes.add(cUnitTypeEconomicGuild);
     g_humanInteractableTypes.add(cUnitTypeLighthouse);
     g_humanInteractableTypes.add(cUnitTypeToriiGate);
     g_humanInteractableTypes.add(cUnitTypeTemple);
     g_humanInteractableTypes.add(cUnitTypeArmory);
     g_humanInteractableTypes.add(cUnitTypeSiegeWorks);
     g_humanInteractableTypes.add(cUnitTypeEconomicGuild);
+    IntFisherYatesShuffle(g_humanInteractableTypes);
 
     g_humanUnitTypes.add(cUnitTypeVillagerAtlanteanHero);
 

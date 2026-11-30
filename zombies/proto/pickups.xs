@@ -2,7 +2,7 @@ void handlePickup(int pickupId = -1, int pickerId = -1){
     int picker = kbUnitGetPlayerID(pickerId);
     int pickupType = kbUnitGetProtoUnitID(pickupId);
     if (pickupType == cUnitTypeGoldPile) {
-        trPlayerGrantResources(picker, "Gold", xsRandInt(1, cNumberPlayers));
+        trPlayerGrantResources(picker, "Gold", xsRandInt(cNumberPlayers, cNumberPlayers * 2));
     } else if (pickupType == cUnitTypeWoodPileLarge) {
         trPlayerGrantResources(picker, "Wood", xsRandInt(10, 10+cNumberPlayers));
     }

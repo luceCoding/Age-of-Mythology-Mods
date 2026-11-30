@@ -343,6 +343,14 @@ void preModifyPlayerData(){
         );
     }
 
+    g_OnCreationListener.register(cHumanAIPlayer, cUnitTypeCinematicBlockEndPoint, true, [](int unitId = -1) -> void {
+            int interactableType = g_humanInteractableTypes[roundRobinIndex % g_humanInteractableTypes.size()];
+            roundRobinIndex = (roundRobinIndex + 1) % g_humanInteractableTypes.size();
+            vector v = kbUnitGetTruePosition(unitId);
+            trUnitCreate(kbProtoUnitGetName(interactableType), v.x, v.y, v.z, xsRandFloat(0, 359), cHumanAIPlayer, true);
+        }
+    );
+
     trPlayerSetCiv(cHumanAIPlayer, "Zeus");
     trProtoUnitSetFlag(cHumanAIPlayer, kbProtoUnitGetName(cUnitTypeOsirisPieceBox), "HasLOS", false);
     trProtoUnitSetFlag(cHumanAIPlayer, kbProtoUnitGetName(cUnitTypeOsirisPieceBox), "Repairable", false);

@@ -1,10 +1,10 @@
 const int cOpenTileWeight = 128;
 const int cSingleWallTileWeight = 256;
-const int ctBoneWallTileWeight = 32;
 const int cCornerWeight = 64;
-const int cLargeOpenTileWeight = 16;
+const int ctBoneWallTileWeight = 32;
 const int cCrossTileWeight = 32;
-const int cInteractableWeightMultiplier = 2;
+const int cLargeOpenTileWeight = 16;
+const int cInteractableWeight = 48;
 
 Tile[] createDungeonDefaultTileTypes() {
     Tile[] tileTypes = new Tile(0);
@@ -173,27 +173,24 @@ Tile[] createDungeonDefaultTileTypes() {
     }
 
     {
-        for (int i = 0; i < g_humanInteractableTypes.size(); i = i + 1) {
-            int interactableType = g_humanInteractableTypes[i];
-            Tile interactableTile;
-            interactableTile.setUnits(
-                -1, -1, -1,
-                -1, interactableType, -1,
-                -1, -1, -1);
-            interactableTile.setPassability(
-                true, true, true,
-                true, false, true,
-                true, true, true);
-            interactableTile.setSocketsAndWeight(
-                cSocketInteractable, cSocketInteractable,
-                cSocketInteractable, cSocketInteractable, (i + 1) * cInteractableWeightMultiplier);
-            interactableTile.setPlayerUnit(4, cHumanAIPlayer);
-            tileTypes.add(interactableTile);
-            for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
-                Tile rotatedTile = rotateMapTileClockwise(interactableTile);
-                tileTypes.add(rotatedTile);
-                interactableTile = rotatedTile;
-            }
+        Tile interactableTile;
+        interactableTile.setUnits(
+            -1, -1, -1,
+            -1, cUnitTypeCinematicBlockEndPoint, -1,
+            -1, -1, -1);
+        interactableTile.setPassability(
+            true, true, true,
+            true, false, true,
+            true, true, true);
+        interactableTile.setSocketsAndWeight(
+            cSocketInteractable, cSocketInteractable,
+            cSocketInteractable, cSocketInteractable, cInteractableWeight);
+        interactableTile.setPlayerUnit(4, cHumanAIPlayer);
+        tileTypes.add(interactableTile);
+        for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
+            Tile rotatedTile = rotateMapTileClockwise(interactableTile);
+            tileTypes.add(rotatedTile);
+            interactableTile = rotatedTile;
         }
     }
 
