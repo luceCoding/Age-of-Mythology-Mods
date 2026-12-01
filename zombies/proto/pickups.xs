@@ -2,7 +2,7 @@ void handlePickup(int pickupId = -1, int pickerId = -1){
     int picker = kbUnitGetPlayerID(pickerId);
     int pickupType = kbUnitGetProtoUnitID(pickupId);
     if (pickupType == cUnitTypeGoldPile) {
-        trPlayerGrantResources(picker, "Gold", xsRandInt(cNumberPlayers, cNumberPlayers * 2));
+        trPlayerGrantResources(picker, "Gold", xsRandInt(1, cNumberPlayers * 2));
     } else if (pickupType == cUnitTypeWoodPileLarge) {
         trPlayerGrantResources(picker, "Wood", xsRandInt(10, 10+cNumberPlayers));
     }
@@ -45,7 +45,10 @@ void setPickups(){
     );
 
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeSpiderEgg), 0, kbProtoUnitGetName(cUnitTypeCinematicBlockWaypoint), 0, 1.0, cXSRelativityAssign, -1, -1);
+    trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeHadesShade), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeMinion), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
+    trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeLargeScorpion), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
+    trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeSerpent), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeObsidianShard), 0, kbProtoUnitGetName(cUnitTypeRelic), 0, 1.0, cXSRelativityAssign, -1, -1);
 
     for (int i = 0; i < g_bossTileUnitTypes.size(); i++){

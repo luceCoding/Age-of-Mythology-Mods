@@ -1,6 +1,19 @@
 int COMMAND_TYPE = cUnitTypeLegendHero;
 string COMMAND_TYPE_NAME = "LegendHero";
 
+void configureCommand(int p = 1, int targetProtoType = -1, int plantType = -1, int row = 0, int col = 0,
+                      float cost = 0.0, string resource = "", string name = "", string description = "", string icon = "") {
+    string plantName = kbProtoUnitGetName(plantType);
+    trProtoUnitChangeName(plantName, p, name, description, description);
+    trProtoUnitSetIcon(plantName, p, icon);
+    trProtounitAddTrain(kbProtoUnitGetName(targetProtoType), p, plantName, row, col);
+    trModifyProtounitResource(plantName, "Food", p, cXSPUResourceEffectCost, 0, cXSRelativityAssign);
+    trModifyProtounitResource(plantName, "Wood", p, cXSPUResourceEffectCost, 0, cXSRelativityAssign);
+    trModifyProtounitResource(plantName, "Gold", p, cXSPUResourceEffectCost, 0, cXSRelativityAssign);
+    trModifyProtounitResource(plantName, "Favor", p, cXSPUResourceEffectCost, 0, cXSRelativityAssign);
+    trModifyProtounitResource(plantName, resource, p, cXSPUResourceEffectCost, cost, cXSRelativityAssign);
+}
+
 // Allocates a plant for the command, registers it, and returns the plant type used.
 int addCommand(int p = 1, int targetProtoType = -1, int row = 0, int col = 0,
                     float initialCost = 0.0,
@@ -32,14 +45,7 @@ int addCommand(int p = 1, int targetProtoType = -1, int row = 0, int col = 0,
     trUnforbidProtounit(p, plantName);
     trModifyProtounitData(plantName, p, cXSProtoEffectTrainPoints, 0.01, cXSRelativityAssign);
     trProtoUnitSetUnitType(p, plantName, COMMAND_TYPE_NAME, true);
-    trProtoUnitChangeName(plantName, p, name, description, description);
-    trProtoUnitSetIcon(plantName, p, icon);
-    trProtounitAddTrain(kbProtoUnitGetName(targetProtoType), p, plantName, row, col);
-    trModifyProtounitResource(plantName, "Food", p, cXSPUResourceEffectCost, 0, cXSRelativityAssign);
-    trModifyProtounitResource(plantName, "Wood", p, cXSPUResourceEffectCost, 0, cXSRelativityAssign);
-    trModifyProtounitResource(plantName, "Gold", p, cXSPUResourceEffectCost, 0, cXSRelativityAssign);
-    trModifyProtounitResource(plantName, "Favor", p, cXSPUResourceEffectCost, 0, cXSRelativityAssign);
-    trModifyProtounitResource(plantName, resource, p, cXSPUResourceEffectCost, initialCost, cXSRelativityAssign);
+    configureCommand(p, targetProtoType, plantType, row, col, initialCost, resource, name, description, icon);
     trModifyProtounitData(plantName, p, cXSProtoEffectBuildLimit, 1, cXSRelativityAssign);
     return plantType;
 }

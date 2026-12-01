@@ -70,6 +70,9 @@ void generate()
 
     // zombies/skills/skills.xs
 
+    // common/commands/skillTreeFactory.xs
+
+    // zombies/upgrades/heros.xs
     // zombies/players/humans.xs
     // zombies/players/zombies.xs
     // zombies/players/balance.xs

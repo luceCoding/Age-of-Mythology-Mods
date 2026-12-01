@@ -8,7 +8,7 @@ int getCommadCostKey(int p = 1, int protoId = -1) {
 
 int addCommandWrapper(int p = 1, int targetProtoType = -1, int row = 0, int col = 0,
                     float initialCost = 0.0,
-                    string resource = "", string name = "", string description = "", string icon = "", 
+                    string resource = "", string name = "", string description = "", string icon = "",
                     void(int) event = [](int unitId = -1) -> void {}) {
                         int plantType = addCommand(p, targetProtoType, row, col, initialCost, resource, name, description, icon, event);
                         trProtoUnitMovementType(kbProtoUnitGetName(plantType), p, "Water");
@@ -60,6 +60,16 @@ void applyDataUpgradeToAllHumanTypes(int unitId = -1, int puField = cXSProtoEffe
     }
 }
 
+void applyActionDataUpgradeToAllHumanTypes(int unitId = -1, int puField = cXSActionEffectRange, float delta = 1.0, int relativity = cXSRelativityAbsolute) {
+    int p = kbUnitGetPlayerID(unitId);
+    for (int i = 0; i < g_humanUnitTypes.size(); i++) {
+        int unitType = g_humanUnitTypes[i];
+        trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, puField, delta, relativity);
+        trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, puField, delta, relativity);
+        trModifyProtounitAction(kbProtoUnitGetName(unitType), "LightningAttack", p, puField, delta, relativity);
+    }
+}
+
 void addArmoryCommands(){
     for (int p = 1; p <= cNumberPlayers; p++) {
         addCommandWrapper(p, cUnitTypeArmory, 0, 0, pow(humanBaseGoldCost, 1), "Gold",
@@ -84,12 +94,12 @@ void addArmoryCommands(){
                     }
                 );
         addCommandWrapper(p, cUnitTypeArmory, 0, 2, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Range for All Buildings",
-                    "+5% Range for All Buildings",
+                    "+2% Range for All Buildings",
+                    "+2% Range for All Buildings",
                     "resources\\in_game\\stat_range.png",
                     [](int unitId = -1) -> void {
-                        applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectRange, 1.05, cXSRelativityPercent);
-                        applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectLOS, 1.05, cXSRelativityPercent);
+                        applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectRange, 1.02, cXSRelativityPercent);
+                        applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectLOS, 1.02, cXSRelativityPercent);
                         increaseCommandCost(unitId, 2.0);
                     }
                 );
@@ -261,6 +271,27 @@ void addSiegeCommands() {
 void addEconomicGuildCommands(){
     for (int p = 1; p <= cNumberPlayers; p++) {
         addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 0, pow(humanBaseGoldCost, 1), "Gold",
+                    "+5% Attack Damage for self",
+                    "+5% Attack Damage for self",
+                    "resources\\shared\\static_color\\technologies\\bronze_weapons_icon.png",
+                    [](int unitId = -1) -> void {
+                        applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectDamageHack, 1.05, cXSRelativityPercent);
+                        applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectDamagePierce, 1.05, cXSRelativityPercent);
+                        applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectDamageCrush, 1.05, cXSRelativityPercent);
+                        applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectDamageDivine, 1.05, cXSRelativityPercent);
+                        increaseCommandCost(unitId, 1.0);
+                    }
+                );
+        addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 1, pow(humanBaseGoldCost, 1), "Gold",
+                    "+2% Rate of Fire for self",
+                    "+2% Rate of Fire for self",
+                    "resources\\in_game\\stat_rof.png",
+                    [](int unitId = -1) -> void {
+                        applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectROF, 0.98, cXSRelativityPercent);
+                        increaseCommandCost(unitId, 1.0);
+                    }
+                );
+        addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 2, pow(humanBaseGoldCost, 1), "Gold",
                     "+5% Build Speed for self",
                     "+5% Build Speed for self",
                     "resources\\shared/hud\\command\\military_camp_build_right_icon.png",
@@ -269,21 +300,12 @@ void addEconomicGuildCommands(){
                         increaseCommandCost(unitId, 1.0);
                     }
                 );
-        addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 1, pow(humanBaseGoldCost, 1), "Gold",
+        addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 3, pow(humanBaseGoldCost, 1), "Gold",
                     "+2% Movement Speed for self",
                     "+2% Movement Speed for self",
                     "resources\\in_game\\stat_speed.png",
                     [](int unitId = -1) -> void {
                         applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectSpeed, 1.02, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 2, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Health for self",
-                    "+5% Health for self",
-                    "resources\\in_game\\stat_hp.png",
-                    [](int unitId = -1) -> void {
-                        applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectHitpoints, 1.05, cXSRelativityPercent);
                         increaseCommandCost(unitId, 1.0);
                     }
                 );
@@ -311,6 +333,15 @@ void addEconomicGuildCommands(){
                     "resources\\in_game\\stat_crush_armor.png",
                     [](int unitId = -1) -> void {
                         applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectArmorCrush, 1.05, cXSRelativityPercent);
+                        increaseCommandCost(unitId, 1.0);
+                    }
+                );
+        addCommandWrapper(p, cUnitTypeEconomicGuild, 1, 3, pow(humanBaseGoldCost, 1), "Gold",
+                    "+5% Health for self",
+                    "+5% Health for self",
+                    "resources\\in_game\\stat_hp.png",
+                    [](int unitId = -1) -> void {
+                        applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectHitpoints, 1.05, cXSRelativityPercent);
                         increaseCommandCost(unitId, 1.0);
                     }
                 );
@@ -446,5 +477,4 @@ void addAllCommands() {
     addSiegeCommands();
     addEconomicGuildCommands();
     addTempleCommands();
-    //addWellOfUrdCommands();
 }

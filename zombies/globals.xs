@@ -100,9 +100,17 @@ GodPowerData[] g_zombieT4GodPowers = default;
 int[] g_bossTileIds = default;
 int[] g_bossTileUnitTypes = default;
 
+int[] g_playerIds = default;
+int[] g_playerCurrentHeroType = default;
+int[] g_playerCurrentHeroIndex = default;
+const float cBaseHeroCost = 25.0;
+
 void initializeGlobals(){
 
-    // Lowest weight for first interactable, higher for later ones to make them rarer
+    g_playerIds = new int(cNumberPlayersPlusNature, -1);
+    g_playerCurrentHeroType = new int(cNumberPlayersPlusNature, cUnitTypeOracleHero);
+    g_playerCurrentHeroIndex = new int(cNumberPlayersPlusNature, 1);
+
     g_humanInteractableTypes.add(cUnitTypeArmory);
     g_humanInteractableTypes.add(cUnitTypeSiegeWorks);
     g_humanInteractableTypes.add(cUnitTypeEconomicGuild);
@@ -115,6 +123,21 @@ void initializeGlobals(){
     IntFisherYatesShuffle(g_humanInteractableTypes);
 
     g_humanUnitTypes.add(cUnitTypeVillagerAtlanteanHero);
+    g_humanUnitTypes.add(cUnitTypeOracleHero);
+    g_humanUnitTypes.add(cUnitTypeFanaticHero);
+    g_humanUnitTypes.add(cUnitTypeArcusHero);
+    g_humanUnitTypes.add(cUnitTypeAchilles);
+    g_humanUnitTypes.add(cUnitTypeHeracles);
+    g_humanUnitTypes.add(cUnitTypeHippolyta);
+    g_humanUnitTypes.add(cUnitTypeTeixiptlaQuetz);
+    g_humanUnitTypes.add(cUnitTypeIztaccihuatl);
+    g_humanUnitTypes.add(cUnitTypeBellerophon);
+    g_humanUnitTypes.add(cUnitTypeMidas);
+    g_humanUnitTypes.add(cUnitTypePerseus);
+    g_humanUnitTypes.add(cUnitTypeLiJing);
+    g_humanUnitTypes.add(cUnitTypeOdysseusSPC);
+    g_humanUnitTypes.add(cUnitTypeCirce);
+    g_humanUnitTypes.add(cUnitTypeYasuko);
 
     g_zombieOverlordUnitTypes.add(cUnitTypeSetna);
 
@@ -131,6 +154,11 @@ void initializeGlobals(){
     g_placeHolderUnitTypes.add(cUnitTypeHadesShade);
     g_placeHolderUnitTypes.add(cUnitTypeCanopicJars);
     g_placeHolderUnitTypes.add(cUnitTypeOsirisPieceBox);
+    g_placeHolderUnitTypes.add(cUnitTypeLargeScorpion);
+    g_placeHolderUnitTypes.add(cUnitTypeSerpent);
+    g_placeHolderUnitTypes.add(cUnitTypeBuildingRubble1x1);
+    g_placeHolderUnitTypes.add(cUnitTypeBuildingRubble2x2);
+    g_placeHolderUnitTypes.add(cUnitTypeRunestone);
 
     g_lootDrops.add(cUnitTypeGoldPile);
     g_lootDrops.add(cUnitTypeGoldPile);

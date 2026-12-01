@@ -26,6 +26,15 @@ class PlantAllocator {
         return cUnitTypePlantGreekBush + slot;
     }
 
+    void setTarget(int p = 1, int plantType = -1, int targetProtoType = -1) {
+        int slot = plantType - cUnitTypePlantGreekBush;
+        if (p < 0 || p > cNumberPlayers || slot < 0 || slot >= m_counts[p]) {
+            errorLog("Cannot update command plant target for player " + p);
+            return;
+        }
+        m_targets[p * m_maxPlants + slot] = targetProtoType;
+    }
+
     // Removes the listeners and train slots of every plant allocated to this player and frees them.
     void releaseAll(int p = 1) {
         ensureInitialised();

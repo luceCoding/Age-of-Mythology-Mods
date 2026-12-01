@@ -140,7 +140,6 @@ void preModifyPlayerData(){
         trTechRemove(p, kbProtoUnitGetName(cUnitTypeSentryTower), cTechGuardTower);
         trTechRemove(p, kbProtoUnitGetName(cUnitTypeSentryTower), cTechTemiminaloyanTrials);
 
-
         trPlayerAllowBonusUnitSpawning(p, false);
         trPlayerEnableCombatXP(p, false);
         trPlayerAllowShades(p, false);
@@ -186,26 +185,14 @@ void preModifyPlayerData(){
 
         for (int i = 0; i < g_humanUnitTypes.size(); i++){
             int unitType = g_humanUnitTypes[i];
-            trProtoUnitActionSetEnabled(kbProtoUnitGetName(unitType), p, "Pickup", true);
-            trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectLOS, cBaseHumanLOS, cXSRelativityAssign);
-            trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectHitpoints, 2.0, cXSRelativityPercent);
+            if (unitType == cUnitTypeVillagerAtlanteanHero){
 
-            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeSmokeTrap), 0, 0);
-            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeSpikeTrap), 0, 1);
-            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeSkyPassage), 0, 2);
-            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeObelisk), 0, 5);
-
-            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeMonumentToVillagers), 1, 0);
-            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeRockGiant), 1, 1);
-            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeWanyudo), 1, 2);
-
-            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeHillFort), 2, 3);
-            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeStatueOfLightning), 2, 0);
-            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeMonolithOfTlaloc), 2, 5);
-
-            trProtounitModifySpawnData(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeCinematicBlockSpawnPoint), 0, 1.0, cXSRelativityAssign, -1, -1);
-            trProtoUnitSetIcon(kbProtoUnitGetName(unitType), p, "", "ui\minimap\minimap_hero_spc");
-            trProtoUnitSetFlag(p, kbProtoUnitGetName(unitType), "Deleteable", false);
+                g_OnCreationListener.register(p, unitType, false, [](int unitId = -1) -> void {
+                        int p = kbUnitGetPlayerID(unitId);
+                        g_playerIds[p] = unitId;
+                    }
+                );
+            }
         }
 
         for (int i = 0; i < g_upgradeableHumanBuildings.size(); i++){
@@ -429,7 +416,7 @@ void preModifyPlayerData(){
     g_OnCreationListener.register(0, cUnitTypeCocoon, false, [](int unitId = -1) -> void {
             vector v = kbUnitGetTruePosition(unitId);
             float jitterMax = 3.0;
-            int maxNumberOfSpiders = xsRandInt(1, 3);
+            int maxNumberOfSpiders = xsRandInt(1, 2);
             for (int i = 0; i < maxNumberOfSpiders; i++){
                 float jitterX = xsRandFloat(0, jitterMax);
                 float jitterZ = xsRandFloat(0, jitterMax);
