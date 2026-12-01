@@ -259,7 +259,8 @@ void preModifyPlayerData(){
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWanyudo), p, cXSProtoEffectSpeed, 0.0, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWanyudo), p, cXSProtoEffectHitpoints, 2, cXSRelativityPercent);
         trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeWanyudo), "RangedAttack", p, cXSActionEffectDamageCrush, 0.0, cXSRelativityAssign);
-        trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeWanyudo), "RangedAttack", p, cXSActionEffectDamagePierce, 10.0, cXSRelativityAssign);
+        trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeWanyudo), "RangedAttack", p, cXSActionEffectDamagePierce, 0.0, cXSRelativityAssign);
+        trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeWanyudo), "RangedAttack", p, cXSActionEffectDamageHack, 15.0, cXSRelativityAssign);
 
         trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeSmokeTrap));
         trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeObelisk));

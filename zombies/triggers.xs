@@ -110,6 +110,7 @@ active
             trGodPowerGrant(p, "MeteorSPC", 99, 0, false, false);
             trGodPowerGrant(p, "ShiftingSands", 99, 0, false, false);
             trGodPowerGrant(p, "Wither", 99, 0, false, false);
+            trGodPowerGrant(p, "SmitingGust", 99, 0, false, false);
         }
         xsDisableSelf();
     }

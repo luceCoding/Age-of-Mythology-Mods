@@ -375,6 +375,14 @@ void initializeGlobals(){
                             60)
                         );
 
+    g_zombieT1GodPowers.add(createGodPowerData(
+                            cProtoPowerVision,
+                            "Vision",
+                            "Reveals the target area for a short period of time",
+                            "egyptian\static_color\god_powers\vision_icon.png",
+                            60)
+                        );
+
     g_zombieT2GodPowers.add(createGodPowerData(
                             cProtoPowerDroughtLand,
                             "Drought Land",
@@ -412,6 +420,14 @@ void initializeGlobals(){
                             "Smiting Gust",
                             "Blows away units in the chosen direction",
                             "resources\japanese\static_color\god_powers\smiting_gust_icon.png",
+                            180)
+                        );
+
+    g_zombieT3GodPowers.add(createGodPowerData(
+                            cProtoPowerFlamingWeapons,
+                            "Feeding Frenzy",
+                            "Increases attack of all zombies by 60%",
+                            "resources\atlantean\static_color\abilities\battle_frenzy_ability_icon.png",
                             180)
                         );
 

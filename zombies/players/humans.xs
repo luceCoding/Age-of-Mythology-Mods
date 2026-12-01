@@ -1,3 +1,33 @@
+void applyForAllHumanBuildings(int p = 0){
+    for (int i = 0; i < g_upgradeableHumanBuildings.size(); i++) {
+        int buildingType = g_upgradeableHumanBuildings[i];
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "HandAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "RangedAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "FlyingUnitAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "LightningAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "BeamAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "MonolithStrike", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
+    }
+    for (int i = 0; i < g_otherHumanBuildings.size(); i++) {
+        int buildingType = g_otherHumanBuildings[i];
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "HandAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "RangedAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "FlyingUnitAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "LightningAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "BeamAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "MonolithStrike", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
+    }
+}
+
+void applyForAllHumanUnits(int p = 0){
+    for (int i = 0; i < g_humanUnitTypes.size(); i++) {
+        int heroType = g_humanUnitTypes[i];
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(heroType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
+    }
+}
+
 void setupHumansPost(){
     initializeHeroSkillTree();
     for (int p = 1; p < cHumanAIPlayer; p++) {
@@ -14,6 +44,8 @@ void setupHumansPost(){
         if (g_humanUnitTypes.size() > 1) {
             addHeroCommands(p, g_humanUnitTypes[1]);
         }
+        applyForAllHumanBuildings(p);
+        applyForAllHumanUnits(p);
 
         // trPlayerEnableTimeshift(p, true);
 
@@ -43,6 +75,7 @@ void setupHumansPost(){
             trProtoUnitActionSetEnabled(kbProtoUnitGetName(unitType), p, "Pickup", true);
             trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectLOS, cBaseHumanLOS, cXSRelativityAssign);
             trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectHitpoints, 2.0, cXSRelativityPercent);
+            trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectPopCapAddition, 10.0, cXSRelativityAssign);
 
             trProtounitModifySpawnData(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeCinematicBlockSpawnPoint), 0, 1.0, cXSRelativityAssign, -1, -1);
             trProtoUnitSetIcon(kbProtoUnitGetName(unitType), p, "", "ui\minimap\minimap_hero_spc");

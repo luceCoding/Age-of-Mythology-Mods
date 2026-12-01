@@ -1,7 +1,7 @@
 int addMutateToHeroCommand(int p = -1, int row = 0, int col = 0, float cost = 0.0, int targetType = cUnitTypeVillagerAtlanteanHero){
     int plantType = addCommand(p, targetType, row, col, cost, "Wood",
         "To Arms!",
-        "Changes to a warrior",
+        "Transforms to a warrior",
         "resources\\nature\\relics\\relic_chinese_sword_icon.png",
         [](int unitId = -1) -> void {
             int p = kbUnitGetPlayerID(unitId);
@@ -21,7 +21,7 @@ int addMutateToHeroCommand(int p = -1, int row = 0, int col = 0, float cost = 0.
 int addMutateToVillagerCommand(int p = -1, int row = 0, int col = 0, float cost = 0.0, int targetType = cUnitTypeVillagerAtlanteanHero){
     int plantType = addCommand(p, targetType, row, col, cost, "Wood",
         "To Work!",
-        "Changes to a villager",
+        "Transforms to a villager",
         "resources\\nature\\relics\\relic_tools_icon.png",
         [](int unitId = -1) -> void {
             int p = kbUnitGetPlayerID(unitId);
