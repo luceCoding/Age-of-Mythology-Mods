@@ -32,6 +32,7 @@ void applyForHumanUnit(int p = 0, int unitType = -1){
     trProtoUnitSetFlag(p, kbProtoUnitGetName(unitType), "KnockoutDeath", false);
     trProtoUnitActionSetEnabled(kbProtoUnitGetName(unitType), p, "Pickup", true);
     trProtoUnitSetUnitType(p, kbProtoUnitGetName(unitType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
+    trProtoUnitSetUnitType(p, kbProtoUnitGetName(unitType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidBloodPactTarget), false);
     trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectUnitRegenRate, 0.0, cXSRelativityAssign);
 
     if (unitType != cUnitTypeVillagerChineseClay){

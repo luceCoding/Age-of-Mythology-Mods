@@ -31,6 +31,7 @@ void applyForAllZombies(int p = -1, int zombieType = -1){
     trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeAbstractSiegeShip), true);
     trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeLogicalTypeDivineImmunity), false);
     trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeShip), true);
+    trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidBloodPactTarget), true);
 
     trModifyProtounitActionUnitType(kbProtoUnitGetName(zombieType), "HandAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
     trModifyProtounitActionUnitType(kbProtoUnitGetName(zombieType), "RangedAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
@@ -78,6 +79,10 @@ void setupZombiesPost(){
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMonumentToGods), p, cXSProtoEffectBuildPoints, 60.0, cXSRelativityAssign);
         trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeMonumentToGods), p, "", "Used to purchase zombie god powers.", "Used to purchase zombie god powers.");
 
+        trModifyProtounitResource(kbProtoUnitGetName(cUnitTypeNoblesHut), "Wood", p, cXSPUResourceEffectCost, baseWellOfUrdWoodCost * 1.75, cXSRelativityAssign);
+        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNoblesHut), p, cXSProtoEffectBuildPoints, 60.0, cXSRelativityAssign);
+        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "", "Used to purchase zombie upgrades.", "Used to purchase zombie upgrades.");
+
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeOnmoraki), p, cXSProtoEffectHitpoints, 0.25, cXSRelativityPercent);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNidhogg), p, cXSProtoEffectHitpoints, 0.2, cXSRelativityPercent);
 
@@ -104,19 +109,26 @@ void setupZombiesPost(){
 
         for (int i = 0; i < g_zombieOverlordUnitTypes.size(); i++) {
             int zombieType = g_zombieOverlordUnitTypes[i];
+
+            applyForAllZombies(p, zombieType);
+
             addTrainBuilding(kbProtoUnitGetName(zombieType), cUnitTypeWellOfUrd, p, 0, 2, 0);
             addTrainBuilding(kbProtoUnitGetName(zombieType), cUnitTypeDwarvenArmory, p, 0, 3, 1);
             addTrainBuilding(kbProtoUnitGetName(zombieType), cUnitTypeMonumentToGods, p, 0, 4, 1);
+            addTrainBuilding(kbProtoUnitGetName(zombieType), cUnitTypeNoblesHut, p, 0, 5, 1);
+
             trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAssign);
+            trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNoblesHut), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAssign);
+
             trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectPopCapAddition, xsIntToFloat((xsIntToFloat(max(g_humanUnitCount, 1)) / xsIntToFloat(g_zombieUnitCount)) * 30.0), cXSRelativityAssign);
             trProtounitModifySpawnData(kbProtoUnitGetName(zombieType), p, kbProtoUnitGetName(cUnitTypeCinematicBlockSpawnPoint), 0, 1.0, cXSRelativityAssign, -1, -1);
             trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectHitpoints, g_humanUnitCount+1, cXSRelativityPercent);
             trModifyProtounitAction(kbProtoUnitGetName(zombieType), "RangedAttack", p, cXSActionEffectRange, 10.0, cXSRelativityAssign);
             trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "RangedAttackMyth", false);
-            applyForAllZombies(p, zombieType);
             trModifyProtounitResource(kbProtoUnitGetName(zombieType), "Gold", p, cXSPUResourceEffectKillReward, cNumberPlayers, cXSRelativityAssign);
             trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
             trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "Pickup", true);
+            trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidBloodPactTarget), false);
         }
 
         float hp = g_baseT1ZombieHP;

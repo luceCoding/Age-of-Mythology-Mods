@@ -13,6 +13,7 @@ const int cDefaultcUnitTypeGate2 = cUnitTypeWallGate;
 
 const int cStartingWood = 50;
 const int cStartingGold = 0;
+const float cGoldPickupMultiplier = 1.5;
 const int cGaiaBaseGateHealth = 1000;
 const int cGaiaBaseWallHealth = 4000;
 const int cBaseJailWallHealth = 100000;
@@ -391,6 +392,14 @@ void initializeGlobals(){
                             "Vision",
                             "Reveals the target area for a short period of time",
                             "egyptian\static_color\god_powers\vision_icon.png",
+                            60)
+                        );
+
+    g_zombieT1GodPowers.add(createGodPowerData(
+                            cProtoPowerBloodPact,
+                            "Blood Pact",
+                            "Target unit gains movement speed, damage and max hitpoints then is sacrificed",
+                            "aztec\static_color\god_powers\blood_pact_icon.png",
                             60)
                         );
 
