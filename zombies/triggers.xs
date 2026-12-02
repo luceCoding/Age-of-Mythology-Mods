@@ -108,8 +108,8 @@ active
             trPlayerGrantResources(p, "Gold", 99999);
             trPlayerGrantResources(p, "Wood", 99999);
             trGodPowerGrant(p, "MeteorSPC", 99, 0, false, false);
-            trGodPowerGrant(p, "ShiftingSands", 99, 0, false, false);
-            trGodPowerGrant(p, "Wither", 99, 0, false, false);
+            trGodPowerGrant(p, "UnderworldPassage", 99, 0, false, false);
+            trGodPowerGrant(p, "Creation", 99, 0, false, false);
             trGodPowerGrant(p, "SmitingGust", 99, 0, false, false);
         }
         xsDisableSelf();

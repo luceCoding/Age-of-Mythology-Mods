@@ -58,12 +58,22 @@ void applyDataUpgradeToAllHumanTypes(int unitId = -1, int puField = cXSProtoEffe
         int unitType = g_humanUnitTypes[i];
         trModifyProtounitData(kbProtoUnitGetName(unitType), p, puField, delta, relativity);
     }
+    for (int i = 0; i < g_humanHeroTypes.size(); i++) {
+        int unitType = g_humanHeroTypes[i];
+        trModifyProtounitData(kbProtoUnitGetName(unitType), p, puField, delta, relativity);
+    }
 }
 
 void applyActionDataUpgradeToAllHumanTypes(int unitId = -1, int puField = cXSActionEffectRange, float delta = 1.0, int relativity = cXSRelativityAbsolute) {
     int p = kbUnitGetPlayerID(unitId);
     for (int i = 0; i < g_humanUnitTypes.size(); i++) {
         int unitType = g_humanUnitTypes[i];
+        trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, puField, delta, relativity);
+        trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, puField, delta, relativity);
+        trModifyProtounitAction(kbProtoUnitGetName(unitType), "LightningAttack", p, puField, delta, relativity);
+    }
+    for (int i = 0; i < g_humanHeroTypes.size(); i++) {
+        int unitType = g_humanHeroTypes[i];
         trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, puField, delta, relativity);
         trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, puField, delta, relativity);
         trModifyProtounitAction(kbProtoUnitGetName(unitType), "LightningAttack", p, puField, delta, relativity);
@@ -306,7 +316,7 @@ void addEconomicGuildCommands(){
                     "resources\\in_game\\stat_speed.png",
                     [](int unitId = -1) -> void {
                         applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectSpeed, 1.02, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
+                        increaseCommandCost(unitId, 2.0);
                     }
                 );
         addCommandWrapper(p, cUnitTypeEconomicGuild, 1, 0, pow(humanBaseGoldCost, 1), "Gold",

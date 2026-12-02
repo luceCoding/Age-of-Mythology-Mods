@@ -186,7 +186,6 @@ void preModifyPlayerData(){
         for (int i = 0; i < g_humanUnitTypes.size(); i++){
             int unitType = g_humanUnitTypes[i];
             if (unitType == cUnitTypeVillagerAtlanteanHero){
-
                 g_OnCreationListener.register(p, unitType, false, [](int unitId = -1) -> void {
                         int p = kbUnitGetPlayerID(unitId);
                         g_playerIds[p] = unitId;
@@ -369,7 +368,9 @@ void preModifyPlayerData(){
             g_bossTileIds.add(unitId);
         }
     );
+
     trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMinion), 0, cXSProtoEffectLifespan, cMaxFloat, cXSRelativityAssign);
+
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeGate), 0, cXSProtoEffectObstructionRadiusX, 7.0, cXSRelativityAssign);
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeGate), 0, cXSProtoEffectObstructionRadiusZ, 3.0, cXSRelativityAssign);
 
@@ -486,6 +487,15 @@ void postModifyPlayerData(){
             trProtoUnitSetUnitType(p, kbProtoUnitGetName(unitType), kbUnitTypeGetName(cUnitTypeAbstractWarship), true);
         }
     }
+
+    setBonusAttackAganistType(0, cUnitTypeSerpent, cUnitTypeAbstractVillager, 0.25);
+    setBonusAttackAganistType(0, cUnitTypeSerpent, cUnitTypeHero, 0.5);
+    setBonusAttackAganistType(0, cUnitTypeLargeScorpion, cUnitTypeAbstractVillager, 0.25);
+    setBonusAttackAganistType(0, cUnitTypeLargeScorpion, cUnitTypeHero, 0.5);
+    setBonusAttackAganistType(0, cUnitTypeHadesShade, cUnitTypeAbstractVillager, 0.25);
+    setBonusAttackAganistType(0, cUnitTypeHadesShade, cUnitTypeHero, 0.5);
+    setBonusAttackAganistType(0, cUnitTypeMinion, cUnitTypeAbstractVillager, 0.25);
+    setBonusAttackAganistType(0, cUnitTypeMinion, cUnitTypeHero, 0.5);
 
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth * max(1, (g_zombieUnitCount)), cXSRelativityAssign);
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall2), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth * max(1, (g_zombieUnitCount)), cXSRelativityAssign);

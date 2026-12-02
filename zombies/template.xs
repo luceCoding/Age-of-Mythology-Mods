@@ -52,6 +52,7 @@ void generate()
     // common/ui/ui4.xs
 
     // zombies/upgrades/utils.xs
+    // zombies/proto/utils.xs
 
     // common/pickups/pickupManager.xs
 

@@ -12,7 +12,7 @@ const int cDefaultcUnitTypeGate = cUnitTypeWallGate;
 const int cDefaultcUnitTypeGate2 = cUnitTypeWallGate;
 
 const int cStartingWood = 50;
-const int cStartingGold = 10;
+const int cStartingGold = 0;
 const int cGaiaBaseGateHealth = 1000;
 const int cGaiaBaseWallHealth = 4000;
 const int cBaseJailWallHealth = 100000;
@@ -71,6 +71,7 @@ int[] g_humanInteractableTypes = default;
 int[] g_humanInteractableObjects = default;
 int[] g_treasureChestObjects = default;
 int[] g_humanUnitTypes = default;
+int[] g_humanHeroTypes = default;
 int[] g_zombieOverlordUnitTypes = default;
 int[] g_placeHolderUnitTypes = default;
 int[] g_lootDrops = default;
@@ -103,13 +104,13 @@ int[] g_bossTileUnitTypes = default;
 int[] g_playerIds = default;
 int[] g_playerCurrentHeroType = default;
 int[] g_playerCurrentHeroIndex = default;
-const float cBaseHeroCost = 25.0;
+const float cBaseHeroCost = 20.0;
 
 void initializeGlobals(){
 
     g_playerIds = new int(cNumberPlayersPlusNature, -1);
     g_playerCurrentHeroType = new int(cNumberPlayersPlusNature, cUnitTypeOracleHero);
-    g_playerCurrentHeroIndex = new int(cNumberPlayersPlusNature, 1);
+    g_playerCurrentHeroIndex = new int(cNumberPlayersPlusNature, 0);
 
     g_humanInteractableTypes.add(cUnitTypeArmory);
     g_humanInteractableTypes.add(cUnitTypeSiegeWorks);
@@ -123,21 +124,24 @@ void initializeGlobals(){
     IntFisherYatesShuffle(g_humanInteractableTypes);
 
     g_humanUnitTypes.add(cUnitTypeVillagerAtlanteanHero);
-    g_humanUnitTypes.add(cUnitTypeOracleHero);
-    g_humanUnitTypes.add(cUnitTypeFanaticHero);
-    g_humanUnitTypes.add(cUnitTypeArcusHero);
-    g_humanUnitTypes.add(cUnitTypeAchilles);
-    g_humanUnitTypes.add(cUnitTypeHeracles);
-    g_humanUnitTypes.add(cUnitTypeHippolyta);
-    g_humanUnitTypes.add(cUnitTypeTeixiptlaQuetz);
-    g_humanUnitTypes.add(cUnitTypeIztaccihuatl);
-    g_humanUnitTypes.add(cUnitTypeBellerophon);
-    g_humanUnitTypes.add(cUnitTypeMidas);
-    g_humanUnitTypes.add(cUnitTypePerseus);
-    g_humanUnitTypes.add(cUnitTypeLiJing);
-    g_humanUnitTypes.add(cUnitTypeOdysseusSPC);
-    g_humanUnitTypes.add(cUnitTypeCirce);
-    g_humanUnitTypes.add(cUnitTypeYasuko);
+    g_humanUnitTypes.add(cUnitTypeVillagerChineseClay);
+
+    // Binary tree skill tree for human heroes
+    g_humanHeroTypes.add(cUnitTypeOracleHero);
+    g_humanHeroTypes.add(cUnitTypeFanaticHero);
+    g_humanHeroTypes.add(cUnitTypeArcusHero);
+    g_humanHeroTypes.add(cUnitTypeAchilles);
+    g_humanHeroTypes.add(cUnitTypeHeracles);
+    g_humanHeroTypes.add(cUnitTypeHippolyta);
+    g_humanHeroTypes.add(cUnitTypeTeixiptlaQuetz);
+    g_humanHeroTypes.add(cUnitTypeIztaccihuatl);
+    g_humanHeroTypes.add(cUnitTypeBellerophon);
+    g_humanHeroTypes.add(cUnitTypeMidas);
+    g_humanHeroTypes.add(cUnitTypePerseus);
+    g_humanHeroTypes.add(cUnitTypeLiJing);
+    g_humanHeroTypes.add(cUnitTypeOdysseusSPC);
+    g_humanHeroTypes.add(cUnitTypeCirce);
+    g_humanHeroTypes.add(cUnitTypeYasuko);
 
     g_zombieOverlordUnitTypes.add(cUnitTypeSetna);
 
@@ -332,6 +336,13 @@ void initializeGlobals(){
                             "Thunder Burst",
                             "Creates expanding shockwaves that damage and throw enemy units within range",
                             "japanese\static_color\god_powers\thunder_burst_icon.png",
+                            180)
+                        );
+    g_humanT3GodPowers.add(createGodPowerData(
+                            cProtoPowerCreation,
+                            "Creation",
+                            "Summons two clay peasants to aid in building",
+                            "chinese\static_color\god_powers\creation_icon.png",
                             180)
                         );
 

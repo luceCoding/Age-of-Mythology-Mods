@@ -88,6 +88,11 @@ void setPickups(){
                 registerPickupPicker(unitId);
             });
         }
+        for (int h = 0; h < g_humanHeroTypes.size(); h++){
+            g_OnCreationListener.register(p, g_humanHeroTypes[h], false, [](int unitId = -1) -> void {
+                registerPickupPicker(unitId);
+            });
+        }
         for (int z = 0; z < g_zombieOverlordUnitTypes.size(); z++){
             g_OnCreationListener.register(p, g_zombieOverlordUnitTypes[z], false, [](int unitId = -1) -> void {
                 registerPickupPicker(unitId);

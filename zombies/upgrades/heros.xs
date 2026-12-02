@@ -43,27 +43,27 @@ int[] g_playerReturnToVillagerPlant = default;
 
 void initializeHeroSkillTree() {
     initializeSkillTree();
-    g_heroSkillNodes = new int(g_humanUnitTypes.size(), -1);
+    g_heroSkillNodes = new int(g_humanHeroTypes.size(), -1);
     g_heroIndexBySkillNode = new int(MAX_SKILL_TREE_NODES, -1);
     g_playerReturnToVillagerPlant = new int(cNumberPlayers + 1, -1);
 
-    if (g_humanUnitTypes.size() < 2) {
+    if (g_humanHeroTypes.size() == 0) {
         errorLog("Cannot initialize the hero skill tree without a starting hero.");
         return;
     }
-    if (g_humanUnitTypes.size() - 1 > MAX_SKILL_TREE_NODES) {
+    if (g_humanHeroTypes.size() > MAX_SKILL_TREE_NODES) {
         errorLog("Too many heroes for the skill tree.");
         return;
     }
 
-    for (int i = 1; i < g_humanUnitTypes.size(); i++) {
-        int heroType = g_humanUnitTypes[i];
+    for (int i = 0; i < g_humanHeroTypes.size(); i++) {
+        int heroType = g_humanHeroTypes[i];
         int col = 4;
-        if (i % 2 == 1) {
+        if (i % 2 == 0) {
             col = 5;
         }
         int heroTier = 0;
-        for (int treeIndex = i; treeIndex > 0; treeIndex = treeIndex / 2) {
+        for (int treeIndex = i + 1; treeIndex > 1; treeIndex = treeIndex / 2) {
             heroTier++;
         }
         int nodeId = registerSkillTreeNode(
@@ -71,12 +71,12 @@ void initializeHeroSkillTree() {
             "Upgrade to " + kbProtoUnitGetDisplayName(0, heroType),
             "Upgrade hero to " + kbProtoUnitGetDisplayName(0, heroType),
             kbProtoUnitGetIconPath(0, heroType),
-            "Gold", cBaseHeroCost * (heroTier - 1), 0, col,
+            "Gold", cBaseHeroCost * heroTier, 0, col,
             [](int unitId = -1) -> void {
                 int p = kbUnitGetPlayerID(unitId);
                 int heroIndex = g_heroIndexBySkillNode[g_playerCurrentSkillNode[p]];
                 int previousType = g_playerCurrentHeroType[p];
-                int heroType = g_humanUnitTypes[heroIndex];
+                int heroType = g_humanHeroTypes[heroIndex];
                 g_playerCurrentHeroIndex[p] = heroIndex;
                 g_playerCurrentHeroType[p] = heroType;
                 g_playerTargetType[p] = heroType;
@@ -105,23 +105,23 @@ void initializeHeroSkillTree() {
         }
         g_heroSkillNodes[i] = nodeId;
         g_heroIndexBySkillNode[nodeId] = i;
-        if (i > 1) {
-            addChildNode(g_heroSkillNodes[i / 2], nodeId);
+        if (i > 0) {
+            addChildNode(g_heroSkillNodes[(i - 1) / 2], nodeId);
         }
     }
 }
 
 void addHeroCommands(int p = -1, int targetType = -1) {
-    if (p < 1 || p > cNumberPlayers || g_heroSkillNodes.size() < 2 || g_heroSkillNodes[1] == -1) {
+    if (p < 1 || p > cNumberPlayers || g_heroSkillNodes.size() == 0 || g_heroSkillNodes[0] == -1) {
         errorLog("Cannot initialize hero commands for player " + p);
         return;
     }
-    int heroType = g_humanUnitTypes[1];
+    int heroType = g_humanHeroTypes[0];
     if (targetType != heroType) {
         errorLog("Hero skill tree target does not match the starting hero for player " + p);
         return;
     }
-    g_playerCurrentHeroIndex[p] = 1;
+    g_playerCurrentHeroIndex[p] = 0;
     g_playerCurrentHeroType[p] = heroType;
     if (addMutateToHeroCommand(p, 3, 5, 0.0, cUnitTypeVillagerAtlanteanHero) == -1) {
         return;
@@ -130,7 +130,7 @@ void addHeroCommands(int p = -1, int targetType = -1) {
     if (g_playerReturnToVillagerPlant[p] == -1) {
         return;
     }
-    initializeSkillTreeForPlayer(p, g_heroSkillNodes[1], heroType);
+    initializeSkillTreeForPlayer(p, g_heroSkillNodes[0], heroType);
     for (int slot = 0; slot < MAX_COMMANDS_PER_LEVEL; slot++) {
         int plantType = g_playerSkillCommandPlants[p * MAX_COMMANDS_PER_LEVEL + slot];
         if (plantType != -1) {

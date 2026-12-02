@@ -21,10 +21,33 @@ void applyForAllHumanBuildings(int p = 0){
     }
 }
 
-void applyForAllHumanUnits(int p = 0){
+void applyForHumanUnit(int p = 0, int unitType = -1){
+
+    trProtoUnitActionSetEnabled(kbProtoUnitGetName(unitType), p, "Pickup", true);
+    trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectLOS, cBaseHumanLOS, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectHitpoints, 2.0, cXSRelativityPercent);
+    trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectPopCapAddition, 10.0, cXSRelativityAssign);
+    trProtoUnitSetIcon(kbProtoUnitGetName(unitType), p, "", "ui\minimap\minimap_hero_spc");
+    trProtoUnitSetFlag(p, kbProtoUnitGetName(unitType), "Deleteable", false);
+    trProtoUnitSetFlag(p, kbProtoUnitGetName(unitType), "KnockoutDeath", false);
+    trProtoUnitActionSetEnabled(kbProtoUnitGetName(unitType), p, "Pickup", true);
+    trProtoUnitSetUnitType(p, kbProtoUnitGetName(unitType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
+    trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectUnitRegenRate, 0.0, cXSRelativityAssign);
+
+    if (unitType != cUnitTypeVillagerChineseClay){
+        trProtounitModifySpawnData(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeCinematicBlockSpawnPoint), 0, 1.0, cXSRelativityAssign, -1, -1);
+    }
+}
+
+void applyForAllHumanUnits(int p = -1){
     for (int i = 0; i < g_humanUnitTypes.size(); i++) {
         int heroType = g_humanUnitTypes[i];
-        trProtoUnitSetUnitType(p, kbProtoUnitGetName(heroType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
+        applyForHumanUnit(p, heroType);
+    }
+    setBonusAttackAganistType(p, g_humanUnitTypes[0], cUnitTypeMythUnit, 1.5);
+    for (int i = 0; i < g_humanHeroTypes.size(); i++) {
+        int heroType = g_humanHeroTypes[i];
+        applyForHumanUnit(p, heroType);
     }
 }
 
@@ -41,8 +64,8 @@ void setupHumansPost(){
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeDivineSlashDamage), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeGate), p, cXSActionProtoEffectDamageBonus, 10.0, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeDivineSlashDamage), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeGate2), p, cXSActionProtoEffectDamageBonus, 10.0, cXSRelativityAssign);
 
-        if (g_humanUnitTypes.size() > 1) {
-            addHeroCommands(p, g_humanUnitTypes[1]);
+        if (g_humanHeroTypes.size() > 0) {
+            addHeroCommands(p, g_humanHeroTypes[0]);
         }
         applyForAllHumanBuildings(p);
         applyForAllHumanUnits(p);
@@ -71,47 +94,35 @@ void setupHumansPost(){
 
         for (int i = 0; i < g_humanUnitTypes.size(); i++){
             int unitType = g_humanUnitTypes[i];
+            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeSmokeTrap), 0, 0);
+            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeSpikeTrap), 0, 1);
+            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeSkyPassage), 0, 2);
+            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeObelisk), 0, 5);
 
-            trProtoUnitActionSetEnabled(kbProtoUnitGetName(unitType), p, "Pickup", true);
-            trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectLOS, cBaseHumanLOS, cXSRelativityAssign);
-            trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectHitpoints, 2.0, cXSRelativityPercent);
-            trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectPopCapAddition, 10.0, cXSRelativityAssign);
+            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeMonumentToVillagers), 1, 0);
+            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeRockGiant), 1, 1);
+            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeWanyudo), 1, 2);
 
-            trProtounitModifySpawnData(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeCinematicBlockSpawnPoint), 0, 1.0, cXSRelativityAssign, -1, -1);
-            trProtoUnitSetIcon(kbProtoUnitGetName(unitType), p, "", "ui\minimap\minimap_hero_spc");
-            trProtoUnitSetFlag(p, kbProtoUnitGetName(unitType), "Deleteable", false);
-            trProtoUnitSetFlag(p, kbProtoUnitGetName(unitType), "KnockoutDeath", false);
-            trProtoUnitActionSetEnabled(kbProtoUnitGetName(unitType), p, "Pickup", true);
+            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeHillFort), 2, 3);
+            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeStatueOfLightning), 2, 0);
+            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeMirrorTower), 2, 4);
+            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeMonolithOfTlaloc), 2, 5);
+        }
 
-            if (unitType == cUnitTypeVillagerAtlanteanHero){
+        for (int i = 0; i < g_humanHeroTypes.size(); i++){
+            int unitType = g_humanHeroTypes[i];
+            float attackMultiplier = 1.5;
+            trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, cXSActionEffectDamageHack, attackMultiplier, cXSRelativityPercent);
+            trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, cXSActionEffectDamagePierce, attackMultiplier, cXSRelativityPercent);
+            trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, cXSActionEffectDamageCrush, attackMultiplier, cXSRelativityPercent);
+            trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, cXSActionEffectDamageDivine, attackMultiplier, cXSRelativityPercent);
 
-                trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeSmokeTrap), 0, 0);
-                trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeSpikeTrap), 0, 1);
-                trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeSkyPassage), 0, 2);
-                trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeObelisk), 0, 5);
+            trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, cXSActionEffectDamageHack, attackMultiplier, cXSRelativityPercent);
+            trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, cXSActionEffectDamagePierce, attackMultiplier, cXSRelativityPercent);
+            trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, cXSActionEffectDamageCrush, attackMultiplier, cXSRelativityPercent);
+            trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, cXSActionEffectDamageDivine, attackMultiplier, cXSRelativityPercent);
 
-                trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeMonumentToVillagers), 1, 0);
-                trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeRockGiant), 1, 1);
-                trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeWanyudo), 1, 2);
-
-                trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeHillFort), 2, 3);
-                trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeStatueOfLightning), 2, 0);
-                trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeMonolithOfTlaloc), 2, 5);
-
-            }
-            else {
-                trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, cXSActionEffectDamageHack, 2.0, cXSRelativityPercent);
-                trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, cXSActionEffectDamagePierce, 2.0, cXSRelativityPercent);
-                trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, cXSActionEffectDamageCrush, 2.0, cXSRelativityPercent);
-                trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, cXSActionEffectDamageDivine, 2.0, cXSRelativityPercent);
-
-                trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, cXSActionEffectDamageHack, 2.0, cXSRelativityPercent);
-                trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, cXSActionEffectDamagePierce, 2.0, cXSRelativityPercent);
-                trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, cXSActionEffectDamageCrush, 2.0, cXSRelativityPercent);
-                trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, cXSActionEffectDamageDivine, 2.0, cXSRelativityPercent);
-
-                trModifyProtounitAction(kbProtoUnitGetName(unitType), "LightningAttack", p, cXSActionEffectDamageDivine, 2.0, cXSRelativityPercent);
-            }
+            trModifyProtounitAction(kbProtoUnitGetName(unitType), "LightningAttack", p, cXSActionEffectDamageDivine, attackMultiplier, cXSRelativityPercent);
         }
 
         // Heros
