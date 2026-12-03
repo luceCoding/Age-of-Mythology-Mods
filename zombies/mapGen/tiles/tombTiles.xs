@@ -64,7 +64,7 @@ Tile[] createTombTileTypes() {
         placeholderTile.setUnits(
             -1, -1, -1,
             -1, -1, -1,
-            -1, cUnitTypeCocoon, -1);
+            -1, cUnitTypeSpiderEgg, -1);
         placeholderTile.setPassability(
             true, true, true,
             true, true, true,

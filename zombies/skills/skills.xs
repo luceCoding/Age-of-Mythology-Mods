@@ -1,7 +1,7 @@
 void addZombieAutoAttackSkill(int p =-1){
     for (int i = 0; i < g_zombieOverlordUnitTypes.size(); i++){
         int zombieType = g_zombieOverlordUnitTypes[i];
-        addCommand(p, zombieType, 3, 5, 0.0,
+        addCommand(p, zombieType, 3, 5, 0.0, 0.01,
                     "Wood",
                     "Zombie Auto Attack",
                     "Toggle whether zombies will auto attack after spawning",

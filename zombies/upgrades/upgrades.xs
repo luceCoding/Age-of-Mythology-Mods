@@ -7,10 +7,14 @@ int getCommadCostKey(int p = 1, int protoId = -1) {
 }
 
 int addCommandWrapper(int p = 1, int targetProtoType = -1, int row = 0, int col = 0,
-                    float initialCost = 0.0,
+                    float initialCost = 0.0, float buildPoints = 0.01,
                     string resource = "", string name = "", string description = "", string icon = "",
+                    bool isTimeShift = false,
                     void(int) event = [](int unitId = -1) -> void {}) {
-                        int plantType = addCommand(p, targetProtoType, row, col, initialCost, resource, name, description, icon, event);
+                        if (isTimeShift && row == 3 && col >= 2){
+                            col = col + 1; // Timeshift workaround
+                        }
+                        int plantType = addCommand(p, targetProtoType, row, col, initialCost, buildPoints, resource, name, description, icon, event);
                         trProtoUnitMovementType(kbProtoUnitGetName(plantType), p, "Water");
                         g_unitTypeToCostHashMap.put(getCommadCostKey(p, plantType), initialCost);
                         setupForCommands(targetProtoType, plantType, p);
@@ -71,291 +75,313 @@ void applyActionDataUpgradeToAllHumanTypes(int unitId = -1, int puField = cXSAct
         trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, puField, delta, relativity);
         trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, puField, delta, relativity);
         trModifyProtounitAction(kbProtoUnitGetName(unitType), "LightningAttack", p, puField, delta, relativity);
+        trModifyProtounitAction(kbProtoUnitGetName(unitType), "BeamAttack", p, puField, delta, relativity);
     }
     for (int i = 0; i < g_humanHeroTypes.size(); i++) {
         int unitType = g_humanHeroTypes[i];
         trModifyProtounitAction(kbProtoUnitGetName(unitType), "HandAttack", p, puField, delta, relativity);
         trModifyProtounitAction(kbProtoUnitGetName(unitType), "RangedAttackFlying", p, puField, delta, relativity);
         trModifyProtounitAction(kbProtoUnitGetName(unitType), "LightningAttack", p, puField, delta, relativity);
+        trModifyProtounitAction(kbProtoUnitGetName(unitType), "BeamAttack", p, puField, delta, relativity);
     }
 }
 
-void addArmoryCommands(){
-    for (int p = 1; p <= cNumberPlayers; p++) {
-        addCommandWrapper(p, cUnitTypeArmory, 0, 0, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Attack for All Buildings",
-                    "+5% Attack for All Buildings",
-                    "resources\\in_game\\stat_pierce_dmg.png",
-                    [](int unitId = -1) -> void {
-                        applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectDamageHack, 1.05, cXSRelativityPercent);
-                        applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectDamagePierce, 1.05, cXSRelativityPercent);
-                        applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectDamageCrush, 1.05, cXSRelativityPercent);
-                        applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectDamageDivine, 1.05, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 2.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeArmory, 0, 1, pow(humanBaseGoldCost, 1), "Gold",
-                    "-2% Rate of Fire for All Buildings",
-                    "-2% Rate of Fire for All Buildings",
-                    "resources\\in_game\\stat_rof.png",
-                    [](int unitId = -1) -> void {
-                        applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectROF, 0.98, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 2.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeArmory, 0, 2, pow(humanBaseGoldCost, 1), "Gold",
-                    "+2% Range for All Buildings",
-                    "+2% Range for All Buildings",
-                    "resources\\in_game\\stat_range.png",
-                    [](int unitId = -1) -> void {
-                        applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectRange, 1.02, cXSRelativityPercent);
-                        applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectLOS, 1.02, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 2.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeArmory, 1, 0, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Hack Armor for All Buildings",
-                    "+5% Hack Armor for All Buildings",
-                    "resources\\in_game\\stat_hack_armor.png",
-                    [](int unitId = -1) -> void {
-                        applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectArmorHack, 1.05, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeArmory, 1, 1, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Pierce Armor for All Buildings",
-                    "+5% Pierce Armor for All Buildings",
-                    "resources\\in_game\\stat_pierce_armor.png",
-                    [](int unitId = -1) -> void {
-                        applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectArmorPierce, 1.05, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeArmory, 1, 2, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Crush Armor for All Buildings",
-                    "+5% Crush Armor for All Buildings",
-                    "resources\\in_game\\stat_crush_armor.png",
-                    [](int unitId = -1) -> void {
-                        applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectArmorCrush, 1.05, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeArmory, 1, 3, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Health for All Buildings",
-                    "+5% Health for All Buildings",
-                    "resources\\in_game\\stat_hp.png",
-                    [](int unitId = -1) -> void {
-                        applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectHitpoints, 1.05, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-    }
+void addArmoryCommands(int p = -1){
+    addCommandWrapper(p, cUnitTypeArmory, 0, 0, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+5% Attack for All Buildings",
+                "+5% Attack for All Buildings",
+                "resources\\in_game\\stat_pierce_dmg.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectDamageHack, 1.05, cXSRelativityPercent);
+                    applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectDamagePierce, 1.05, cXSRelativityPercent);
+                    applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectDamageCrush, 1.05, cXSRelativityPercent);
+                    applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectDamageDivine, 1.05, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 2.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeArmory, 0, 1, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "-2% Rate of Fire for All Buildings",
+                "-2% Rate of Fire for All Buildings",
+                "resources\\in_game\\stat_rof.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectROF, 0.98, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 2.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeArmory, 0, 2, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+2% Range for All Buildings",
+                "+2% Range for All Buildings",
+                "resources\\in_game\\stat_range.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyActionUpgradeToAllHumanBuildings(unitId, cXSActionEffectRange, 1.02, cXSRelativityPercent);
+                    applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectLOS, 1.02, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeArmory, 1, 0, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+5% Hack Armor for All Buildings",
+                "+5% Hack Armor for All Buildings",
+                "resources\\in_game\\stat_hack_armor.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectArmorHack, 1.05, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeArmory, 1, 1, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+5% Pierce Armor for All Buildings",
+                "+5% Pierce Armor for All Buildings",
+                "resources\\in_game\\stat_pierce_armor.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectArmorPierce, 1.05, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeArmory, 1, 2, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+5% Crush Armor for All Buildings",
+                "+5% Crush Armor for All Buildings",
+                "resources\\in_game\\stat_crush_armor.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectArmorCrush, 1.05, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeArmory, 1, 3, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+5% Health for All Buildings",
+                "+5% Health for All Buildings",
+                "resources\\in_game\\stat_hp.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectHitpoints, 1.05, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
 }
 
-void addSiegeCommands() {
-    for (int p = 1; p <= cNumberPlayers; p++) {
-        addCommandWrapper(p, cUnitTypeSiegeWorks, 0, 0, pow(humanBaseGoldCost, 1), "Gold",
-                    "+1 Watch Tower",
-                    "Standard defensive tower. Does not increase in cost. Does not increase in cost with each purchase.",
-                    "resources\\shared\\static_color\\buildings\\sentry_tower_icon.png",
-                    [](int unitId = -1) -> void {
-                        int p = kbUnitGetPlayerID(unitId);
-                        trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeSentryTower));
-                        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeSentryTower), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
-                        increaseCommandCost(unitId, 0.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeSiegeWorks, 0, 1, pow(humanBaseGoldCost, 1), "Gold",
-                    "+1 Smoke Trap",
-                    "Reduces enemy visibility and speed. Does not increase in cost with each purchase.",
-                    "resources\\aztec\\static_color\\buildings\\smoke_trap_icon.png",
-                    [](int unitId = -1) -> void {
-                        int p = kbUnitGetPlayerID(unitId);
-                        trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeSmokeTrap));
-                        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeSmokeTrap), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
-                        increaseCommandCost(unitId, 0.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeSiegeWorks, 0, 2, pow(humanBaseGoldCost, 2), "Gold",
-                    "+1 Laser Tower",
-                    "Good against walls and buildings. Increases in cost with each purchase.",
-                    "resources\\atlantean\\static_color\\buildings\\mirror_tower_icon.png",
-                    [](int unitId = -1) -> void {
-                        int p = kbUnitGetPlayerID(unitId);
-                        trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeMirrorTower));
-                        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMirrorTower), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeSiegeWorks, 1, 0, pow(humanBaseGoldCost, 3), "Gold",
-                    "+1 Sky Passage",
-                    "Allows units to travel between sky passages. Increases in cost with each purchase.",
-                    "resources\\atlantean\\static_color\\buildings\\sky_passage_icon.png",
-                    [](int unitId = -1) -> void {
-                        int p = kbUnitGetPlayerID(unitId);
-                        trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeSkyPassage));
-                        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeSkyPassage), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeSiegeWorks, 1, 1, pow(humanBaseGoldCost, 3), "Gold",
-                    "+1 Spike Trap",
-                    "Damages and stuns nearby enemies. Increases in cost with each purchase.",
-                    "resources\\aztec\\static_color\\buildings\\spike_trap_icon.png",
-                    [](int unitId = -1) -> void {
-                        int p = kbUnitGetPlayerID(unitId);
-                        trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeSpikeTrap));
-                        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeSpikeTrap), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeSiegeWorks, 1, 2, pow(humanBaseGoldCost, 3), "Gold",
-                    "+1 Rock Tower",
-                    "High health defensive melee tower, applies taunt to nearby enemies. Increases in cost with each purchase.",
-                    "resources\\norse_freyr\\player_color\\units\\rock_giant_icon.png",
-                    [](int unitId = -1) -> void {
-                        int p = kbUnitGetPlayerID(unitId);
-                        trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeRockGiant));
-                        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeRockGiant), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeSiegeWorks, 1, 3, pow(humanBaseGoldCost, 3), "Gold",
-                    "+1 Flame Tower",
-                    "Short ranged AOE tower, applies burning onto its targets. Increases in cost with each purchase.",
-                    "resources\\japanese\\player_color\\units\\wanyudo_icon.png",
-                    [](int unitId = -1) -> void {
-                        int p = kbUnitGetPlayerID(unitId);
-                        trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeWanyudo));
-                        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWanyudo), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeSiegeWorks, 2, 0, pow(humanBaseGoldCost, 4), "Gold",
-                    "+1 Frost fort",
-                    "Long ranged fort, applies freeze onto its targets. Increases in cost with each purchase.",
-                    "resources\\norse_freyr\\static_color\\buildings\\asgardian_hill_fort_icon.png",
-                    [](int unitId = -1) -> void {
-                        int p = kbUnitGetPlayerID(unitId);
-                        trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeHillFort));
-                        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeHillFort), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeSiegeWorks, 2, 1, pow(humanBaseGoldCost, 4), "Gold",
-                    "+1 Lightning tower",
-                    "Good against myth units, attacks bounce up to three times. Increases in cost with each purchase.",
-                    "resources\\spc\\static_color\\buildings\\statue_major_god_icon.png",
-                    [](int unitId = -1) -> void {
-                        int p = kbUnitGetPlayerID(unitId);
-                        trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeStatueOfLightning));
-                        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeStatueOfLightning), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeSiegeWorks, 2, 2, pow(humanBaseGoldCost, 4), "Gold",
-                    "+1 Ward tower",
-                    "Blocks god powers. Increases in cost with each purchase.",
-                    "resources\\egyptian\\static_color\\buildings\\monument_to_villagers_icon.png",
-                    [](int unitId = -1) -> void {
-                        int p = kbUnitGetPlayerID(unitId);
-                        trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeMonumentToVillagers));
-                        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMonumentToVillagers), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeSiegeWorks, 3, 0, pow(humanBaseGoldCost, 5), "Gold",
-                    "+1 Water tower",
-                    "Moderate ranged tower, applies AOE stun onto its targets. Increases in cost with each purchase.",
-                    "resources\\aztec\\static_color\\god_powers\\pillar_of_tlalocan_icon.png",
-                    [](int unitId = -1) -> void {
-                        int p = kbUnitGetPlayerID(unitId);
-                        trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeMonolithOfTlaloc));
-                        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMonolithOfTlaloc), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-    }
+void addSiegeCommands(int p = -1) {
+    addCommandWrapper(p, cUnitTypeSiegeWorks, 0, 0, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+1 Watch Tower",
+                "Standard defensive tower. Does not increase in cost. Does not increase in cost with each purchase.",
+                "resources\\shared\\static_color\\buildings\\sentry_tower_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeSentryTower));
+                    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeSentryTower), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 0.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeSiegeWorks, 0, 1, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+1 Smoke Trap",
+                "Reduces enemy visibility and speed. Does not increase in cost with each purchase.",
+                "resources\\aztec\\static_color\\buildings\\smoke_trap_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeSmokeTrap));
+                    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeSmokeTrap), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 0.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeSiegeWorks, 0, 2, pow(humanBaseGoldCost, 2), 0.01, "Gold",
+                "+1 Laser Tower",
+                "Good against walls and buildings. Increases in cost with each purchase.",
+                "resources\\atlantean\\static_color\\buildings\\mirror_tower_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeMirrorTower));
+                    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMirrorTower), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeSiegeWorks, 1, 0, pow(humanBaseGoldCost, 3), 0.01, "Gold",
+                "+1 Sky Passage",
+                "Allows units to travel between sky passages. Increases in cost with each purchase.",
+                "resources\\atlantean\\static_color\\buildings\\sky_passage_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeSkyPassage));
+                    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeSkyPassage), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeSiegeWorks, 1, 1, pow(humanBaseGoldCost, 3), 0.01, "Gold",
+                "+1 Spike Trap",
+                "Damages and stuns nearby enemies. Increases in cost with each purchase.",
+                "resources\\aztec\\static_color\\buildings\\spike_trap_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeSpikeTrap));
+                    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeSpikeTrap), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeSiegeWorks, 1, 2, pow(humanBaseGoldCost, 3), 0.01, "Gold",
+                "+1 Rock Tower",
+                "High health defensive melee tower, applies taunt to nearby enemies. Increases in cost with each purchase.",
+                "resources\\norse_freyr\\player_color\\units\\rock_giant_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeRockGiant));
+                    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeRockGiant), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeSiegeWorks, 1, 3, pow(humanBaseGoldCost, 3), 0.01, "Gold",
+                "+1 Flame Tower",
+                "Short ranged AOE tower, applies burning onto its targets. Increases in cost with each purchase.",
+                "resources\\japanese\\player_color\\units\\wanyudo_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeWanyudo));
+                    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWanyudo), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeSiegeWorks, 2, 0, pow(humanBaseGoldCost, 4), 0.01, "Gold",
+                "+1 Frost fort",
+                "Long ranged fort, applies freeze onto its targets. Increases in cost with each purchase.",
+                "resources\\norse_freyr\\static_color\\buildings\\asgardian_hill_fort_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeHillFort));
+                    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeHillFort), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeSiegeWorks, 2, 1, pow(humanBaseGoldCost, 4), 0.01, "Gold",
+                "+1 Lightning tower",
+                "Good against myth units, attacks bounce up to three times. Increases in cost with each purchase.",
+                "resources\\spc\\static_color\\buildings\\statue_major_god_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeStatueOfLightning));
+                    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeStatueOfLightning), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeSiegeWorks, 2, 2, pow(humanBaseGoldCost, 4), 0.01, "Gold",
+                "+1 Ward tower",
+                "Blocks god powers. Increases in cost with each purchase.",
+                "resources\\egyptian\\static_color\\buildings\\monument_to_villagers_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeMonumentToVillagers));
+                    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMonumentToVillagers), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeSiegeWorks, 3, 0, pow(humanBaseGoldCost, 5), 0.01, "Gold",
+                "+1 Water tower",
+                "Moderate ranged tower, applies AOE stun onto its targets. Increases in cost with each purchase.",
+                "resources\\aztec\\static_color\\god_powers\\pillar_of_tlalocan_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeMonolithOfTlaloc));
+                    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMonolithOfTlaloc), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
 }
 
-void addEconomicGuildCommands(){
-    for (int p = 1; p <= cNumberPlayers; p++) {
-        addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 0, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Attack Damage for self",
-                    "+5% Attack Damage for self",
-                    "resources\\shared\\static_color\\technologies\\bronze_weapons_icon.png",
-                    [](int unitId = -1) -> void {
-                        applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectDamageHack, 1.05, cXSRelativityPercent);
-                        applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectDamagePierce, 1.05, cXSRelativityPercent);
-                        applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectDamageCrush, 1.05, cXSRelativityPercent);
-                        applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectDamageDivine, 1.05, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 1, pow(humanBaseGoldCost, 1), "Gold",
-                    "+2% Rate of Fire for self",
-                    "+2% Rate of Fire for self",
-                    "resources\\in_game\\stat_rof.png",
-                    [](int unitId = -1) -> void {
-                        applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectROF, 0.98, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 2, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Build Speed for self",
-                    "+5% Build Speed for self",
-                    "resources\\shared/hud\\command\\military_camp_build_right_icon.png",
-                    [](int unitId = -1) -> void {
-                        applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectBuildPoints, 0.95, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 3, pow(humanBaseGoldCost, 1), "Gold",
-                    "+2% Movement Speed for self",
-                    "+2% Movement Speed for self",
-                    "resources\\in_game\\stat_speed.png",
-                    [](int unitId = -1) -> void {
-                        applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectSpeed, 1.02, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 2.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeEconomicGuild, 1, 0, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Hack Armor for self",
-                    "+5% Hack Armor for self",
-                    "resources\\in_game\\stat_hack_armor.png",
-                    [](int unitId = -1) -> void {
-                        applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectArmorHack, 1.05, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeEconomicGuild, 1, 1, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Pierce Armor for self",
-                    "+5% Pierce Armor for self",
-                    "resources\\in_game\\stat_pierce_armor.png",
-                    [](int unitId = -1) -> void {
-                        applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectArmorPierce, 1.05, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeEconomicGuild, 1, 2, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Crush Armor for self",
-                    "+5% Crush Armor for self",
-                    "resources\\in_game\\stat_crush_armor.png",
-                    [](int unitId = -1) -> void {
-                        applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectArmorCrush, 1.05, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-        addCommandWrapper(p, cUnitTypeEconomicGuild, 1, 3, pow(humanBaseGoldCost, 1), "Gold",
-                    "+5% Health for self",
-                    "+5% Health for self",
-                    "resources\\in_game\\stat_hp.png",
-                    [](int unitId = -1) -> void {
-                        applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectHitpoints, 1.05, cXSRelativityPercent);
-                        increaseCommandCost(unitId, 1.0);
-                    }
-                );
-    }
+void addEconomicGuildCommands(int p = -1){
+    addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 0, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+5% Attack Damage for self",
+                "+5% Attack Damage for self",
+                "resources\\shared\\static_color\\technologies\\bronze_weapons_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectDamageHack, 1.05, cXSRelativityPercent);
+                    applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectDamagePierce, 1.05, cXSRelativityPercent);
+                    applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectDamageCrush, 1.05, cXSRelativityPercent);
+                    applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectDamageDivine, 1.05, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 1, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+2% Rate of Fire for self",
+                "+2% Rate of Fire for self",
+                "resources\\in_game\\stat_rof.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyActionDataUpgradeToAllHumanTypes(unitId, cXSActionEffectROF, 0.98, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 2, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+5% Build Speed for self",
+                "+5% Build Speed for self",
+                "resources\\shared/hud\\command\\military_camp_build_right_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyDataUpgradeToAllHumanBuildings(unitId, cXSProtoEffectBuildPoints, 0.95, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 3, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+2% Movement Speed for self",
+                "+2% Movement Speed for self",
+                "resources\\in_game\\stat_speed.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectSpeed, 1.02, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 2.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeEconomicGuild, 1, 0, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+2% Hack Armor for self",
+                "+2% Hack Armor for self",
+                "resources\\in_game\\stat_hack_armor.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectArmorHack, 1.02, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeEconomicGuild, 1, 1, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+2% Pierce Armor for self",
+                "+2% Pierce Armor for self",
+                "resources\\in_game\\stat_pierce_armor.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectArmorPierce, 1.02, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeEconomicGuild, 1, 2, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+5% Crush Armor for self",
+                "+5% Crush Armor for self",
+                "resources\\in_game\\stat_crush_armor.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectArmorCrush, 1.05, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeEconomicGuild, 1, 3, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+5% Health for self",
+                "+5% Health for self",
+                "resources\\in_game\\stat_hp.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectHitpoints, 1.05, cXSRelativityPercent);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
 }
 
 void addGodPowerTierCommands(int p = -1, int building = -1, ref GodPowerData[] powers, int row = 0, int initialCost = 10) {
@@ -370,8 +396,9 @@ void addGodPowerTierCommands(int p = -1, int building = -1, ref GodPowerData[] p
             errorLog("Missing cooldown for god power " + powerName);
             continue;
         }
-        int plantType = addCommandWrapper(p, building, row, i, initialCost, "Gold",
+        int plantType = addCommandWrapper(p, building, row, i, initialCost, 0.01, "Gold",
                     "+1 " + powerName + " God Power", gpData.description, gpData.icon,
+                    true,
                     [](int unitId = -1) -> void {
                         int p = kbUnitGetPlayerID(unitId);
                         int key = getCommadCostKey(p, kbUnitGetProtoUnitID(unitId));
@@ -388,13 +415,11 @@ void addGodPowerTierCommands(int p = -1, int building = -1, ref GodPowerData[] p
     }
 }
 
-void addTempleCommands() {
-    for (int p = 1; p <= cNumberPlayers; p++) {
-        addGodPowerTierCommands(p, cUnitTypeTemple, g_humanT1GodPowers, 0, pow(humanBaseGoldCost, 3));
-        addGodPowerTierCommands(p, cUnitTypeTemple, g_humanT2GodPowers, 1, pow(humanBaseGoldCost, 4));
-        addGodPowerTierCommands(p, cUnitTypeTemple, g_humanT3GodPowers, 2, pow(humanBaseGoldCost, 5));
-        addGodPowerTierCommands(p, cUnitTypeTemple, g_humanT4GodPowers, 3, pow(humanBaseGoldCost, 6));
-    }
+void addTempleCommands(int p = -1) {
+    addGodPowerTierCommands(p, cUnitTypeShrine, g_humanT1GodPowers, 0, pow(humanBaseGoldCost, 3));
+    addGodPowerTierCommands(p, cUnitTypeShrine, g_humanT2GodPowers, 1, pow(humanBaseGoldCost, 4));
+    addGodPowerTierCommands(p, cUnitTypeShrine, g_humanT3GodPowers, 2, pow(humanBaseGoldCost, 5));
+    addGodPowerTierCommands(p, cUnitTypeShrine, g_humanT4GodPowers, 3, pow(humanBaseGoldCost, 6));
 }
 
 int zombieTrainableRowCapacity(int row = 0) {
@@ -413,7 +438,11 @@ void addWellOfUrdTierCommands(int p = -1, ref TrainableUnitData[] trainables, in
         }
         TrainableUnitData unitData = trainables[i];
         string zombieName = kbProtoUnitGetName(unitData.unitType);
-        trProtounitAddTrain(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, zombieName, row, i);
+        int col = i;
+        if (row == 3 && col >= 2){
+            col = col + 1; // Timeshift workaround
+        }
+        trProtounitAddTrain(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, zombieName, row, col);
         trModifyProtounitResource(zombieName, "Wood", p, cXSPUResourceEffectCost, woodCost, cXSRelativityAssign);
         trUnforbidProtounit(p, zombieName);
     }
@@ -437,10 +466,11 @@ void addZombieArmoryTierCommands(int p = -1, ref TrainableUnitData[] trainables,
         int zombieType = unitData.unitType;
         string zombieName = kbProtoUnitGetName(zombieType);
         trModifyProtounitData(zombieName, p, cXSProtoEffectBuildLimit, 0, cXSRelativityAssign);
-        int plantType = addCommandWrapper(p, cUnitTypeDwarvenArmory, row, i, unitData.initialCost, "Gold",
+        int plantType = addCommandWrapper(p, cUnitTypeDwarvenArmory, row, i, unitData.initialCost, 0.01, "Gold",
                     unitData.name,
                     unitData.description,
                     unitData.icon,
+                    true,
                     [](int unitId = -1) -> void {
                         int p = kbUnitGetPlayerID(unitId);
                         int key = getCommadCostKey(p, kbUnitGetProtoUnitID(unitId));
@@ -454,6 +484,170 @@ void addZombieArmoryTierCommands(int p = -1, ref TrainableUnitData[] trainables,
             cPlantToUnitTypeHashMap.put(getCommadCostKey(p, plantType), zombieType);
         }
     }
+}
+
+void addNobleHutCommands(int p = -1) {
+
+    addCommandWrapper(p, cUnitTypeNoblesHut, 0, 0, pow(zombieBaseGoldCost, 4), 30.0, "Gold",
+        "Pandemic",
+        "Increase your population limit by 20.",
+        "resources\shared\static_color\buildings\house_icon.png",
+        true,
+        [](int unitId = -1) -> void {
+            int p = kbUnitGetPlayerID(unitId);
+            trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeNoblesHut), p, kbProtoUnitGetName(kbUnitGetProtoUnitID(unitId)));
+            for (int i = 0; i < g_zombieOverlordUnitTypes.size(); i++) {
+                int zombieType = g_zombieOverlordUnitTypes[i];
+                trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectPopCapAddition, 20.0, cXSRelativityAbsolute);
+            }
+        }
+    );
+
+    addCommandWrapper(p, cUnitTypeNoblesHut, 1, 0, pow(zombieBaseGoldCost, 5), 60.0, "Gold",
+        "Rigor Mortis",
+        "Your zombies apply a 30% slow on hit for 3 seconds.",
+        "resources\chinese\static_color\abilities\kuafu_ability_b_icon.png",
+        true,
+        [](int unitId = -1) -> void {
+            int p = kbUnitGetPlayerID(unitId);
+            trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeNoblesHut), p, kbProtoUnitGetName(kbUnitGetProtoUnitID(unitId)));
+            for (int i = 0; i < g_trashZombieTypes.size(); i++){
+                int zombieType = g_trashZombieTypes[i];
+                trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
+                trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "RangedAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
+            }
+            for (int i = 0; i < g_otherZombieTypes.size(); i++){
+                int zombieType = g_otherZombieTypes[i];
+                trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
+                trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "RangedAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
+            }
+            for (int i = 0; i < g_zombieT1Trainables.size(); i++){
+                TrainableUnitData trainable = g_zombieT1Trainables[i];
+                int zombieType = trainable.unitType;
+                trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
+                trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "RangedAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
+            }
+            for (int i = 0; i < g_zombieT2Trainables.size(); i++){
+                TrainableUnitData trainable = g_zombieT2Trainables[i];
+                int zombieType = trainable.unitType;
+                trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
+                trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "RangedAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
+            }
+            for (int i = 0; i < g_zombieT3Trainables.size(); i++){
+                TrainableUnitData trainable = g_zombieT3Trainables[i];
+                int zombieType = trainable.unitType;
+                trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
+                trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "RangedAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
+            }
+            for (int i = 0; i < g_zombieT4Trainables.size(); i++){
+                TrainableUnitData trainable = g_zombieT4Trainables[i];
+                int zombieType = trainable.unitType;
+                trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
+                trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "RangedAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
+            }
+        }
+    );
+
+    addCommandWrapper(p, cUnitTypeNoblesHut, 2, 0, pow(zombieBaseGoldCost, 6), 90.0, "Gold",
+        "Contagion",
+        "Spawn another zombie on kill.",
+        "resources\egyptian\static_color\abilities\deathly_donative_ability_icon.png",
+        true,
+        [](int unitId = -1) -> void {
+            int p = kbUnitGetPlayerID(unitId);
+            trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeNoblesHut), p, kbProtoUnitGetName(kbUnitGetProtoUnitID(unitId)));
+            for (int i = 0; i < g_trashZombieTypes.size(); i++){
+                int zombieType = g_trashZombieTypes[i];
+                trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
+                trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "RangedAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
+            }
+            for (int i = 0; i < g_otherZombieTypes.size(); i++){
+                int zombieType = g_otherZombieTypes[i];
+                trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
+                trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "RangedAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
+            }
+            for (int i = 0; i < g_zombieT1Trainables.size(); i++){
+                TrainableUnitData trainable = g_zombieT1Trainables[i];
+                int zombieType = trainable.unitType;
+                trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
+                trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "RangedAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
+            }
+            for (int i = 0; i < g_zombieT2Trainables.size(); i++){
+                TrainableUnitData trainable = g_zombieT2Trainables[i];
+                int zombieType = trainable.unitType;
+                trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
+                trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "RangedAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
+            }
+            for (int i = 0; i < g_zombieT3Trainables.size(); i++){
+                TrainableUnitData trainable = g_zombieT3Trainables[i];
+                int zombieType = trainable.unitType;
+                trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
+                trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "RangedAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
+            }
+            for (int i = 0; i < g_zombieT4Trainables.size(); i++){
+                TrainableUnitData trainable = g_zombieT4Trainables[i];
+                int zombieType = trainable.unitType;
+                trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
+                trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "RangedAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
+            }
+        }
+    );
+
+    addCommandWrapper(p, cUnitTypeNoblesHut, 2, 1, pow(zombieBaseGoldCost, 6), 90.0, "Gold",
+        "Putrid Bile",
+        "When your zombies die, they release putrid bile that damages nearby enemies.",
+        "resources\atlantean\static_color\abilities\argus_ability_icon.png",
+        true,
+        [](int unitId = -1) -> void {
+            int p = kbUnitGetPlayerID(unitId);
+            trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeNoblesHut), p, kbProtoUnitGetName(kbUnitGetProtoUnitID(unitId)));
+            for (int i = 0; i < g_trashZombieTypes.size(); i++){
+                int zombieType = g_trashZombieTypes[i];
+                trProtounitModifySpawnData(kbProtoUnitGetName(zombieType), p, kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), cSpawnEventTypeDead, 1.0, cXSRelativityAbsolute, -1.0, -1.0);
+            }
+            for (int i = 0; i < g_otherZombieTypes.size(); i++){
+                int zombieType = g_otherZombieTypes[i];
+                trProtounitModifySpawnData(kbProtoUnitGetName(zombieType), p, kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), cSpawnEventTypeDead, 1.0, cXSRelativityAbsolute, -1.0, -1.0);
+            }
+            for (int i = 0; i < g_zombieT1Trainables.size(); i++){
+                TrainableUnitData trainable = g_zombieT1Trainables[i];
+                int zombieType = trainable.unitType;
+                trProtounitModifySpawnData(kbProtoUnitGetName(zombieType), p, kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), cSpawnEventTypeDead, 1.0, cXSRelativityAbsolute, -1.0, -1.0);
+            }
+            for (int i = 0; i < g_zombieT2Trainables.size(); i++){
+                TrainableUnitData trainable = g_zombieT2Trainables[i];
+                int zombieType = trainable.unitType;
+                trProtounitModifySpawnData(kbProtoUnitGetName(zombieType), p, kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), cSpawnEventTypeDead, 1.0, cXSRelativityAbsolute, -1.0, -1.0);
+            }
+            for (int i = 0; i < g_zombieT3Trainables.size(); i++){
+                TrainableUnitData trainable = g_zombieT3Trainables[i];
+                int zombieType = trainable.unitType;
+                trProtounitModifySpawnData(kbProtoUnitGetName(zombieType), p, kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), cSpawnEventTypeDead, 1.0, cXSRelativityAbsolute, -1.0, -1.0);
+            }
+            for (int i = 0; i < g_zombieT4Trainables.size(); i++){
+                TrainableUnitData trainable = g_zombieT4Trainables[i];
+                int zombieType = trainable.unitType;
+                trProtounitModifySpawnData(kbProtoUnitGetName(zombieType), p, kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), cSpawnEventTypeDead, 1.0, cXSRelativityAbsolute, -1.0, -1.0);
+            }
+        }
+    );
+
+    addCommandWrapper(p, cUnitTypeNoblesHut, 3, 0, pow(zombieBaseGoldCost, 7), 120.0, "Gold",
+        "Shifting Graves",
+        "Your buildings can be shifted to new locations.",
+        "resources\atlantean\static_color\technologies\temporal_chaos_icon.png",
+        true,
+        [](int unitId = -1) -> void {
+            int p = kbUnitGetPlayerID(unitId);
+            trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeNoblesHut), p, kbProtoUnitGetName(kbUnitGetProtoUnitID(unitId)));
+            trPlayerEnableTimeshift(p, true);
+            trPlayerTimeshiftAddEntry(p, kbProtoUnitGetName(cUnitTypeWellOfUrd), 0.5, 1.0);
+            trPlayerTimeshiftAddEntry(p, kbProtoUnitGetName(cUnitTypeDwarvenArmory), 0.5, 1.0);
+            trPlayerTimeshiftAddEntry(p, kbProtoUnitGetName(cUnitTypeMonumentToGods), 0.5, 1.0);
+            trPlayerTimeshiftAddEntry(p, kbProtoUnitGetName(cUnitTypeNoblesHut), 0.5, 1.0);
+        }
+    );
+
 }
 
 // Frees this player's command plants (listeners and train slots) so zombie commands can reuse them.
@@ -480,11 +674,13 @@ void convertCommandsToZombie(int p = -1) {
     deregisterHumanCommands(p);
     addZombieArmoryCommands(p);
     addZombieGodPowerCommands(p);
+    addWellOfUrdCommands(p);
+    addNobleHutCommands(p);
 }
 
-void addAllCommands() {
-    addArmoryCommands();
-    addSiegeCommands();
-    addEconomicGuildCommands();
-    addTempleCommands();
+void addAllInteractableCommands(int p = -1) {
+    addArmoryCommands(p);
+    addSiegeCommands(p);
+    addEconomicGuildCommands(p);
+    addTempleCommands(p);
 }

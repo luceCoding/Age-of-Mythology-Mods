@@ -106,8 +106,8 @@ void preModifyPlayerData(){
         trTechRemove(p, kbProtoUnitGetName(cUnitTypeEconomicGuild), cTechHandAxe);
         trTechRemove(p, kbProtoUnitGetName(cUnitTypeEconomicGuild), cTechPickaxe);
 
-        trTechRemove(p, kbProtoUnitGetName(cUnitTypeTemple), cTechOlympianParentage);
-        trTechRemove(p, kbProtoUnitGetName(cUnitTypeTemple), cTechOmniscience);
+        trTechRemove(p, kbProtoUnitGetName(cUnitTypeShrine), cTechOlympianParentage);
+        trTechRemove(p, kbProtoUnitGetName(cUnitTypeShrine), cTechOmniscience);
 
         trTechRemove(p, kbProtoUnitGetName(cUnitTypeSiegeWorks), cTechDraftHorses);
         trTechRemove(p, kbProtoUnitGetName(cUnitTypeSiegeWorks), cTechEngineers);
@@ -116,8 +116,8 @@ void preModifyPlayerData(){
         trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, "Eject");
         trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeDwarvenArmory), p, "SetGatherPoint");
 
-        trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeTemple), p, kbProtoUnitGetName(cUnitTypeRockGiant));
-        trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeTemple), p, kbProtoUnitGetName(cUnitTypeWanyudo));
+        trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeShrine), p, kbProtoUnitGetName(cUnitTypeRockGiant));
+        trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeShrine), p, kbProtoUnitGetName(cUnitTypeWanyudo));
 
         g_OnCreationListener.register(p, cUnitTypeTonalli, true, [](int unitId = -1) -> void {});
 

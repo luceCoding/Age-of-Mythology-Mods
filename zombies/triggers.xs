@@ -80,7 +80,6 @@ active
 {
     if (g_roleVoteComplete) {
         startInteractables();
-        addAllCommands();
         initializeZombies();
         initializeHumans();
         postModifyPlayerData();

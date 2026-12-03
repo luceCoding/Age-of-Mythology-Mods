@@ -48,13 +48,13 @@ const float zombieBaseWoodCost = 2.0;
 const float zombieBaseGoldCost = 2.0;
 const float baseWellOfUrdWoodCost = 45.0;
 
-const float humanBuildingsKillRewardWood = 4.0;
-const float humanBuildingsKillRewardGold = 2.0;
+const float humanBuildingsKillRewardWood = 2.0;
+const float humanBuildingsKillRewardGold = 1.0;
 const float humanBaseWoodCost = 2.0;
 const float humanBaseGoldCost = 2.0;
 
 const float g_alphaSensitivity = 2.5; // Responsiveness weight for zombie performance adjustments
-const float g_exponentK = 0.7; // Sub-linear team size exponent
+const float g_exponentK = 0.6; // Sub-linear team size exponent
 
 const float g_baseT1ZombieHP = 200.0;
 const float g_baseT1ZombieAttack = 10.0;
@@ -105,7 +105,6 @@ int[] g_bossTileUnitTypes = default;
 int[] g_playerIds = default;
 int[] g_playerCurrentHeroType = default;
 int[] g_playerCurrentHeroIndex = default;
-const float cBaseHeroCost = 20.0;
 
 void initializeGlobals(){
 
@@ -118,7 +117,7 @@ void initializeGlobals(){
     g_humanInteractableTypes.add(cUnitTypeEconomicGuild);
     g_humanInteractableTypes.add(cUnitTypeLighthouse);
     g_humanInteractableTypes.add(cUnitTypeToriiGate);
-    g_humanInteractableTypes.add(cUnitTypeTemple);
+    g_humanInteractableTypes.add(cUnitTypeShrine);
     g_humanInteractableTypes.add(cUnitTypeArmory);
     g_humanInteractableTypes.add(cUnitTypeSiegeWorks);
     g_humanInteractableTypes.add(cUnitTypeEconomicGuild);
@@ -136,7 +135,7 @@ void initializeGlobals(){
     g_humanHeroTypes.add(cUnitTypeHippolyta);
     g_humanHeroTypes.add(cUnitTypeTeixiptlaQuetz);
     g_humanHeroTypes.add(cUnitTypeIztaccihuatl);
-    g_humanHeroTypes.add(cUnitTypeBellerophon);
+    g_humanHeroTypes.add(cUnitTypeChironSPC);
     g_humanHeroTypes.add(cUnitTypeMidas);
     g_humanHeroTypes.add(cUnitTypePerseus);
     g_humanHeroTypes.add(cUnitTypeLiJing);
@@ -191,12 +190,6 @@ void initializeGlobals(){
     g_upgradeableHumanBuildings.add(cUnitTypeStatueOfLightning);
     g_upgradeableHumanBuildings.add(cUnitTypeSentinel);
 
-    g_trashZombieTypes.add(cUnitTypeMinion);
-    g_trashZombieTypes.add(cUnitTypeTlacanexquimilliSPC);
-    g_trashZombieTypes.add(cUnitTypeTartarianSpawn);
-    g_trashZombieTypes.add(cUnitTypeTzitzimitl);
-    g_trashZombieTypes.add(cUnitTypeMummy);
-
     g_bossTileUnitTypes.add(cUnitTypeMinotaur);
     // g_bossTileUnitTypes.add(cUnitTypeAutomaton);
     g_bossTileUnitTypes.add(cUnitTypeDraugr);
@@ -205,6 +198,12 @@ void initializeGlobals(){
     g_bossTileUnitTypes.add(cUnitTypeSoulGuide);
     g_bossTileUnitTypes.add(cUnitTypeArgus);
     g_bossTileUnitTypes.add(cUnitTypeCentimanus);
+
+    g_trashZombieTypes.add(cUnitTypeMinion);
+    g_trashZombieTypes.add(cUnitTypeTlacanexquimilliSPC);
+    g_trashZombieTypes.add(cUnitTypeTartarianSpawn);
+    g_trashZombieTypes.add(cUnitTypeTzitzimitl);
+    g_trashZombieTypes.add(cUnitTypeMummy);
 
     g_otherZombieTypes.add(cUnitTypeCarnivora);
     g_otherZombieTypes.add(cUnitTypeInfestedDen);

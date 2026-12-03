@@ -82,6 +82,8 @@ void setupZombiesPost(){
         trModifyProtounitResource(kbProtoUnitGetName(cUnitTypeNoblesHut), "Wood", p, cXSPUResourceEffectCost, baseWellOfUrdWoodCost * 1.75, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNoblesHut), p, cXSProtoEffectBuildPoints, 60.0, cXSRelativityAssign);
         trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "", "Used to purchase zombie upgrades.", "Used to purchase zombie upgrades.");
+        trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "Eject");
+        trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "SetGatherPoint");
 
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeOnmoraki), p, cXSProtoEffectHitpoints, 0.25, cXSRelativityPercent);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNidhogg), p, cXSProtoEffectHitpoints, 0.2, cXSRelativityPercent);
@@ -94,6 +96,9 @@ void setupZombiesPost(){
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallLong), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallConnector), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallGate), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
+
+        trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), "SelfDestructAttack", p, cXSActionEffectDamageDivine, 10, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), "SelfDestructAttack", kbUnitTypeGetName(cUnitTypeHero), p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
 
         trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeCarnivora), "HandAttack", p, cXSActionEffectDamageCrush, 25, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeCarnivora), p, cXSProtoEffectArmorPierce, 0.9, cXSRelativityAssign);
@@ -530,7 +535,6 @@ void initializeZombies(){
             g_bspZombieSpawnLocation.y,
             g_bspZombieSpawnLocation.z + offsetZ));
         registerZombieRespawn(p);
-        addWellOfUrdCommands(p);
         spawnIndex = spawnIndex + 1;
     }
     trPaintTerrainCircularBySubtypeName("Hades Cracked 1", g_bspZombieSpawnLocation, 15.0, true);

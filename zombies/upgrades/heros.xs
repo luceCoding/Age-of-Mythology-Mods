@@ -1,5 +1,5 @@
 int addMutateToHeroCommand(int p = -1, int row = 0, int col = 0, float cost = 0.0, int targetType = cUnitTypeVillagerAtlanteanHero){
-    int plantType = addCommand(p, targetType, row, col, cost, "Wood",
+    int plantType = addCommand(p, targetType, row, col, cost, 0.01, "Wood",
         "To Arms!",
         "Transforms to a warrior",
         "resources\\nature\\relics\\relic_chinese_sword_icon.png",
@@ -19,7 +19,7 @@ int addMutateToHeroCommand(int p = -1, int row = 0, int col = 0, float cost = 0.
 }
 
 int addMutateToVillagerCommand(int p = -1, int row = 0, int col = 0, float cost = 0.0, int targetType = cUnitTypeVillagerAtlanteanHero){
-    int plantType = addCommand(p, targetType, row, col, cost, "Wood",
+    int plantType = addCommand(p, targetType, row, col, cost, 0.01, "Wood",
         "To Work!",
         "Transforms to a villager",
         "resources\\nature\\relics\\relic_tools_icon.png",
@@ -71,7 +71,7 @@ void initializeHeroSkillTree() {
             "Upgrade to " + kbProtoUnitGetDisplayName(0, heroType),
             "Upgrade hero to " + kbProtoUnitGetDisplayName(0, heroType),
             kbProtoUnitGetIconPath(0, heroType),
-            "Gold", cBaseHeroCost * heroTier, 0, col,
+            "Gold", pow(humanBaseGoldCost, heroTier + 3), 0, col,
             [](int unitId = -1) -> void {
                 int p = kbUnitGetPlayerID(unitId);
                 int heroIndex = g_heroIndexBySkillNode[g_playerCurrentSkillNode[p]];

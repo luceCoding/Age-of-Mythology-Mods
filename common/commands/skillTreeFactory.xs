@@ -166,7 +166,7 @@ int createSkillCommand(int p = -1, int nodeId = -1, int targetType = -1,
         return plantType;
     }
 
-    plantType = addCommand(p, targetType, row, col, node.m_cost, node.m_resource,
+    plantType = addCommand(p, targetType, row, col, node.m_cost, 0.01, node.m_resource,
         node.m_name, node.m_description, node.m_icon,
         [](int unitId = -1) -> void {
             int p = kbUnitGetPlayerID(unitId);

@@ -189,6 +189,7 @@ void setupHumansPost(){
             "Ward tower", 
             "Blocks god powers",
             "Blocks god powers");
+        addAllInteractableCommands(p);
     }
 }
 

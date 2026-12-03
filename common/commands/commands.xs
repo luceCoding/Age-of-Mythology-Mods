@@ -16,7 +16,7 @@ void configureCommand(int p = 1, int targetProtoType = -1, int plantType = -1, i
 
 // Allocates a plant for the command, registers it, and returns the plant type used.
 int addCommand(int p = 1, int targetProtoType = -1, int row = 0, int col = 0,
-                    float initialCost = 0.0,
+                    float initialCost = 0.0, float trainPoints = 0.01,
                     string resource = "", string name = "", string description = "", string icon = "", 
                     void(int) event = [](int unitId = -1) -> void {}) {
 
@@ -43,7 +43,7 @@ int addCommand(int p = 1, int targetProtoType = -1, int row = 0, int col = 0,
     trProtoUnitSetFlag(p, plantName, "AlwaysAllowOverPopCap", true);
     trProtoUnitSetFlag(p, plantName, "Invulnerable", true);
     trUnforbidProtounit(p, plantName);
-    trModifyProtounitData(plantName, p, cXSProtoEffectTrainPoints, 0.01, cXSRelativityAssign);
+    trModifyProtounitData(plantName, p, cXSProtoEffectTrainPoints, trainPoints, cXSRelativityAssign);
     trProtoUnitSetUnitType(p, plantName, COMMAND_TYPE_NAME, true);
     configureCommand(p, targetProtoType, plantType, row, col, initialCost, resource, name, description, icon);
     trModifyProtounitData(plantName, p, cXSProtoEffectBuildLimit, 1, cXSRelativityAssign);
