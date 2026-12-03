@@ -322,7 +322,7 @@ void preModifyPlayerData(){
         trProtoUnitSetFlag(cHumanAIPlayer, kbProtoUnitGetName(interactableType), "WitherDoesDamage", true);
         g_OnCreationListener.register(cHumanAIPlayer, interactableType, false, [](int unitId = -1) -> void {
                 selectSingle(unitId);
-                if (kbUnitGetProtoUnitID(unitId) != cUnitTypeToriiGate){
+                if (kbUnitGetProtoUnitID(unitId) != cUnitTypeToriiGate && kbUnitGetProtoUnitID(unitId) != cUnitTypeShrine){
                     trUnitSetScale(0.5, 0.5, 0.5);
                 }
                 g_humanInteractableObjects.add(unitId);

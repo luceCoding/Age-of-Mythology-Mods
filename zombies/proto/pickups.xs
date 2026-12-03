@@ -1,16 +1,21 @@
 void handlePickup(int pickupId = -1, int pickerId = -1){
     int picker = kbUnitGetPlayerID(pickerId);
     int pickupType = kbUnitGetProtoUnitID(pickupId);
-    if (pickupType == cUnitTypeGoldPile) {
-        trPlayerGrantResources(picker, "Gold", xsRandInt(1, xsFloatToInt(xsIntToFloat(cNumberPlayers) * cGoldPickupMultiplier)));
-    } else if (pickupType == cUnitTypeWoodPileLarge) {
-        trPlayerGrantResources(picker, "Wood", xsRandInt(10, 10+cNumberPlayers));
+    switch(pickupType){
+        case cUnitTypeGoldPile: {
+            trPlayerGrantResources(picker, "Gold", xsRandInt(1, xsFloatToInt(xsIntToFloat(cNumberPlayers) * cGoldPickupMultiplier)));
+            break;
+        }
+        case cUnitTypeWoodPileLarge: {
+            trPlayerGrantResources(picker, "Wood", xsRandInt(10, 10+cNumberPlayers));
+            break;
+        }
     }
     trSoundsetPlayPlayer(picker, "TributeReceived");
 }
 
 void registerPickupPicker(int unitId = -1){
-    g_PickupManager.registerPicker(unitId, 0.5, true, handlePickup);
+    g_PickupManager.registerPicker(unitId, handlePickup);
 }
 
 void setPickups(){
@@ -72,12 +77,12 @@ void setPickups(){
     g_OnCreationListener.register(0, cUnitTypeWoodPileLarge, false, [](int unitId = -1) -> void {
             selectSingle(unitId);
             trUnitSetScale(0.25, 0.25, 0.25);
-            onPickupCreated(unitId);
+            onPickupCreated(unitId, 0.5);
         }
     );
 
     g_OnCreationListener.register(0, cUnitTypeGoldPile, false, [](int unitId = -1) -> void {
-            onPickupCreated(unitId);
+            onPickupCreated(unitId, 0.5);
         }
     );
 

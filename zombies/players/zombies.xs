@@ -241,7 +241,7 @@ void permaBuffTrainableZombies(int p = -1, ref TrainableUnitData[] trainables, f
 
 void permaDailyBuffZombies(){
 
-    float finalHPBuff = max(g_director.processEndOfDay(), 1.0 + (max(xsIntToFloat(countLivingHumanPlayers()), 1.0) / 100));
+    float finalHPBuff = max(g_director.processEndOfDay(), 1.02);
     for (int p = 1; p < cNumberPlayers; p++) {
         if (g_finalTeams[p] == 2){
             trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);

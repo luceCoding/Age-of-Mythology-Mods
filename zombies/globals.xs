@@ -54,7 +54,7 @@ const float humanBaseWoodCost = 2.0;
 const float humanBaseGoldCost = 2.0;
 
 const float g_alphaSensitivity = 2.5; // Responsiveness weight for zombie performance adjustments
-const float g_exponentK = 0.6; // Sub-linear team size exponent
+const float g_exponentK = 0.7; // Sub-linear team size exponent
 
 const float g_baseT1ZombieHP = 200.0;
 const float g_baseT1ZombieAttack = 10.0;
