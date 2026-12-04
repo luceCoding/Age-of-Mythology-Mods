@@ -64,6 +64,8 @@ void generate()
     // zombies/mapGen/tiles/dungeonDefaultTile.xs
     // zombies/mapGen/tiles/tombTiles.xs
     // zombies/mapGen/tiles/bossTile.xs
+    // zombies/mapGen/tiles/vaultTile.xs
+    // zombies/mapGen/tiles/obsidianTile.xs
     // zombies/mapGen/tileFactory.xs
 
     // zombies/mapGen/director/buildingTracker.xs

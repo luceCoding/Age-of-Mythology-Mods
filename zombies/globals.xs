@@ -56,15 +56,14 @@ const float humanBaseGoldCost = 2.0;
 
 const float g_alphaSensitivity = 2.5; // Responsiveness weight for zombie performance adjustments
 const float g_exponentK = 0.7; // Sub-linear team size exponent
+const float g_targetZombieDestruction = 0.2;
+const float g_minDailyBuff = 1.02;
+const float g_maxDailyBuff = 1.25;
 
 const float g_baseT1ZombieHP = 200.0;
 const float g_baseT1ZombieAttack = 10.0;
 const float g_baseT1ZombieHackArmor = 0.35;
 const float g_baseT1ZombiePierceArmor = 0.40;
-
-const float g_targetZombieDestruction = 0.2;
-const float g_minDailyBuff = 1.01;
-const float g_maxDailyBuff = 1.25;
 
 const int woodEvery20Seconds = 10;
 const int goldEvery20Seconds = 1;
@@ -234,7 +233,7 @@ void initializeGlobals(){
     g_zombieT4Trainables.add(createTrainableUnitData(cUnitTypeNidhogg, pow(zombieBaseGoldCost, 7)));
     g_zombieT4Trainables.add(createTrainableUnitData(cUnitTypeMictlantecuhtli, pow(zombieBaseGoldCost, 7)));
 
-    g_isZombieAutoAttack = new bool(cNumberPlayers, true);
+    g_isZombieAutoAttack = new bool(cNumberPlayers, false);
 
     g_humanT1GodPowers.add(createGodPowerData(
                             cProtoPowerSentinel,

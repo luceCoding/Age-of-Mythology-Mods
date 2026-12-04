@@ -551,7 +551,7 @@ void addNobleHutCommands(int p = -1) {
         }
     );
 
-    addCommandWrapper(p, cUnitTypeNoblesHut, 1, 0, pow(zombieBaseGoldCost, 5), 60.0, "Gold",
+    addCommandWrapper(p, cUnitTypeNoblesHut, 1, 0, pow(zombieBaseGoldCost, 5), 45.0, "Gold",
         "Rigor Mortis",
         "Your zombies apply a 30% slow on hit for 3 seconds.",
         "resources\chinese\static_color\abilities\kuafu_ability_b_icon.png",
@@ -596,7 +596,7 @@ void addNobleHutCommands(int p = -1) {
         }
     );
 
-    addCommandWrapper(p, cUnitTypeNoblesHut, 2, 0, pow(zombieBaseGoldCost, 6), 90.0, "Gold",
+    addCommandWrapper(p, cUnitTypeNoblesHut, 2, 0, pow(zombieBaseGoldCost, 6), 60.0, "Gold",
         "Contagion",
         "Spawn another zombie on kill.",
         "resources\egyptian\static_color\abilities\deathly_donative_ability_icon.png",
@@ -641,7 +641,7 @@ void addNobleHutCommands(int p = -1) {
         }
     );
 
-    addCommandWrapper(p, cUnitTypeNoblesHut, 2, 1, pow(zombieBaseGoldCost, 6), 90.0, "Gold",
+    addCommandWrapper(p, cUnitTypeNoblesHut, 2, 1, pow(zombieBaseGoldCost, 6), 60.0, "Gold",
         "Putrid Bile",
         "When your zombies die, they release putrid bile that damages nearby enemies.",
         "resources\atlantean\static_color\abilities\argus_ability_icon.png",
@@ -680,7 +680,7 @@ void addNobleHutCommands(int p = -1) {
         }
     );
 
-    addCommandWrapper(p, cUnitTypeNoblesHut, 3, 0, pow(zombieBaseGoldCost, 7), 120.0, "Gold",
+    addCommandWrapper(p, cUnitTypeNoblesHut, 3, 0, pow(zombieBaseGoldCost, 7), 75.0, "Gold",
         "Shifting Graves",
         "Your buildings can be shifted to new locations.",
         "resources\atlantean\static_color\technologies\temporal_chaos_icon.png",

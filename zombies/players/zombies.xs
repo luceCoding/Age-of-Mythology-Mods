@@ -198,7 +198,7 @@ void setupZombiesPost(){
             godPower.redefineGodPower(p);
         }
 
-        addZombieAutoAttackSkill(p);
+        // addZombieAutoAttackSkill(p);
 
     }
 }

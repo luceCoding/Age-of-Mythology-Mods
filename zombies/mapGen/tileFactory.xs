@@ -1,7 +1,9 @@
-const int numberOfTileSets = 3;
-const int cDungeonDefaultRoomTileSetWeight = 100;
-const int cDungeonGraveyardTileSetWeight = 5;
-const int cDungeonBossTileSetWeight = 20;
+const int numberOfTileSets = 5;
+const int cDungeonDefaultRoomTileSetWeight = 128;
+const int cDungeonGraveyardTileSetWeight = 16;
+const int cDungeonBossTileSetWeight = 16;
+const int cDungeonObsidianTileSetWeight = 16;
+const int cDungeonVaultTileSetWeight = 16;
 
 const int cDungeonDefaultRoomTileSetMinimumRooms = 0;
 const int cDungeonDefaultRoomTileSetMaximumRooms = cMaxInt;
@@ -9,8 +11,14 @@ const int cDungeonDefaultRoomTileSetMaximumRooms = cMaxInt;
 const int cDungeonTombTileSetMinimumRooms = 1;
 const int cDungeonTombTileSetMaximumRooms = 1;
 
-const int cDungeonBossTileSetMinimumRooms = 3;
-const int cDungeonBossTileSetMaximumRooms = 5;
+const int cDungeonBossTileSetMinimumRooms = 1;
+const int cDungeonBossTileSetMaximumRooms = 4;
+
+const int cDungeonVaultTileSetMinimumRooms = 0;
+const int cDungeonVaultTileSetMaximumRooms = 2;
+
+const int cDungeonObsidianTileSetMinimumRooms = 0;
+const int cDungeonObsidianTileSetMaximumRooms = 2;
 
 const float cDungeonTileSize = 9.0;
 const int cDungeonConnectivityAttempts = 1000;
@@ -29,6 +37,8 @@ int getDungeonRoomTileSetWeight(int tileSetIndex = 0) {
     if (tileSetIndex == 0) return cDungeonDefaultRoomTileSetWeight;
     if (tileSetIndex == 1) return cDungeonGraveyardTileSetWeight;
     if (tileSetIndex == 2) return cDungeonBossTileSetWeight;
+    if (tileSetIndex == 3) return cDungeonVaultTileSetWeight;
+    if (tileSetIndex == 4) return cDungeonObsidianTileSetWeight;
     return 0;
 }
 
@@ -36,6 +46,8 @@ int getDungeonRoomTileSetMinimumRooms(int tileSetIndex = 0) {
     if (tileSetIndex == 0) return cDungeonDefaultRoomTileSetMinimumRooms;
     if (tileSetIndex == 1) return cDungeonTombTileSetMinimumRooms;
     if (tileSetIndex == 2) return cDungeonBossTileSetMinimumRooms;
+    if (tileSetIndex == 3) return cDungeonVaultTileSetMinimumRooms;
+    if (tileSetIndex == 4) return cDungeonObsidianTileSetMinimumRooms;
     return 0;
 }
 
@@ -43,6 +55,8 @@ int getDungeonRoomTileSetMaximumRooms(int tileSetIndex = 0) {
     if (tileSetIndex == 0) return cDungeonDefaultRoomTileSetMaximumRooms;
     if (tileSetIndex == 1) return cDungeonTombTileSetMaximumRooms;
     if (tileSetIndex == 2) return cDungeonBossTileSetMaximumRooms;
+    if (tileSetIndex == 3) return cDungeonVaultTileSetMaximumRooms;
+    if (tileSetIndex == 4) return cDungeonObsidianTileSetMaximumRooms;
     return 0;
 }
 
@@ -50,6 +64,8 @@ Tile[] createDungeonRoomTileSet(int tileSetIndex = 0) {
     if (tileSetIndex == 0) return createDungeonDefaultTileTypes();
     if (tileSetIndex == 1) return createTombTileTypes();
     if (tileSetIndex == 2) return createBossTileTypes();
+    if (tileSetIndex == 3) return createVaultTileTypes();
+    if (tileSetIndex == 4) return createObsidianTileTypes();
     return new Tile(0);
 }
 

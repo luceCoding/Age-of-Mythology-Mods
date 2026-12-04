@@ -498,6 +498,7 @@ void postModifyPlayerData(){
         trTechSetStatus(p, cTechWatchTower, cTechStatusActive);
         trTechSetStatus(p, cTechTzompantliWatchTower, cTechStatusActive);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+        setBonusAttackAganistType(p, cUnitTypeCirce, cUnitTypeMythUnit, 3.0);
 
         for (int i = 0; i < g_upgradeableHumanBuildings.size(); i++){
             int unitType = g_upgradeableHumanBuildings[i];
@@ -513,9 +514,18 @@ void postModifyPlayerData(){
     setBonusAttackAganistType(0, cUnitTypeLargeScorpion, cUnitTypeAbstractVillager, 0.25);
     setBonusAttackAganistType(0, cUnitTypeLargeScorpion, cUnitTypeHero, 0.5);
     setBonusAttackAganistType(0, cUnitTypeHadesShade, cUnitTypeAbstractVillager, 0.25);
-    setBonusAttackAganistType(0, cUnitTypeHadesShade, cUnitTypeHero, 0.5);
+    setBonusAttackAganistType(0, cUnitTypeHadesShade, cUnitTypeHero, 1.0);
     setBonusAttackAganistType(0, cUnitTypeMinion, cUnitTypeAbstractVillager, 0.25);
     setBonusAttackAganistType(0, cUnitTypeMinion, cUnitTypeHero, 0.5);
+    trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeChanequeIdol), "BeamAttack", 0, cXSActionEffectRange, 10.0, cXSRelativityAssign);
+
+    trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeAutomaton), "RecoverableDeathHeal", false);
+    setBonusAttackAganistType(0, cUnitTypeAutomaton, cUnitTypeHero, 1.0);
+
+    for (int i = 0; i < g_bossTileUnitTypes.size(); i++){
+        int bossType = g_bossTileUnitTypes[i];
+        setBonusAttackAganistType(0, bossType, cUnitTypeHero, 1.0);
+    }
 
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth * max(1, (g_zombieUnitCount)), cXSRelativityAssign);
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall2), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth * max(1, (g_zombieUnitCount)), cXSRelativityAssign);

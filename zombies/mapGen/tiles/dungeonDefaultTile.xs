@@ -1,6 +1,6 @@
 const int cOpenTileWeight = 128;
 const int cSingleWallTileWeight = 256;
-const int cCornerWeight = 64;
+const int cCornerWeight = 32;
 const int ctBoneWallTileWeight = 32;
 const int cCrossTileWeight = 32;
 const int cLargeOpenTileWeight = 16;
