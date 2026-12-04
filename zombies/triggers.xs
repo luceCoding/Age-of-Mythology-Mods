@@ -109,7 +109,7 @@ active
             trGodPowerGrant(p, "MeteorSPC", 99, 0, false, false);
             trGodPowerGrant(p, "UnderworldPassage", 99, 0, false, false);
             trGodPowerGrant(p, "Creation", 99, 0, false, false);
-            trGodPowerGrant(p, "SmitingGust", 99, 0, false, false);
+            trGodPowerGrant(p, "DivineSlash", 99, 0, false, false);
         }
         xsDisableSelf();
     }

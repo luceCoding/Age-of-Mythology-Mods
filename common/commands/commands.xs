@@ -3,6 +3,9 @@ string COMMAND_TYPE_NAME = "LegendHero";
 
 void configureCommand(int p = 1, int targetProtoType = -1, int plantType = -1, int row = 0, int col = 0,
                       float cost = 0.0, string resource = "", string name = "", string description = "", string icon = "") {
+    if (p < 0 || p > cNumberPlayers || targetProtoType < 0 || plantType < 0 || row < 0 || col < 0) {
+        return;
+    }
     string plantName = kbProtoUnitGetName(plantType);
     trProtoUnitChangeName(plantName, p, name, description, description);
     trProtoUnitSetIcon(plantName, p, icon);
@@ -20,6 +23,9 @@ int addCommand(int p = 1, int targetProtoType = -1, int row = 0, int col = 0,
                     string resource = "", string name = "", string description = "", string icon = "", 
                     void(int) event = [](int unitId = -1) -> void {}) {
 
+    if (p < 0 || p > cNumberPlayers || targetProtoType < 0 || row < 0 || col < 0) {
+        return -1;
+    }
     int plantType = g_PlantAllocator.allocate(p, targetProtoType);
     if (plantType == -1) {
         return -1;

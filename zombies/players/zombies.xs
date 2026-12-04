@@ -20,6 +20,9 @@ int countLivingHumanPlayers(){
 }
 
 void addTrainBuilding(string targetProto = "", int cUnitType = -1, int p = -1, int row = 0, int col = 0, int buildLimit = 1){
+    if (targetProto == "" || cUnitType < 0 || p < 0 || p > cNumberPlayers) {
+        return;
+    }
     trProtounitAddTrain(targetProto, p, kbProtoUnitGetName(cUnitType), row, col);
     trModifyProtounitActionUnitType(targetProto, "Build", kbUnitTypeGetName(cUnitTypeBuilding), p, cXSActionProtoEffectWorkRate, 1.0, cXSRelativityAssign);
     trModifyProtounitData(kbProtoUnitGetName(cUnitType), p, cXSProtoEffectBuildLimit, buildLimit, cXSRelativityAssign);
@@ -27,6 +30,9 @@ void addTrainBuilding(string targetProto = "", int cUnitType = -1, int p = -1, i
 }
 
 void applyForAllZombies(int p = -1, int zombieType = -1){
+    if (p < 0 || p > cNumberPlayers || zombieType < 0) {
+        return;
+    }
     trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), true);
     trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeAbstractSiegeShip), true);
     trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeLogicalTypeDivineImmunity), false);
@@ -44,6 +50,9 @@ void applyForAllZombies(int p = -1, int zombieType = -1){
 }
 
 void setupTrainableZombies(int p = -1, ref TrainableUnitData[] trainables, float scaleFactor = 1.0) {
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     for (int i = 0; i < trainables.size(); i++) {
         TrainableUnitData unitData = trainables[i];
         trModifyProtounitData(kbProtoUnitGetName(unitData.unitType), p, cXSProtoEffectHitpoints, scaleFactor, cXSRelativityPercent);
@@ -94,8 +103,10 @@ void setupZombiesPost(){
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallShort), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallMedium), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallLong), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
-        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallConnector), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallGate), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeWall), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeWall2), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeWall3), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
 
         trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), "SelfDestructAttack", p, cXSActionEffectDamageDivine, 10, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), "SelfDestructAttack", kbUnitTypeGetName(cUnitTypeHero), p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
@@ -193,10 +204,16 @@ void setupZombiesPost(){
 }
 
 int spawnZombieLord(int p = -1, vector v = cInvalidVector){
+    if (p < 0 || p > cNumberPlayers || g_zombieOverlordUnitTypes.size() == 0) {
+        return -1;
+    }
     int zombieId = trUnitCreateForced(
         kbProtoUnitGetName(g_zombieOverlordUnitTypes[0]),
         v.x, v.y, v.z,
         0, p);
+    if (zombieId < 0) {
+        return -1;
+    }
     trModifyProtounitData(kbProtoUnitGetName(g_zombieOverlordUnitTypes[0]), p, cXSProtoEffectHitpoints, 1.1, cXSRelativityPercent);
     selectSingle(zombieId);
     trUnitMakeInvulnerable(true);
@@ -214,12 +231,21 @@ int spawnZombieLord(int p = -1, vector v = cInvalidVector){
 }
 
 int createZombieLord(int p = -1, vector v = cInvalidVector){
+    if (p < 0 || p > cNumberPlayers) {
+        return -1;
+    }
     int zombieId = spawnZombieLord(p, v);
+    if (zombieId < 0) {
+        return -1;
+    }
     convertCommandsToZombie(p);
     return zombieId;
 }
 
 void permaBuffAZombie(int zombieType = -1, int p = -1, float finalHPBuff = 0){
+    if (zombieType < 0 || p < 0 || p > cNumberPlayers) {
+        return;
+    }
     // trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectLifespan, 10.0, cXSRelativityAbsolute);
     trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectHitpoints, finalHPBuff, cXSRelativityPercent);
     trModifyProtounitAction(kbProtoUnitGetName(zombieType), "HandAttack", p, cXSActionEffectDamageHack, 1.01, cXSRelativityPercent);
@@ -233,6 +259,9 @@ void permaBuffAZombie(int zombieType = -1, int p = -1, float finalHPBuff = 0){
 }
 
 void permaBuffTrainableZombies(int p = -1, ref TrainableUnitData[] trainables, float finalHPBuff = 0.0) {
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     for (int i = 0; i < trainables.size(); i++) {
         TrainableUnitData unitData = trainables[i];
         permaBuffAZombie(unitData.unitType, p, finalHPBuff);
@@ -267,6 +296,9 @@ void permaDailyBuffZombies(){
 }
 
 void setTrainableZombieRegen(int p = -1, ref TrainableUnitData[] trainables, float regen = 0.0) {
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     for (int i = 0; i < trainables.size(); i++) {
         TrainableUnitData unitData = trainables[i];
         trModifyProtounitData(kbProtoUnitGetName(unitData.unitType), p, cXSProtoEffectUnitRegenRate, regen, cXSRelativityAssign);
@@ -333,6 +365,9 @@ int getRandomAliveBuilding(){
 
 // Spawns a minion at the zombie unit's position, owned by the zombie's player.
 int createTrashMinion(int unitID = -1, int minionTier = 0){
+    if (unitID < 0) {
+        return -1;
+    }
     if (g_isNight == false && g_dayNumber == 1) {
         return -1;
     }
@@ -341,6 +376,9 @@ int createTrashMinion(int unitID = -1, int minionTier = 0){
     vector zombiePos = kbUnitGetTruePosition(unitID);
     int minionType = g_trashZombieTypes[xsFloatToInt(max(0, min(minionTier, g_trashZombieTypes.size() - 1)))];
     int minionId = trUnitCreate(kbProtoUnitGetName(minionType), zombiePos.x, zombiePos.y, zombiePos.z, xsRandInt(0, 359), p);
+    if (minionId < 0) {
+        return -1;
+    }
     if (g_isNight == true && (g_dayNumber % bloodMoonCycle == 0)){
         float duration = g_nightDurationMS / 1000;
         selectSingle(minionId);
@@ -355,7 +393,7 @@ int createTrashMinion(int unitID = -1, int minionTier = 0){
 }
 
 void orderToAutoAttackUnit(int minionId = -1, int unitId = -1){
-    if (minionId == -1 || unitId == -1) { return; }
+    if (minionId < 0 || unitId < 0) { return; }
     vector unitPos = kbUnitGetTruePosition(unitId);
     selectSingle(minionId);
     trUnitMoveToPoint(unitPos.x, unitPos.y, unitPos.z, -1, true, false, 1.0);
@@ -395,6 +433,9 @@ void endGameTeamTwoWin(){
 }
 
 void registerZombieRespawn(int player = -1){
+    if (player < 0 || player > cNumberPlayers) {
+        return;
+    }
     g_OnCreationListener.register(player, cUnitTypeCinematicBlockSpawnPoint, true, [](int unitId = -1) -> void {
             int p = kbUnitGetPlayerID(unitId);
             if (g_finalTeams[p] == 1){

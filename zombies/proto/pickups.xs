@@ -1,4 +1,7 @@
 void handlePickup(int pickupId = -1, int pickerId = -1){
+    if (pickupId < 0 || pickerId < 0) {
+        return;
+    }
     int picker = kbUnitGetPlayerID(pickerId);
     int pickupType = kbUnitGetProtoUnitID(pickupId);
     switch(pickupType){
@@ -15,6 +18,9 @@ void handlePickup(int pickupId = -1, int pickerId = -1){
 }
 
 void registerPickupPicker(int unitId = -1){
+    if (unitId < 0) {
+        return;
+    }
     g_PickupManager.registerPicker(unitId, handlePickup);
 }
 
@@ -34,15 +40,15 @@ void setPickups(){
             selectSingle(unitId);
             trUnitConvert(cHumanAIPlayer);
             trUnitChangeName("Treasure Chest");
-            vector v = kbUnitGetTruePosition(unitId);
-            int nJars = xsRandInt(0, 3);
-            for (int i = 0; i < nJars; i++){
-                float jitterX = xsRandFloat(1, 3.0);
-                float jitterZ = xsRandFloat(1, 3.0);
-                trUnitCreateForced(kbProtoUnitGetName(cUnitTypeCanopicJars), v.x + jitterX, v.y, v.z + jitterZ, xsRandFloat(0, 359), 0, true);
-            }
+            // vector v = kbUnitGetTruePosition(unitId);
+            // int nJars = xsRandInt(0, 3);
+            // for (int i = 0; i < nJars; i++){
+            //     float jitterX = xsRandFloat(1, 3.0);
+            //     float jitterZ = xsRandFloat(1, 3.0);
+            //     trUnitCreateForced(kbProtoUnitGetName(cUnitTypeCanopicJars), v.x + jitterX, v.y, v.z + jitterZ, xsRandFloat(0, 359), 0, true);
+            // }
             if (xsRandInt(0, 3) == 0) { trUnitSetHeading(xsRandInt(0, 30)); }
-            if (xsRandInt(0, 5) == 0) { trUnitDestroy(); }
+            // if (xsRandInt(0, 5) == 0) { trUnitDestroy(); }
             if (trUnitAlive()){
                 g_treasureChestObjects.add(unitId);
             }
@@ -67,6 +73,9 @@ void setPickups(){
             vector v = kbUnitGetTruePosition(unitId);
             int lootType = g_lootDrops[xsRandInt(0, g_lootDrops.size()-1)];
             int createdUnitID = trUnitCreateForced(kbProtoUnitGetName(lootType), v.x, v.y, v.z, xsRandInt(0, 359), 0);
+            if (createdUnitID < 0) {
+                return;
+            }
             if (lootType == cUnitTypeWoodPileLarge){
                 selectSingle(createdUnitID);
                 trUnitSetScale(0.25, 0.25, 0.25);

@@ -1,4 +1,7 @@
 void initializeBuildingForGarrison(int p = 0, int cUnitTypeBuildingType = -1){
+    if (p < 0 || p > cNumberPlayers || cUnitTypeBuildingType < 0) {
+        return;
+    }
     string building = kbProtoUnitGetName(cUnitTypeBuildingType);
 
     if (p == cHumanAIPlayer){
@@ -392,13 +395,27 @@ void preModifyPlayerData(){
         }
     );
 
+    trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall3), 0, cXSProtoEffectObstructionRadiusX, 4.75, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall3), 0, cXSProtoEffectObstructionRadiusZ, 4.75, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall3), 0, cXSProtoEffectArmorHack, 0.6, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall3), 0, cXSProtoEffectArmorPierce, 0.9, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall3), 0, cXSProtoEffectArmorCrush, 0.05, cXSRelativityAssign);
+    g_OnCreationListener.register(0, cDefaultcUnitTypeWall3, false, [](int unitId = -1) -> void {
+            selectSingle(unitId);
+            trUnitSetScale(2.45, 0.35, 2.45);
+            trUnitSetShading(cShaderBurning, xsRandFloat(25.0, 50.0));
+        }
+    );
+
     trProtoUnitSetUnitType(0, kbProtoUnitGetName(cDefaultcUnitTypeWall), kbUnitTypeGetName(cUnitTypeLogicalTypeWitherable), true);
     trProtoUnitSetUnitType(0, kbProtoUnitGetName(cDefaultcUnitTypeWall2), kbUnitTypeGetName(cUnitTypeLogicalTypeWitherable), true);
+    trProtoUnitSetUnitType(0, kbProtoUnitGetName(cDefaultcUnitTypeWall3), kbUnitTypeGetName(cUnitTypeLogicalTypeWitherable), true);
     trProtoUnitSetUnitType(0, kbProtoUnitGetName(cDefaultcUnitTypeGate), kbUnitTypeGetName(cUnitTypeLogicalTypeWitherable), true);
     trProtoUnitSetUnitType(0, kbProtoUnitGetName(cDefaultcUnitTypeGate2), kbUnitTypeGetName(cUnitTypeLogicalTypeWitherable), true);
 
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cDefaultcUnitTypeWall), "WitherDoesDamage", true);
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cDefaultcUnitTypeWall2), "WitherDoesDamage", true);
+    trProtoUnitSetFlag(0, kbProtoUnitGetName(cDefaultcUnitTypeWall3), "WitherDoesDamage", true);
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cDefaultcUnitTypeGate), "WitherDoesDamage", true);
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cDefaultcUnitTypeGate2), "WitherDoesDamage", true);
 
@@ -416,12 +433,12 @@ void preModifyPlayerData(){
     );
 
     g_OnCreationListener.register(0, cUnitTypeCocoon, false, [](int unitId = -1) -> void {
-            vector v = kbUnitGetTruePosition(unitId);
-            float jitterMax = 3.0;
-            int maxNumberOfSpiders = xsRandInt(1, 2);
-            for (int i = 0; i < maxNumberOfSpiders; i++){
-                float jitterX = xsRandFloat(0, jitterMax);
-                float jitterZ = xsRandFloat(0, jitterMax);
+            selectSingle(unitId);
+            trUnitMutate(kbProtoUnitGetName(cUnitTypeSpiderEgg));
+            if (xsRandBool()){
+                vector v = kbUnitGetTruePosition(unitId);
+                float jitterX = xsRandFloat(0, 3.0);
+                float jitterZ = xsRandFloat(0, 3.0);
                 trUnitCreate(kbProtoUnitGetName(cUnitTypeSpiderEgg), v.x + jitterX, v.y, v.z + jitterZ, xsRandFloat(0, 359), 0, true);
             }
         }
@@ -457,6 +474,9 @@ void preModifyPlayerData(){
             int createdUnitID = trUnitCreateForced(
                 kbProtoUnitGetName(cUnitTypeQiLin),
                 v.x + forwardX, v.y, v.z + forwardZ, heading, 0, true);
+            if (createdUnitID < 0) {
+                return;
+            }
             selectSingle(createdUnitID);
             trUnitSetHeading(heading);
             trUnitMakeInvulnerable(true);
@@ -499,6 +519,7 @@ void postModifyPlayerData(){
 
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth * max(1, (g_zombieUnitCount)), cXSRelativityAssign);
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall2), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth * max(1, (g_zombieUnitCount)), cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall3), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth * max(1, (g_zombieUnitCount)) * 3, cXSRelativityAssign);
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeGate), 0, cXSProtoEffectHitpoints, cGaiaBaseGateHealth * (g_zombieUnitCount+1), cXSRelativityAssign);
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeGate2), 0, cXSProtoEffectHitpoints, cGaiaBaseGateHealth * (g_zombieUnitCount+1), cXSRelativityAssign);
 
@@ -507,6 +528,7 @@ void postModifyPlayerData(){
 
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cDefaultcUnitTypeWall), "KBTracked", false);
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cDefaultcUnitTypeWall2), "KBTracked", false);
+    trProtoUnitSetFlag(0, kbProtoUnitGetName(cDefaultcUnitTypeWall3), "KBTracked", false);
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cDefaultcUnitTypeGate), "KBTracked", false);
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cDefaultcUnitTypeGate2), "KBTracked", false);
 

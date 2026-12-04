@@ -21,6 +21,9 @@ class PlantAllocator {
     }
 
     int getPlantType(int slot = -1) {
+        if (slot < 0 || slot >= m_maxPlants) {
+            return -1;
+        }
         if (slot < m_primaryPlants) {
             return cUnitTypePlantGreekBush + slot;
         }
@@ -31,6 +34,9 @@ class PlantAllocator {
     }
 
     int getSlot(int plantType = -1) {
+        if (plantType < 0) {
+            return -1;
+        }
         if (plantType >= cUnitTypePlantGreekBush && plantType <= cUnitTypePlantAtlanteanFern) {
             return plantType - cUnitTypePlantGreekBush;
         }
@@ -45,6 +51,9 @@ class PlantAllocator {
 
     int allocate(int p = 1, int targetProtoType = -1) {
         ensureInitialised();
+        if (p < 0 || p > cNumberPlayers || targetProtoType < 0) {
+            return -1;
+        }
         int slot = m_counts[p];
         if (slot >= m_maxPlants) {
             errorLog("No free command plants left for player " + p);
@@ -67,6 +76,9 @@ class PlantAllocator {
     // Removes the listeners and train slots of every plant allocated to this player and frees them.
     void releaseAll(int p = 1) {
         ensureInitialised();
+        if (p < 0 || p > cNumberPlayers) {
+            return;
+        }
         for (int slot = 0; slot < m_counts[p]; slot++) {
             int plantType = getPlantType(slot);
             g_OnCreationListener.deregisterAll(p, plantType);

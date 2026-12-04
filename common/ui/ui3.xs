@@ -114,6 +114,9 @@ void enterUiSystem(int p = 1, bool disableClick = false)
 
         vector lookAt = uiSystemLookAtArray[p];
         int tempToSelect = trUnitCreateForced(UI_SYSTEM_UNIT, lookAt.x, lookAt.y, lookAt.z, 0, p);
+        if (tempToSelect < 0) {
+            return;
+        }
         selectSingle(tempToSelect);
         if (trCurrentPlayer() == p)
         {
@@ -285,6 +288,9 @@ void exitUiSystem(int p = 1, bool normaliseCamera = false, float fov = 40.0)
         uiSystemActiveArray[p] = false;
         vector lookAt = uiSystemLookAtArray[p];
         int tempToSelect = trUnitCreateForced(UI_SYSTEM_UNIT, lookAt.x, lookAt.y, lookAt.z, 0, p);
+        if (tempToSelect < 0) {
+            return;
+        }
         selectSingle(tempToSelect);
         if (trCurrentPlayer() == p)
         {
@@ -361,6 +367,9 @@ void _uiSystemRefreshUiUnit(int p = 1, int index = 0)
     float height = uiEntryHeightArrayGet(p, unitDataIndex);
     vector pos = lookAt + uiSystemXAxisDirectionArray[p] * uiEntryXArrayGet(p, index) + uiSystemYAxisDirectionArray[p] * (uiEntryYArrayGet(p, index) + height / 2.0);
     int unit = trUnitCreateForced(unitType, pos.x, pos.y, pos.z, 0, p);
+    if (unit < 0) {
+        return;
+    }
     selectSingle(unit);
 
     if (!uiSystemDebug)

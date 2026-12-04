@@ -132,6 +132,44 @@ class Map {
         return heights[index];
     }
 
+    int mergeConnectorWallBlocks() {
+        int mergedBlocks = 0;
+        for (int z = 0; z <= height - 3; z = z + 1) {
+            for (int x = 0; x <= width - 3; x = x + 1) {
+                bool isConnectorBlock = true;
+                for (int localZ = 0; localZ < 3; localZ = localZ + 1) {
+                    for (int localX = 0; localX < 3; localX = localX + 1) {
+                        if (getUnitTypeAt(x + localX, z + localZ)
+                            != cDefaultcUnitTypeWall) {
+                            isConnectorBlock = false;
+                            break;
+                        }
+                    }
+                    if (isConnectorBlock == false) {
+                        break;
+                    }
+                }
+                if (isConnectorBlock == false) {
+                    continue;
+                }
+
+                int centerX = x + 1;
+                int centerZ = z + 1;
+                int rotation = getRotationAt(centerX, centerZ);
+                int owner = getOwnerAt(centerX, centerZ);
+                for (int localZ = 0; localZ < 3; localZ = localZ + 1) {
+                    for (int localX = 0; localX < 3; localX = localX + 1) {
+                        setUnitAt(x + localX, z + localZ, -1);
+                    }
+                }
+                setUnitAt(centerX, centerZ, cDefaultcUnitTypeWall3, rotation, owner);
+                mergedBlocks = mergedBlocks + 1;
+                x = x + 2;
+            }
+        }
+        return mergedBlocks;
+    }
+
     void placeRegion(int left = 0, int top = 0,
                      int right = 0, int bottom = 0) {
         if (left < 0) left = 0;
@@ -157,6 +195,7 @@ class Map {
     }
 
     void placeAll() {
+        mergeConnectorWallBlocks();
         placeRegion(0, 0, width, height);
     }
 };

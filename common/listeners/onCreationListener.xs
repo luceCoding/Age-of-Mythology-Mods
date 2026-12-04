@@ -88,7 +88,7 @@ class OnCreationListener {
 
     // Automatically assigns subIndex based on current count
     int register(int p = 0, int cUnitType = -1, bool deleteUnit = false, void(int) event = [](int unitId = -1) -> void {}) {
-        if (cUnitType == -1) { return -1; }
+        if (p < 0 || p > cNumberPlayers || cUnitType < 0) { return -1; }
         
         int baseKey = makeBaseKey(p, cUnitType);
         int count = cUnitTypeCountMap.get(baseKey);
@@ -124,7 +124,7 @@ class OnCreationListener {
 
     // Option A: Removes ALL lambdas registered for this (p, cUnitType)
     void deregisterAll(int p = 0, int cUnitType = -1) {
-        if (cUnitType == -1) { return; }
+        if (p < 0 || p > cNumberPlayers || cUnitType < 0) { return; }
         
         int baseKey = makeBaseKey(p, cUnitType);
         int count = cUnitTypeCountMap.get(baseKey);
@@ -141,7 +141,7 @@ class OnCreationListener {
 
     // Option B: Deregisters a SPECIFIC lambda slot (if passing targetSubIndex)
     void deregister(int p = 0, int cUnitType = -1, int targetSubIndex = -1) {
-        if (cUnitType == -1) { return; }
+        if (p < 0 || p > cNumberPlayers || cUnitType < 0) { return; }
         if (targetSubIndex < 0) {
             deregisterAll(p, cUnitType);
             return;

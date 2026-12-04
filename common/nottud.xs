@@ -765,10 +765,16 @@ float randomFloatWeighted(float minValue = 0.0, float maxValue = 1.0, int weight
 }
 
 void placeObjectFractionTrigger(int p = -1, int protounitId = -1, vector v = cOriginVector, float heading = cMaxFloat){
+    if (p < 0 || p > cNumberPlayers || protounitId < 0) {
+        return;
+    }
     rmTriggerAddScriptLine("trUnitCreateForced(kbProtoUnitGetName("+protounitId+"), "+rmXFractionToMeters(v.x)+", "+(v.y)+", "+rmZFractionToMeters(v.z)+", "+(heading == cMaxInt ? xsRandInt(0, 359) : heading)+", "+p+", true);");
 }
 
 void placeObjectTrigger(int p = -1, int protounitId = -1, vector v = cOriginVector, float heading = cMaxFloat){
+    if (p < 0 || p > cNumberPlayers || protounitId < 0) {
+        return;
+    }
     rmTriggerAddScriptLine("trUnitCreateForced(kbProtoUnitGetName("+protounitId+"), "+(v.x)+", "+(v.y)+", "+(v.z)+", "+(heading == cMaxInt ? xsRandInt(0, 359) : heading)+", "+p+", true);");
 }
 

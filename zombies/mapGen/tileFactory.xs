@@ -309,6 +309,16 @@ bool generateRoomLayout(ref Map map,
     int coveredHeight = tilesHigh * 3;
     int startGridX = roomLeft + ((roomWidth - coveredWidth) / 2);
     int startGridZ = roomTop + ((roomHeight - coveredHeight) / 2);
+    if (roomLeft == 0) {
+        startGridX = 0;
+    } else if (roomRight == map.width) {
+        startGridX = roomRight - coveredWidth;
+    }
+    if (roomTop == 0) {
+        startGridZ = 0;
+    } else if (roomBottom == map.height) {
+        startGridZ = roomBottom - coveredHeight;
+    }
     int centerX = (roomCenterX - startGridX) / 3;
     int centerY = (roomCenterZ - startGridZ) / 3;
     if (centerX < 0) centerX = 0;
@@ -322,6 +332,18 @@ bool generateRoomLayout(ref Map map,
             tilesWide, tilesHigh, tileTypes, cSocketRoomEdge,
             centerMapIndex, requestedCenterTileIndex) == false) {
         return false;
+    }
+    if (startGridX == 0) {
+        solver.setBoundarySocket(cSocketWest, -1);
+    }
+    if (startGridZ == 0) {
+        solver.setBoundarySocket(cSocketNorth, -1);
+    }
+    if (startGridX + coveredWidth == map.width) {
+        solver.setBoundarySocket(cSocketEast, -1);
+    }
+    if (startGridZ + coveredHeight == map.height) {
+        solver.setBoundarySocket(cSocketSouth, -1);
     }
     int[] tileMap = new int(tilesWide * tilesHigh, -1);
     bool layoutFound = false;
@@ -486,15 +508,15 @@ bool generateNextBSPRoomLayout(ref Cell[] cells, ref Map map) {
         return false;
     }
     placeBSPRoomWalls(cell, map);
-    map.placeRegion(
-        cell.x, cell.z, cell.x + cell.width, cell.z + cell.height);
 
     g_bspTileRoomIndex = g_bspTileRoomIndex + 1;
     g_bspTileGenerationComplete = g_bspTileRoomIndex >= cells.size();
-    if (g_bspTileGenerationComplete
-        && placeBSPHallwayGates(map) == false) {
-        errorLog("Failed to place BSP hallway gates.");
-        return false;
+    if (g_bspTileGenerationComplete) {
+        if (placeBSPHallwayGates(map) == false) {
+            errorLog("Failed to place BSP hallway gates.");
+            return false;
+        }
+        map.placeAll();
     }
     return true;
 }

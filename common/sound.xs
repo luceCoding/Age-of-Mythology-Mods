@@ -13,16 +13,24 @@ void playSound(string sound = "", int soundType = SOUND_NORMAL){
 }
 
 void playSoundForPlayer(int p = 0, string sound = "", int soundType = SOUND_NORMAL){
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     if(p == trCurrentPlayer()){
         playSound(sound, soundType);
     }
 }
 
 void playUnitSound(int unitId = -1, string sound = "", int soundType = SOUND_NORMAL){
+    if (unitId < 0) {
+        return;
+    }
     int selection = trSelectionGetUnitID(0);
     selectSingle(unitId);
         if(trUnitVisibleToPlayer()){
             playSound(sound, soundType);
         }
-    selectSingle(selection);
+    if (selection >= 0) {
+        selectSingle(selection);
+    }
 }

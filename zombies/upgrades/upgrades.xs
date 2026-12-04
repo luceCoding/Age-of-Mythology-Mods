@@ -3,6 +3,9 @@ IntToIntcMinIntHashMap cPlantToUnitTypeHashMap;
 IntToIntcMinIntHashMap g_unitTypeToCostHashMap;
 
 int getCommadCostKey(int p = 1, int protoId = -1) {
+    if (p < 0 || p > cNumberPlayers || protoId < 0) {
+        return -1;
+    }
     return p * cNumberProtoUnits + protoId;
 }
 
@@ -11,10 +14,16 @@ int addCommandWrapper(int p = 1, int targetProtoType = -1, int row = 0, int col 
                     string resource = "", string name = "", string description = "", string icon = "",
                     bool isTimeShift = false,
                     void(int) event = [](int unitId = -1) -> void {}) {
+                        if (p < 0 || p > cNumberPlayers || targetProtoType < 0 || row < 0 || col < 0) {
+                            return -1;
+                        }
                         if (isTimeShift && row == 3 && col >= 2){
                             col = col + 1; // Timeshift workaround
                         }
                         int plantType = addCommand(p, targetProtoType, row, col, initialCost, buildPoints, resource, name, description, icon, event);
+                        if (plantType == -1) {
+                            return -1;
+                        }
                         trProtoUnitMovementType(kbProtoUnitGetName(plantType), p, "Water");
                         g_unitTypeToCostHashMap.put(getCommadCostKey(p, plantType), initialCost);
                         setupForCommands(targetProtoType, plantType, p);
@@ -23,6 +32,9 @@ int addCommandWrapper(int p = 1, int targetProtoType = -1, int row = 0, int col 
 
 // Raises the stored cost of the command for this player and applies it to the protounit.
 void increaseCommandCost(int unitId = -1, float increment = 1.0) {
+    if (unitId < 0) {
+        return;
+    }
     int p = kbUnitGetPlayerID(unitId);
     int protoId = kbUnitGetProtoUnitID(unitId);
     int key = getCommadCostKey(p, protoId);
@@ -32,6 +44,9 @@ void increaseCommandCost(int unitId = -1, float increment = 1.0) {
 }
 
 void applyActionUpgradeToAllHumanBuildings(int unitId = -1, int actionEffect = cXSActionEffectDamagePierce, float delta = 1.0, int relativity = cXSRelativityAbsolute) {
+    if (unitId < 0) {
+        return;
+    }
     int p = kbUnitGetPlayerID(unitId);
     for (int i = 0; i < g_upgradeableHumanBuildings.size(); i++) {
         int buildingType = g_upgradeableHumanBuildings[i];
@@ -46,6 +61,9 @@ void applyActionUpgradeToAllHumanBuildings(int unitId = -1, int actionEffect = c
 }
 
 void applyDataUpgradeToAllHumanBuildings(int unitId = -1, int puField = cXSProtoEffectHitpoints, float delta = 1.0, int relativity = cXSRelativityAbsolute) {
+    if (unitId < 0) {
+        return;
+    }
     int p = kbUnitGetPlayerID(unitId);
     for (int i = 0; i < g_upgradeableHumanBuildings.size(); i++) {
         int buildingType = g_upgradeableHumanBuildings[i];
@@ -57,6 +75,9 @@ void applyDataUpgradeToAllHumanBuildings(int unitId = -1, int puField = cXSProto
 }
 
 void applyDataUpgradeToAllHumanTypes(int unitId = -1, int puField = cXSProtoEffectHitpoints, float delta = 1.0, int relativity = cXSRelativityAbsolute) {
+    if (unitId < 0) {
+        return;
+    }
     int p = kbUnitGetPlayerID(unitId);
     for (int i = 0; i < g_humanUnitTypes.size(); i++) {
         int unitType = g_humanUnitTypes[i];
@@ -69,6 +90,9 @@ void applyDataUpgradeToAllHumanTypes(int unitId = -1, int puField = cXSProtoEffe
 }
 
 void applyActionDataUpgradeToAllHumanTypes(int unitId = -1, int puField = cXSActionEffectRange, float delta = 1.0, int relativity = cXSRelativityAbsolute) {
+    if (unitId < 0) {
+        return;
+    }
     int p = kbUnitGetPlayerID(unitId);
     for (int i = 0; i < g_humanUnitTypes.size(); i++) {
         int unitType = g_humanUnitTypes[i];
@@ -87,6 +111,9 @@ void applyActionDataUpgradeToAllHumanTypes(int unitId = -1, int puField = cXSAct
 }
 
 void addArmoryCommands(int p = -1){
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     addCommandWrapper(p, cUnitTypeArmory, 0, 0, pow(humanBaseGoldCost, 1), 0.01, "Gold",
                 "+5% Attack for All Buildings",
                 "+5% Attack for All Buildings",
@@ -164,6 +191,9 @@ void addArmoryCommands(int p = -1){
 }
 
 void addSiegeCommands(int p = -1) {
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     addCommandWrapper(p, cUnitTypeSiegeWorks, 0, 0, pow(humanBaseGoldCost, 1), 0.01, "Gold",
                 "+1 Watch Tower",
                 "Standard defensive tower. Does not increase in cost. Does not increase in cost with each purchase.",
@@ -299,6 +329,9 @@ void addSiegeCommands(int p = -1) {
 }
 
 void addEconomicGuildCommands(int p = -1){
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 0, pow(humanBaseGoldCost, 1), 0.01, "Gold",
                 "+5% Attack Damage for self",
                 "+5% Attack Damage for self",
@@ -385,6 +418,9 @@ void addEconomicGuildCommands(int p = -1){
 }
 
 void addGodPowerTierCommands(int p = -1, int building = -1, ref GodPowerData[] powers, int row = 0, int initialCost = 10) {
+    if (p < 0 || p > cNumberPlayers || building < 0 || row < 0) {
+        return;
+    }
     for (int i = 0; i < powers.size(); i++) {
         GodPowerData gpData = powers[i];
         int protoPower = gpData.protoPower;
@@ -416,6 +452,9 @@ void addGodPowerTierCommands(int p = -1, int building = -1, ref GodPowerData[] p
 }
 
 void addTempleCommands(int p = -1) {
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     addGodPowerTierCommands(p, cUnitTypeShrine, g_humanT1GodPowers, 0, pow(humanBaseGoldCost, 3));
     addGodPowerTierCommands(p, cUnitTypeShrine, g_humanT2GodPowers, 1, pow(humanBaseGoldCost, 4));
     addGodPowerTierCommands(p, cUnitTypeShrine, g_humanT3GodPowers, 2, pow(humanBaseGoldCost, 5));
@@ -431,6 +470,9 @@ int zombieTrainableRowCapacity(int row = 0) {
 }
 
 void addWellOfUrdTierCommands(int p = -1, ref TrainableUnitData[] trainables, int row = 0, float woodCost = 1.0) {
+    if (p < 0 || p > cNumberPlayers || row < 0) {
+        return;
+    }
     for (int i = 0; i < trainables.size(); i++) {
         if (i >= zombieTrainableRowCapacity(row)) {
             errorLog("Too many zombie trainables for the Well of Urd row " + row);
@@ -457,6 +499,9 @@ void addWellOfUrdCommands(int p = 0) {
 
 // Each command raises the build limit of its zombie type by one.
 void addZombieArmoryTierCommands(int p = -1, ref TrainableUnitData[] trainables, int row = 0) {
+    if (p < 0 || p > cNumberPlayers || row < 0) {
+        return;
+    }
     for (int i = 0; i < trainables.size(); i++) {
         if (i >= zombieTrainableRowCapacity(row)) {
             errorLog("Too many zombie trainables for the zombie armory row " + row);
@@ -487,6 +532,9 @@ void addZombieArmoryTierCommands(int p = -1, ref TrainableUnitData[] trainables,
 }
 
 void addNobleHutCommands(int p = -1) {
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
 
     addCommandWrapper(p, cUnitTypeNoblesHut, 0, 0, pow(zombieBaseGoldCost, 4), 30.0, "Gold",
         "Pandemic",
@@ -652,10 +700,16 @@ void addNobleHutCommands(int p = -1) {
 
 // Frees this player's command plants (listeners and train slots) so zombie commands can reuse them.
 void deregisterHumanCommands(int p = -1) {
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     g_PlantAllocator.releaseAll(p);
 }
 
 void addZombieArmoryCommands(int p = -1) {
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     addZombieArmoryTierCommands(p, g_zombieT1Trainables, 0);
     addZombieArmoryTierCommands(p, g_zombieT2Trainables, 1);
     addZombieArmoryTierCommands(p, g_zombieT3Trainables, 2);
@@ -664,6 +718,9 @@ void addZombieArmoryCommands(int p = -1) {
 
 
 void addZombieGodPowerCommands(int p = -1) {
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     addGodPowerTierCommands(p, cUnitTypeMonumentToGods, g_zombieT1GodPowers, 0, pow(humanBaseGoldCost, 3));
     addGodPowerTierCommands(p, cUnitTypeMonumentToGods, g_zombieT2GodPowers, 1, pow(humanBaseGoldCost, 4));
     addGodPowerTierCommands(p, cUnitTypeMonumentToGods, g_zombieT3GodPowers, 2, pow(humanBaseGoldCost, 5));
@@ -671,6 +728,9 @@ void addZombieGodPowerCommands(int p = -1) {
 }
 
 void convertCommandsToZombie(int p = -1) {
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     deregisterHumanCommands(p);
     addZombieArmoryCommands(p);
     addZombieGodPowerCommands(p);
@@ -679,6 +739,9 @@ void convertCommandsToZombie(int p = -1) {
 }
 
 void addAllInteractableCommands(int p = -1) {
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     addArmoryCommands(p);
     addSiegeCommands(p);
     addEconomicGuildCommands(p);

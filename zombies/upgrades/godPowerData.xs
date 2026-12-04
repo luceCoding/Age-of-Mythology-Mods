@@ -6,6 +6,9 @@ class GodPowerData {
     int cooldown = -1;
 
     void redefineGodPower(int p = -1){
+        if (p < 0 || p > cNumberPlayers || protoPower < 0) {
+            return;
+        }
         trGodPowerRedefine(p, kbGodPowerGetName(protoPower), icon, name, description);
     }
 };

@@ -16,6 +16,10 @@ class BuildingTracker
 
    // Pop and swap: overwrite slot with the last tracked building.
    void removeAt(int p = -1, int index = 0){
+      ensureInitialised();
+      if (p < 0 || p >= m_maxPlayers || index < 0 || index >= m_counts[p]) {
+         return;
+      }
       int base = p * m_maxBuildingsPerPlayer;
       int last = m_counts[p] - 1;
       m_unitIds[base + index] = m_unitIds[base + last];
@@ -26,6 +30,10 @@ class BuildingTracker
 
    // Single pass; a swapped-in building is rechecked at the same index.
    void pruneDeadBuildings(int p = -1){
+      ensureInitialised();
+      if (p < 0 || p >= m_maxPlayers) {
+         return;
+      }
       int base = p * m_maxBuildingsPerPlayer;
       int i = 0;
       while (i < m_counts[p]) {
@@ -57,6 +65,9 @@ class BuildingTracker
    }
 
    void addBuilding(int unitId = -1){
+      if (unitId < 0) {
+         return;
+      }
       ensureInitialised();
       int p = kbUnitGetPlayerID(unitId);
       if (p < 0 || p >= m_maxPlayers) {

@@ -8,6 +8,7 @@ const int cHumanAIPlayer = cNumberPlayers;
 
 const int cDefaultcUnitTypeWall = cUnitTypeWallConnector;
 const int cDefaultcUnitTypeWall2 = cUnitTypeWallShort;
+const int cDefaultcUnitTypeWall3 = cUnitTypeGreatWallConnector;
 const int cDefaultcUnitTypeGate = cUnitTypeWallGate;
 const int cDefaultcUnitTypeGate2 = cUnitTypeWallGate;
 
@@ -156,7 +157,7 @@ void initializeGlobals(){
     g_placeHolderUnitTypes.add(cUnitTypeObsidianShard);
     g_placeHolderUnitTypes.add(cUnitTypeMinion);
     g_placeHolderUnitTypes.add(cUnitTypeHadesShade);
-    g_placeHolderUnitTypes.add(cUnitTypeCanopicJars);
+    // g_placeHolderUnitTypes.add(cUnitTypeCanopicJars);
     g_placeHolderUnitTypes.add(cUnitTypeOsirisPieceBox);
     g_placeHolderUnitTypes.add(cUnitTypeLargeScorpion);
     g_placeHolderUnitTypes.add(cUnitTypeSerpent);

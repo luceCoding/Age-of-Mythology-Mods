@@ -436,6 +436,19 @@ void carveBSPRoom(ref Cell cell, ref Map map) {
     roomTop = roomTop + offsetZ;
     roomBottom = roomBottom + offsetZ;
 
+    if (cell.x == 0) {
+        roomLeft = 0;
+    }
+    if (cell.z == 0) {
+        roomTop = 0;
+    }
+    if (cell.x + cell.width == map.width) {
+        roomRight = map.width;
+    }
+    if (cell.z + cell.height == map.height) {
+        roomBottom = map.height;
+    }
+
     cell.roomLeft = roomLeft;
     cell.roomTop = roomTop;
     cell.roomRight = roomRight;
@@ -555,7 +568,6 @@ bool placeBSPHallwayGate(ref Map map, ref Hallway hallway) {
                     gateOffsetX, gateOffsetZ) == false) {
                 return false;
             }
-            map.placeRegion(x, z, x + 1, z + 1);
             return true;
         }
         currentPosition = currentPosition + 1;

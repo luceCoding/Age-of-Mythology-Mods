@@ -22,6 +22,9 @@ void applyForAllHumanBuildings(int p = 0){
 }
 
 void applyForHumanUnit(int p = 0, int unitType = -1){
+    if (p < 0 || p > cNumberPlayers || unitType < 0) {
+        return;
+    }
 
     trProtoUnitActionSetEnabled(kbProtoUnitGetName(unitType), p, "Pickup", true);
     trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectLOS, cBaseHumanLOS, cXSRelativityAssign);
@@ -41,6 +44,9 @@ void applyForHumanUnit(int p = 0, int unitType = -1){
 }
 
 void applyForAllHumanUnits(int p = -1){
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     for (int i = 0; i < g_humanUnitTypes.size(); i++) {
         int heroType = g_humanUnitTypes[i];
         applyForHumanUnit(p, heroType);
@@ -62,6 +68,7 @@ void setupHumansPost(){
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeDivineSlashDamage), "HandAttack", kbUnitTypeGetName(cUnitTypeBuilding), p, cXSActionProtoEffectDamageBonus, 3.0, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeDivineSlashDamage), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeWall), p, cXSActionProtoEffectDamageBonus, 10.0, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeDivineSlashDamage), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeWall2), p, cXSActionProtoEffectDamageBonus, 10.0, cXSRelativityAssign);
+        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeDivineSlashDamage), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeWall3), p, cXSActionProtoEffectDamageBonus, 10.0, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeDivineSlashDamage), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeGate), p, cXSActionProtoEffectDamageBonus, 10.0, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeDivineSlashDamage), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeGate2), p, cXSActionProtoEffectDamageBonus, 10.0, cXSRelativityAssign);
 
@@ -241,6 +248,10 @@ void initializeHumans(){
             v.y,
             v.z,
             0, p);
+        if (unitID < 0) {
+            errorLog("Failed to create human hero for player " + p);
+            continue;
+        }
 
         g_humanUnitIDs.add(unitID);
         g_humanUnitCount = g_humanUnitCount + 1;

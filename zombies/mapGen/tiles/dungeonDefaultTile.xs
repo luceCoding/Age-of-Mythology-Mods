@@ -4,7 +4,7 @@ const int cCornerWeight = 64;
 const int ctBoneWallTileWeight = 32;
 const int cCrossTileWeight = 32;
 const int cLargeOpenTileWeight = 16;
-const int cInteractableWeight = 48;
+const int cInteractableWeight = 32;
 
 Tile[] createDungeonDefaultTileTypes() {
     Tile[] tileTypes = new Tile(0);
@@ -96,6 +96,22 @@ Tile[] createDungeonDefaultTileTypes() {
         tileTypes.add(singleWallTile);
         Tile rotatedTile = rotateMapTileClockwise(singleWallTile);
         tileTypes.add(rotatedTile);
+    }
+
+    {
+        Tile largeWallTile;
+        largeWallTile.setUnits(
+            cDefaultcUnitTypeWall, cDefaultcUnitTypeWall, cDefaultcUnitTypeWall,
+            cDefaultcUnitTypeWall, cDefaultcUnitTypeWall, cDefaultcUnitTypeWall,
+            cDefaultcUnitTypeWall, cDefaultcUnitTypeWall, cDefaultcUnitTypeWall);
+        largeWallTile.setPassability(
+            false, false, false,
+            false, false, false,
+            false, false, false);
+        largeWallTile.setSocketsAndWeight(
+            cSocketTypeAny, cSocketTypeAny,
+            cSocketTypeAny, cSocketTypeAny, cSingleWallTileWeight / 4);
+        tileTypes.add(largeWallTile);
     }
 
     {

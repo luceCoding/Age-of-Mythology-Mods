@@ -35,6 +35,9 @@ void performProportionCalculation(){
         }
         trProtoUnitSetFlag(0, UI_SYSTEM_UNIT, "VisibleUnderFog", true);
         int objectToSee = trUnitCreateForced(UI_SYSTEM_UNIT, startX, -1000.0, posZ, 0, 0, true);
+        if (objectToSee < 0) {
+            return false;
+        }
         selectSingle(objectToSee);
         trUnitSetScale(0.0, 0.0, 0.0);
         int lastVisible = 0;
@@ -51,9 +54,15 @@ void performProportionCalculation(){
         }
         for(int p = 1; p <= cNumberPlayers; p++){
             int controlUnitId = trUnitCreateForced(UI_SYSTEM_UNIT, 0.5 * kbGetMapXSize(), 0.0, 0.5 * kbGetMapZSize(), 0, p);
+            if (controlUnitId < 0) {
+                return false;
+            }
             tracker.controlUnits.add(controlUnitId);
             for(int i = 0; i < BINARY_CONVERSION_DIGITS; i++){
                 int unitId = trUnitCreateForced(UI_SYSTEM_UNIT, 0.5 * kbGetMapXSize(), 0.0, 0.5 * kbGetMapZSize(), 0, p);
+                if (unitId < 0) {
+                    return false;
+                }
                 tracker.units.add(unitId);
             }
             trUnitSelectClear();

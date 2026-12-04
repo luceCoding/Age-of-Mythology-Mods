@@ -3,6 +3,7 @@ class WaveFunctionCollapse {
     int m_height = 0;
     int m_tileCount = 0;
     int m_boundarySocket = -1;
+    int[] m_boundarySockets = default;
     int m_forcedCellIndex = -1;
     int m_forcedTileIndex = -1;
     bool m_configured = false;
@@ -49,12 +50,14 @@ class WaveFunctionCollapse {
     }
 
     bool isBoundaryCompatible(int cell = 0, int tileIndex = 0) {
-        if (m_boundarySocket < 0) return true;
-
         for (int direction = cSocketNorth; direction <= cSocketWest;
              direction = direction + 1) {
+            int boundarySocket = m_boundarySockets[direction];
+            if (boundarySocket < 0) {
+                continue;
+            }
             if (getNeighbor(cell, direction) == -1
-                && socketsMatch(getTileSocket(tileIndex, direction), m_boundarySocket) == false) {
+                && socketsMatch(getTileSocket(tileIndex, direction), boundarySocket) == false) {
                 return false;
             }
         }
@@ -81,6 +84,7 @@ class WaveFunctionCollapse {
         m_height = height;
         m_tileCount = tileTypes.size();
         m_boundarySocket = boundarySocket;
+        m_boundarySockets = new int(4, boundarySocket);
         m_forcedCellIndex = forcedCellIndex;
         m_forcedTileIndex = forcedTileIndex;
         m_tiles = tileTypes;
@@ -89,6 +93,13 @@ class WaveFunctionCollapse {
         m_map = new int(m_width * m_height, -1);
         m_configured = true;
         return true;
+    }
+
+    void setBoundarySocket(int direction = cSocketNorth, int boundarySocket = -1) {
+        if (direction < cSocketNorth || direction > cSocketWest) {
+            return;
+        }
+        m_boundarySockets[direction] = boundarySocket;
     }
 
     bool resetPossibilities() {

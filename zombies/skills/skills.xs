@@ -1,4 +1,7 @@
 void addZombieAutoAttackSkill(int p =-1){
+    if (p < 0 || p > cNumberPlayers) {
+        return;
+    }
     for (int i = 0; i < g_zombieOverlordUnitTypes.size(); i++){
         int zombieType = g_zombieOverlordUnitTypes[i];
         addCommand(p, zombieType, 3, 5, 0.0, 0.01,
