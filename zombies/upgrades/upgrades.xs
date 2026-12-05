@@ -482,7 +482,7 @@ int zombieTrainableRowCapacity(int row = 0) {
     return 6;
 }
 
-void addWellOfUrdTierCommands(int p = -1, ref TrainableUnitData[] trainables, int row = 0, float woodCost = 1.0) {
+void addWellOfUrdTierCommands(int p = -1, ref TrainableUnitData[] trainables, int row = 0) {
     if (p < 0 || p > cNumberPlayers || row < 0) {
         return;
     }
@@ -498,16 +498,15 @@ void addWellOfUrdTierCommands(int p = -1, ref TrainableUnitData[] trainables, in
             col = col + 1; // Timeshift workaround
         }
         trProtounitAddTrain(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, zombieName, row, col);
-        trModifyProtounitResource(zombieName, "Wood", p, cXSPUResourceEffectCost, woodCost, cXSRelativityAssign);
         trUnforbidProtounit(p, zombieName);
     }
 }
 
 void addWellOfUrdCommands(int p = 0) {
-    addWellOfUrdTierCommands(p, g_zombieT1Trainables, 0, 0);
-    addWellOfUrdTierCommands(p, g_zombieT2Trainables, 1, 0);
-    addWellOfUrdTierCommands(p, g_zombieT3Trainables, 2, 0);
-    addWellOfUrdTierCommands(p, g_zombieT4Trainables, 3, 0);
+    addWellOfUrdTierCommands(p, g_zombieT1Trainables, 0);
+    addWellOfUrdTierCommands(p, g_zombieT2Trainables, 1);
+    addWellOfUrdTierCommands(p, g_zombieT3Trainables, 2);
+    addWellOfUrdTierCommands(p, g_zombieT4Trainables, 3);
 }
 
 // Each command raises the build limit of its zombie type by one.

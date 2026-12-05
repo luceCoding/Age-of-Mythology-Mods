@@ -9,10 +9,6 @@ void handlePickup(int pickupId = -1, int pickerId = -1){
             trPlayerGrantResources(picker, "Gold", xsRandInt(1, xsFloatToInt(xsIntToFloat(cNumberPlayers) * cGoldPickupMultiplier)));
             break;
         }
-        case cUnitTypeWoodPileLarge: {
-            trPlayerGrantResources(picker, "Wood", xsRandInt(10, 10+cNumberPlayers));
-            break;
-        }
     }
     trSoundsetPlayPlayer(picker, "TributeReceived");
 }
@@ -62,8 +58,8 @@ void setPickups(){
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeSerpent), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeAutomaton), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeChanequeIdol), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
-    trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeHamadryad), 0, kbProtoUnitGetName(cUnitTypeRelic), 0, 1.0, cXSRelativityAssign, -1, -1);
-    trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeKappa), 0, kbProtoUnitGetName(cUnitTypeRelic), 0, 1.0, cXSRelativityAssign, -1, -1);
+    trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeHamadryad), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
+    trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeKappa), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
 
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeObsidianShard), 0, kbProtoUnitGetName(cUnitTypeRelic), 0, 1.0, cXSRelativityAssign, -1, -1);
 
@@ -81,17 +77,6 @@ void setPickups(){
             if (createdUnitID < 0) {
                 return;
             }
-            if (lootType == cUnitTypeWoodPileLarge){
-                selectSingle(createdUnitID);
-                trUnitSetScale(0.25, 0.25, 0.25);
-            }
-        }
-    );
-
-    g_OnCreationListener.register(0, cUnitTypeWoodPileLarge, false, [](int unitId = -1) -> void {
-            selectSingle(unitId);
-            trUnitSetScale(0.25, 0.25, 0.25);
-            onPickupCreated(unitId, 0.5);
         }
     );
 

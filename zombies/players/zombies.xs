@@ -44,7 +44,6 @@ void applyForAllZombies(int p = -1, int zombieType = -1){
     trModifyProtounitActionUnitType(kbProtoUnitGetName(zombieType), "FlyingUnitAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
 
     trProtoUnitSetFlag(p, kbProtoUnitGetName(zombieType), "KnockoutDeath", false);
-    trModifyProtounitResource(kbProtoUnitGetName(zombieType), "Wood", p, cXSPUResourceEffectKillReward, trashZombieKillRewardWood, cXSRelativityAssign);
     trModifyProtounitResource(kbProtoUnitGetName(zombieType), "Gold", p, cXSPUResourceEffectKillReward, trashZombieKillRewardGold, cXSRelativityAssign);
     trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "Pickup", false);
 }
@@ -68,7 +67,6 @@ void setupZombiesPost(){
 
         if (g_finalTeams[p] != 2) { continue; }
 
-        trModifyProtounitResource(kbProtoUnitGetName(cUnitTypeWellOfUrd), "Wood", p, cXSPUResourceEffectCost, baseWellOfUrdWoodCost, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, cXSProtoEffectBuildPoints, 30.0, cXSRelativityAssign);
         trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeWellOfUrd), "AbstractTemple", true);
         trModifyProtounitUnitType(kbProtoUnitGetName(cUnitTypeWellOfUrd), "Unit", p, cXSPUUnitTypeEffectAddNotContainType, 0.0, cXSRelativityAssign);
@@ -80,15 +78,12 @@ void setupZombiesPost(){
             "Periodically spawns zombies. Capture relics to upgrade the tomb. Gain an extra Tomb of the Dead every night.",
             "Periodically spawns zombies. Capture relics to upgrade the tomb. Gain an extra Tomb of the Dead every night.");
 
-        trModifyProtounitResource(kbProtoUnitGetName(cUnitTypeDwarvenArmory), "Wood", p, cXSPUResourceEffectCost, baseWellOfUrdWoodCost * 1.75, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeDwarvenArmory), p, cXSProtoEffectBuildPoints, 60.0, cXSRelativityAssign);
         trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeDwarvenArmory), p, "", "Used to purchase special zombies.", "Used to purchase special zombies.");
 
-        trModifyProtounitResource(kbProtoUnitGetName(cUnitTypeMonumentToGods), "Wood", p, cXSPUResourceEffectCost, baseWellOfUrdWoodCost * 1.75, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMonumentToGods), p, cXSProtoEffectBuildPoints, 60.0, cXSRelativityAssign);
         trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeMonumentToGods), p, "", "Used to purchase zombie god powers.", "Used to purchase zombie god powers.");
 
-        trModifyProtounitResource(kbProtoUnitGetName(cUnitTypeNoblesHut), "Wood", p, cXSPUResourceEffectCost, baseWellOfUrdWoodCost * 1.75, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNoblesHut), p, cXSProtoEffectBuildPoints, 60.0, cXSRelativityAssign);
         trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "", "Used to purchase zombie upgrades.", "Used to purchase zombie upgrades.");
         trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "Eject");

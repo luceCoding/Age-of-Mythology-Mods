@@ -12,7 +12,6 @@ const int cDefaultcUnitTypeWall3 = cUnitTypeGreatWallConnector;
 const int cDefaultcUnitTypeGate = cUnitTypeWallGate;
 const int cDefaultcUnitTypeGate2 = cUnitTypeWallGate;
 
-const int cStartingWood = 50;
 const int cStartingGold = 0;
 const float cGoldPickupMultiplier = 1.5;
 const int cGaiaBaseGateHealth = 1000;
@@ -43,15 +42,10 @@ int[] g_zombieUnitIDs = default;
 int g_humanUnitCount = 0;
 int g_zombieUnitCount = 0;
 
-const float trashZombieKillRewardWood = 2.0;
 const float trashZombieKillRewardGold = 1.0;
-const float zombieBaseWoodCost = 2.0;
 const float zombieBaseGoldCost = 2.0;
-const float baseWellOfUrdWoodCost = 45.0;
 
-const float humanBuildingsKillRewardWood = 2.0;
 const float humanBuildingsKillRewardGold = 1.0;
-const float humanBaseWoodCost = 2.0;
 const float humanBaseGoldCost = 2.0;
 
 const float g_alphaSensitivity = 2.5; // Responsiveness weight for zombie performance adjustments
@@ -65,7 +59,6 @@ const float g_baseT1ZombieAttack = 10.0;
 const float g_baseT1ZombieHackArmor = 0.35;
 const float g_baseT1ZombiePierceArmor = 0.40;
 
-const int woodEvery20Seconds = 10;
 const int goldEvery20Seconds = 1;
 
 int[] g_humanInteractableTypes = default;
@@ -169,7 +162,6 @@ void initializeGlobals(){
     g_lootDrops.add(cUnitTypeGoldPile);
     g_lootDrops.add(cUnitTypeGoldPile);
     g_lootDrops.add(cUnitTypeGoldPile);
-    g_lootDrops.add(cUnitTypeWoodPileLarge);
 
     g_upgradeableHumanBuildings.add(cUnitTypeWallShort);
     g_upgradeableHumanBuildings.add(cUnitTypeWallMedium);
