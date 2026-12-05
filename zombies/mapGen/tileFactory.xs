@@ -1,9 +1,10 @@
-const int numberOfTileSets = 5;
+const int numberOfTileSets = 6;
 const int cDungeonDefaultRoomTileSetWeight = 128;
 const int cDungeonGraveyardTileSetWeight = 16;
 const int cDungeonBossTileSetWeight = 16;
 const int cDungeonObsidianTileSetWeight = 16;
 const int cDungeonVaultTileSetWeight = 16;
+const int cDungeonSwampTileSetWeight = 16;
 
 const int cDungeonDefaultRoomTileSetMinimumRooms = 0;
 const int cDungeonDefaultRoomTileSetMaximumRooms = cMaxInt;
@@ -19,6 +20,9 @@ const int cDungeonVaultTileSetMaximumRooms = 2;
 
 const int cDungeonObsidianTileSetMinimumRooms = 0;
 const int cDungeonObsidianTileSetMaximumRooms = 2;
+
+const int cDungeonSwampTileSetMinimumRooms = 0;
+const int cDungeonSwampTileSetMaximumRooms = 2;
 
 const float cDungeonTileSize = 9.0;
 const int cDungeonConnectivityAttempts = 1000;
@@ -39,6 +43,7 @@ int getDungeonRoomTileSetWeight(int tileSetIndex = 0) {
     if (tileSetIndex == 2) return cDungeonBossTileSetWeight;
     if (tileSetIndex == 3) return cDungeonVaultTileSetWeight;
     if (tileSetIndex == 4) return cDungeonObsidianTileSetWeight;
+    if (tileSetIndex == 5) return cDungeonSwampTileSetWeight;
     return 0;
 }
 
@@ -48,6 +53,7 @@ int getDungeonRoomTileSetMinimumRooms(int tileSetIndex = 0) {
     if (tileSetIndex == 2) return cDungeonBossTileSetMinimumRooms;
     if (tileSetIndex == 3) return cDungeonVaultTileSetMinimumRooms;
     if (tileSetIndex == 4) return cDungeonObsidianTileSetMinimumRooms;
+    if (tileSetIndex == 5) return cDungeonSwampTileSetMinimumRooms;
     return 0;
 }
 
@@ -57,6 +63,7 @@ int getDungeonRoomTileSetMaximumRooms(int tileSetIndex = 0) {
     if (tileSetIndex == 2) return cDungeonBossTileSetMaximumRooms;
     if (tileSetIndex == 3) return cDungeonVaultTileSetMaximumRooms;
     if (tileSetIndex == 4) return cDungeonObsidianTileSetMaximumRooms;
+    if (tileSetIndex == 5) return cDungeonSwampTileSetMaximumRooms;
     return 0;
 }
 
@@ -66,6 +73,7 @@ Tile[] createDungeonRoomTileSet(int tileSetIndex = 0) {
     if (tileSetIndex == 2) return createBossTileTypes();
     if (tileSetIndex == 3) return createVaultTileTypes();
     if (tileSetIndex == 4) return createObsidianTileTypes();
+    if (tileSetIndex == 5) return createSwampTileTypes();
     return new Tile(0);
 }
 

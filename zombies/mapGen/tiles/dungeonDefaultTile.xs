@@ -60,6 +60,49 @@ Tile[] createDungeonDefaultTileTypes() {
     }
 
     {
+        Tile trapTile;
+        trapTile.setUnits(
+            -1, -1, -1,
+            -1, cUnitTypeSpikeTrap, -1,
+            -1, -1, -1);
+        trapTile.setPassability(
+            true, true, true,
+            true, true, true,
+            true, true, true);
+        trapTile.setSocketsAndWeight(
+            cSocketTypeAny, cSocketTypeAny, cSocketWall, cSocketTypeAny, 
+            cOpenTileWeight * 0.05);
+        tileTypes.add(trapTile);
+        for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
+            Tile rotatedTile = rotateMapTileClockwise(trapTile);
+            tileTypes.add(rotatedTile);
+            trapTile = rotatedTile;
+        }
+    }
+
+    {
+        Tile edgeTile;
+        edgeTile.setUnits(
+            -1, -1, -1,
+            -1, cUnitTypeCinematicBlockArea, -1,
+            -1, cDefaultcUnitTypeWall, -1);
+        edgeTile.setPassability(
+            true, true, true,
+            true, true, true,
+            true, false, true);
+        edgeTile.setSocketsAndWeight(
+            cSocketTypeAny, cSocketTypeAny,
+            cSocketWall, cSocketTypeAny, 
+            cSingleWallTileWeight * 0.2);
+        tileTypes.add(edgeTile);
+        for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
+            Tile rotatedTile = rotateMapTileClockwise(edgeTile);
+            tileTypes.add(rotatedTile);
+            edgeTile = rotatedTile;
+        }
+    }
+
+    {
         Tile placeholderTile;
         placeholderTile.setUnits(
             -1, -1, -1,

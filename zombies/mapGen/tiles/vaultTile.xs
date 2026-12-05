@@ -53,7 +53,7 @@ Tile[] createVaultTileTypes() {
         automatonTile.setSocketsAndWeight(
             cSocketTypeAny, cSocketTypeAny,
             cSocketTypeAny, cSocketTypeAny,
-            cTreasureTileWeight);
+            cTreasureTileWeight * 2);
         tileTypes.add(automatonTile);
     }
 

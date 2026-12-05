@@ -56,7 +56,7 @@ const float humanBaseGoldCost = 2.0;
 
 const float g_alphaSensitivity = 2.5; // Responsiveness weight for zombie performance adjustments
 const float g_exponentK = 0.7; // Sub-linear team size exponent
-const float g_targetZombieDestruction = 0.2;
+const float g_targetZombieDestruction = 0.15;
 const float g_minDailyBuff = 1.02;
 const float g_maxDailyBuff = 1.25;
 
@@ -192,13 +192,12 @@ void initializeGlobals(){
     g_upgradeableHumanBuildings.add(cUnitTypeToriiGate);
 
     g_bossTileUnitTypes.add(cUnitTypeMinotaur);
-    // g_bossTileUnitTypes.add(cUnitTypeAutomaton);
     g_bossTileUnitTypes.add(cUnitTypeDraugr);
     g_bossTileUnitTypes.add(cUnitTypeTroll);
     g_bossTileUnitTypes.add(cUnitTypeScorpionMan);
-    g_bossTileUnitTypes.add(cUnitTypeSoulGuide);
     g_bossTileUnitTypes.add(cUnitTypeArgus);
     g_bossTileUnitTypes.add(cUnitTypeCentimanus);
+    g_bossTileUnitTypes.add(cUnitTypeSoulGuide);
 
     g_trashZombieTypes.add(cUnitTypeMinion);
     g_trashZombieTypes.add(cUnitTypeTlacanexquimilliSPC);

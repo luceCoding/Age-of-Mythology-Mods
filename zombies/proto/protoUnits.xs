@@ -348,6 +348,7 @@ void preModifyPlayerData(){
     trProtoUnitSetUnitType(cHumanAIPlayer, kbProtoUnitGetName(cUnitTypeWallJail), kbUnitTypeGetName(cUnitTypeLogicalTypeRangedUnitsAutoAttack), true);
 
     // Gaia Only
+    trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeGoldPile), "ObscuredByUnits", true);
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeYanFeifengTomb), "Collideable", false);
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeYanFeifengTomb), "Invulnerable", true);
     g_OnCreationListener.register(0, cUnitTypeYanFeifengTomb, false, [](int unitId = -1) -> void {
@@ -430,9 +431,7 @@ void preModifyPlayerData(){
             trUnitMutate(kbProtoUnitGetName(cUnitTypeSpiderEgg));
             if (xsRandBool()){
                 vector v = kbUnitGetTruePosition(unitId);
-                float jitterX = xsRandFloat(0, 3.0);
-                float jitterZ = xsRandFloat(0, 3.0);
-                trUnitCreate(kbProtoUnitGetName(cUnitTypeSpiderEgg), v.x + jitterX, v.y, v.z + jitterZ, xsRandFloat(0, 359), 0, true);
+                trUnitCreate(kbProtoUnitGetName(cUnitTypeSpiderEgg), v.x, v.y, v.z, xsRandFloat(0, 359), 0, true);
             }
         }
     );
@@ -513,8 +512,12 @@ void postModifyPlayerData(){
     trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeChanequeIdol), "BeamAttack", 0, cXSActionEffectRange, 10.0, cXSRelativityAssign);
     trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeChanequeIdol), "BeamAttack", 0, cXSActionEffectDamageDivine, 0.0, cXSRelativityAssign);
 
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeAutomaton), 0, cXSProtoEffectSpeed, 3.75, cXSRelativityAssign);
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeAutomaton), "RecoverableDeathHeal", false);
     setBonusAttackAganistType(0, cUnitTypeAutomaton, cUnitTypeHero, 1.0);
+
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeHamadryad), 0, cXSProtoEffectSpeed, 3.75, cXSRelativityAssign);
+    setBonusAttackAganistType(0, cUnitTypeHamadryad, cUnitTypeHero, 0.25);
 
     for (int i = 0; i < g_bossTileUnitTypes.size(); i++){
         int bossType = g_bossTileUnitTypes[i];
