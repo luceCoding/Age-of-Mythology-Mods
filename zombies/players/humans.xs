@@ -8,6 +8,11 @@ void applyForAllHumanBuildings(int p = 0){
         trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "BeamAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "MonolithStrike", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
         trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeEconomicUnit), true); // For SmitingGust
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeLogicalTypeHealed), true);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeBuilding), true);
+        trProtoUnitSetFlag(p, kbProtoUnitGetName(buildingType), "Deleteable", true);
+        trProtounitAddCommand(kbProtoUnitGetName(buildingType), p, "Delete", 3, 5);
     }
     for (int i = 0; i < g_otherHumanBuildings.size(); i++) {
         int buildingType = g_otherHumanBuildings[i];
@@ -18,6 +23,11 @@ void applyForAllHumanBuildings(int p = 0){
         trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "BeamAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "MonolithStrike", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
         trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeEconomicUnit), true); // For SmitingGust
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeLogicalTypeHealed), true);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeBuilding), true);
+        trProtoUnitSetFlag(p, kbProtoUnitGetName(buildingType), "Deleteable", true);
+        trProtounitAddCommand(kbProtoUnitGetName(buildingType), p, "Delete", 3, 5);
     }
 }
 
@@ -99,7 +109,10 @@ void setupHumansPost(){
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeSpikeTrap), p, cXSProtoEffectHitpoints, 600.0 * 0.5, cXSRelativityAssign);
         trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeSpikeTrap), "HandAttack", p, cXSActionEffectROF, 2.0, cXSRelativityPercent);
 
+        trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeMonolithOfTlaloc), "MonolithStrike", p, cXSActionEffectDamageDivine, 0.0, cXSRelativityAssign);
         trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeMonolithOfTlaloc), "MonolithStrike", p, cXSActionEffectROF, 2.0, cXSRelativityPercent);
+
+        trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeToriiGate), "AreaHeal", p, cXSActionEffectRange, cBaseHumanLOS * 1.5, cXSRelativityAssign);
 
         for (int i = 0; i < g_humanUnitTypes.size(); i++){
             int unitType = g_humanUnitTypes[i];
@@ -111,6 +124,7 @@ void setupHumansPost(){
             trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeMonumentToVillagers), 1, 0);
             trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeRockGiant), 1, 1);
             trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeWanyudo), 1, 2);
+            trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeToriiGate), 1, 3);
 
             trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeHillFort), 2, 3);
             trProtounitAddTrain(kbProtoUnitGetName(unitType), p, kbProtoUnitGetName(cUnitTypeStatueOfLightning), 2, 0);

@@ -109,18 +109,12 @@ void preModifyPlayerData(){
         trTechRemove(p, kbProtoUnitGetName(cUnitTypeEconomicGuild), cTechHandAxe);
         trTechRemove(p, kbProtoUnitGetName(cUnitTypeEconomicGuild), cTechPickaxe);
 
-        trTechRemove(p, kbProtoUnitGetName(cUnitTypeShrine), cTechOlympianParentage);
-        trTechRemove(p, kbProtoUnitGetName(cUnitTypeShrine), cTechOmniscience);
-
         trTechRemove(p, kbProtoUnitGetName(cUnitTypeSiegeWorks), cTechDraftHorses);
         trTechRemove(p, kbProtoUnitGetName(cUnitTypeSiegeWorks), cTechEngineers);
 
         trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, "SetGatherPoint");
         trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, "Eject");
         trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeDwarvenArmory), p, "SetGatherPoint");
-
-        trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeShrine), p, kbProtoUnitGetName(cUnitTypeRockGiant));
-        trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeShrine), p, kbProtoUnitGetName(cUnitTypeWanyudo));
 
         g_OnCreationListener.register(p, cUnitTypeTonalli, true, [](int unitId = -1) -> void {});
 
@@ -250,19 +244,17 @@ void preModifyPlayerData(){
         trProtounitActionSetFlag(p, kbProtoUnitGetName(cUnitTypeSpikeTrap), "HandAttack", "SelfDestruct", false);
 
         trProtoUnitSetFlag(p, kbProtoUnitGetName(cUnitTypeRockGiant), "RotateInPlace", true);
-        trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeRockGiant), kbUnitTypeGetName(cUnitTypeBuilding), true);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeRockGiant), p, cXSProtoEffectBuildPoints, cBaseHumanBuildPoints * 4, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeRockGiant), p, cXSProtoEffectSpeed, 0.0, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeRockGiant), p, cXSProtoEffectHitpoints, 4, cXSRelativityPercent);
 
         trProtoUnitSetFlag(p, kbProtoUnitGetName(cUnitTypeWanyudo), "RotateInPlace", true);
-        trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeWanyudo), kbUnitTypeGetName(cUnitTypeBuilding), true);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWanyudo), p, cXSProtoEffectBuildPoints, cBaseHumanBuildPoints * 4, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWanyudo), p, cXSProtoEffectSpeed, 0.0, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWanyudo), p, cXSProtoEffectHitpoints, 2, cXSRelativityPercent);
         trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeWanyudo), "RangedAttack", p, cXSActionEffectDamageCrush, 0.0, cXSRelativityAssign);
         trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeWanyudo), "RangedAttack", p, cXSActionEffectDamagePierce, 0.0, cXSRelativityAssign);
-        trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeWanyudo), "RangedAttack", p, cXSActionEffectDamageHack, 15.0, cXSRelativityAssign);
+        trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeWanyudo), "RangedAttack", p, cXSActionEffectDamageHack, 20.0, cXSRelativityAssign);
 
         trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeSmokeTrap));
         trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeObelisk));
@@ -314,6 +306,7 @@ void preModifyPlayerData(){
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMonumentToVillagers), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMonolithOfTlaloc), p, cXSProtoEffectBuildLimit, 0, cXSRelativityAssign);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeStatueOfLightning), p, cXSProtoEffectBuildLimit, 0, cXSRelativityAssign);
+        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeToriiGate), p, cXSProtoEffectBuildLimit, 0, cXSRelativityAssign);
     }
 
     setPickups();
@@ -545,5 +538,7 @@ void postModifyPlayerData(){
 
     setupHumansPost();
     setupZombiesPost();
-    registerRemovalOfRelicMisc(cHumanAIPlayer);
+    for (int p = 1; p <= cNumberPlayers; p++){
+        registerRemovalOfRelicMisc(p);
+    }
 }

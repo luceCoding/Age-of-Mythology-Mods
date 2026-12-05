@@ -189,6 +189,7 @@ void initializeGlobals(){
     g_upgradeableHumanBuildings.add(cUnitTypeMonolithOfTlaloc);
     g_upgradeableHumanBuildings.add(cUnitTypeStatueOfLightning);
     g_upgradeableHumanBuildings.add(cUnitTypeSentinel);
+    g_upgradeableHumanBuildings.add(cUnitTypeToriiGate);
 
     g_bossTileUnitTypes.add(cUnitTypeMinotaur);
     // g_bossTileUnitTypes.add(cUnitTypeAutomaton);

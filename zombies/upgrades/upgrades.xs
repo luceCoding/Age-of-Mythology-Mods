@@ -57,6 +57,7 @@ void applyActionUpgradeToAllHumanBuildings(int unitId = -1, int actionEffect = c
         trModifyProtounitAction(kbProtoUnitGetName(buildingType), "LightningAttack", p, actionEffect, delta, relativity);
         trModifyProtounitAction(kbProtoUnitGetName(buildingType), "BeamAttack", p, actionEffect, delta, relativity);
         trModifyProtounitAction(kbProtoUnitGetName(buildingType), "MonolithStrike", p, actionEffect, delta, relativity);
+        trModifyProtounitAction(kbProtoUnitGetName(buildingType), "AreaHeal", p, actionEffect, delta, relativity);
     }
 }
 
@@ -311,6 +312,18 @@ void addSiegeCommands(int p = -1) {
                     int p = kbUnitGetPlayerID(unitId);
                     trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeMonumentToVillagers));
                     trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMonumentToVillagers), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 1.0);
+                }
+            );
+    addCommandWrapper(p, cUnitTypeSiegeWorks, 2, 3, pow(humanBaseGoldCost, 4), 0.01, "Gold",
+                "+1 Torii Gate",
+                "Heals nearby units and buildings.",
+                "resources\\japanese\\static_color\\buildings\\torii_gate_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    trUnforbidProtounit(p, kbProtoUnitGetName(cUnitTypeToriiGate));
+                    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeToriiGate), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
                     increaseCommandCost(unitId, 1.0);
                 }
             );
