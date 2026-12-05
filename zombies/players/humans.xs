@@ -7,7 +7,7 @@ void applyForAllHumanBuildings(int p = 0){
         trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "LightningAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "BeamAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "MonolithStrike", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
-        trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeEconomicUnit), true); // For SmitingGust
     }
     for (int i = 0; i < g_otherHumanBuildings.size(); i++) {
         int buildingType = g_otherHumanBuildings[i];
@@ -17,7 +17,7 @@ void applyForAllHumanBuildings(int p = 0){
         trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "LightningAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "BeamAttack", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
         trModifyProtounitActionUnitType(kbProtoUnitGetName(buildingType), "MonolithStrike", "Ship", p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
-        trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(buildingType), kbUnitTypeGetName(cUnitTypeEconomicUnit), true); // For SmitingGust
     }
 }
 
@@ -34,7 +34,8 @@ void applyForHumanUnit(int p = 0, int unitType = -1){
     trProtoUnitSetFlag(p, kbProtoUnitGetName(unitType), "Deleteable", false);
     trProtoUnitSetFlag(p, kbProtoUnitGetName(unitType), "KnockoutDeath", false);
     trProtoUnitActionSetEnabled(kbProtoUnitGetName(unitType), p, "Pickup", true);
-    trProtoUnitSetUnitType(p, kbProtoUnitGetName(unitType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
+    trProtoUnitSetUnitType(p, kbProtoUnitGetName(unitType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), true);
+    trProtoUnitSetUnitType(p, kbProtoUnitGetName(unitType), kbUnitTypeGetName(cUnitTypeEconomicUnit), true); // For SmitingGust
     trProtoUnitSetUnitType(p, kbProtoUnitGetName(unitType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidBloodPactTarget), false);
     trModifyProtounitData(kbProtoUnitGetName(unitType), p, cXSProtoEffectUnitRegenRate, 0.0, cXSRelativityAssign);
 

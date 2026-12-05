@@ -518,6 +518,7 @@ void postModifyPlayerData(){
     setBonusAttackAganistType(0, cUnitTypeMinion, cUnitTypeAbstractVillager, 0.25);
     setBonusAttackAganistType(0, cUnitTypeMinion, cUnitTypeHero, 0.5);
     trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeChanequeIdol), "BeamAttack", 0, cXSActionEffectRange, 10.0, cXSRelativityAssign);
+    trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeChanequeIdol), "BeamAttack", 0, cXSActionEffectDamageDivine, 0.0, cXSRelativityAssign);
 
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeAutomaton), "RecoverableDeathHeal", false);
     setBonusAttackAganistType(0, cUnitTypeAutomaton, cUnitTypeHero, 1.0);

@@ -324,10 +324,10 @@ void initializeGlobals(){
                         );
 
     g_humanT3GodPowers.add(createGodPowerData(
-                            cProtoPowerUnderworldPassage,
-                            "Underworld Passage",
-                            "Allows rapid movement of troops from one spot to another",
-                            "resources\greek\static_color\god_powers\underworld_passage_icon.png",
+                            cProtoPowerShiftingSands,
+                            "Shifting Sands",
+                            "Instantly transports all friendly and allied units from target area of 10 to a new target location on the map",
+                            "egyptian\static_color\god_powers\shifting_sands_icon.png",
                             180)
                         );
 

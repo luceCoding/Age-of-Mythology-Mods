@@ -61,6 +61,7 @@ void setPickups(){
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeLargeScorpion), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeSerpent), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeAutomaton), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
+    trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeChanequeIdol), 0, kbProtoUnitGetName(cUnitTypeGoldPile), 0, 1.0, cXSRelativityAssign, -1, -1);
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeObsidianShard), 0, kbProtoUnitGetName(cUnitTypeRelic), 0, 1.0, cXSRelativityAssign, -1, -1);
 
     for (int i = 0; i < g_bossTileUnitTypes.size(); i++){
@@ -98,11 +99,9 @@ void setPickups(){
 
     // Any human or zombie unit created for any player becomes a picker automatically.
     for (int p = 1; p <= cNumberPlayers-1; p++){
-        for (int h = 0; h < g_humanUnitTypes.size(); h++){
-            g_OnCreationListener.register(p, g_humanUnitTypes[h], false, [](int unitId = -1) -> void {
-                registerPickupPicker(unitId);
-            });
-        }
+        g_OnCreationListener.register(p, g_humanUnitTypes[0], false, [](int unitId = -1) -> void {
+            registerPickupPicker(unitId);
+        });
         for (int h = 0; h < g_humanHeroTypes.size(); h++){
             g_OnCreationListener.register(p, g_humanHeroTypes[h], false, [](int unitId = -1) -> void {
                 registerPickupPicker(unitId);
