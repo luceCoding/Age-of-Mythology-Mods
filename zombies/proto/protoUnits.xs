@@ -112,6 +112,9 @@ void preModifyPlayerData(){
         trTechRemove(p, kbProtoUnitGetName(cUnitTypeSiegeWorks), cTechDraftHorses);
         trTechRemove(p, kbProtoUnitGetName(cUnitTypeSiegeWorks), cTechEngineers);
 
+        trTechRemove(p, kbProtoUnitGetName(cUnitTypeNoblesHut), cTechMediumNoblesHutSoldiers);
+        trTechRemove(p, kbProtoUnitGetName(cUnitTypeNoblesHut), cTechLevyNoblesHutSoldiers);
+
         trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, "SetGatherPoint");
         trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, "Eject");
         trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeDwarvenArmory), p, "SetGatherPoint");
@@ -345,11 +348,6 @@ void preModifyPlayerData(){
     trModifyProtounitResource(kbProtoUnitGetName(cUnitTypeTreeHades), "Wood", 0, cXSPUResourceEffectResourceAmount, 0, cXSRelativityAssign);
     trModifyProtounitResource(kbProtoUnitGetName(cUnitTypeTreeHades), "Gold", 0, cXSPUResourceEffectResourceAmount, 20.0, cXSRelativityAssign);
     trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeTreeHades), 0, "Golden Petrified Tree", "Golden Petrified Tree", "Golden Petrified Tree");
-    g_OnCreationListener.register(0, cUnitTypeTreeHades, false, [](int unitId = -1) -> void {
-            selectSingle(unitId);
-            trUnitApplyEffectProtoUnit(cOnHitEffectAttach, cMaxFloat, 0, kbProtoUnitGetName(cUnitTypeVFXArmorGlowSmall));
-        }
-    );
 
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeDigPile), "ObscuredByUnits", true);
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeYanFeifengTomb), "Collideable", false);
@@ -527,8 +525,8 @@ void postModifyPlayerData(){
         setBonusAttackAganistType(0, bossType, cUnitTypeHero, 1.0);
     }
 
-    trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth * max(1, (g_zombieUnitCount)), cXSRelativityAssign);
-    trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall2), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth * max(1, (g_zombieUnitCount)), cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall2), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth, cXSRelativityAssign);
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall3), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth * max(1, (g_zombieUnitCount)) * 3, cXSRelativityAssign);
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeGate), 0, cXSProtoEffectHitpoints, cGaiaBaseGateHealth * (g_zombieUnitCount+1), cXSRelativityAssign);
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeGate2), 0, cXSProtoEffectHitpoints, cGaiaBaseGateHealth * (g_zombieUnitCount+1), cXSRelativityAssign);

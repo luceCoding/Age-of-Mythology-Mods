@@ -154,6 +154,7 @@ void setupHumansPost(){
         trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeCirce), "LightningAttack", p, cXSActionEffectDamageDivine, 20, cXSRelativityAssign);
         trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeCirce), "LightningAttack", p, cXSActionEffectNumBounces, 3, cXSRelativityAssign);
         trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeYasuko), "LightningAttack", p, cXSActionEffectDamageDivine, 10, cXSRelativityAssign);
+        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMidas), p, cXSProtoEffectRechargeTime, 3.0, cXSRelativityPercent);
 
         for (int i = 0; i < g_humanT1GodPowers.size(); i++) {
             GodPowerData godPower = g_humanT1GodPowers[i];

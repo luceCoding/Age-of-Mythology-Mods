@@ -49,12 +49,12 @@ const float humanBuildingsKillRewardGold = 1.0;
 const float humanBaseGoldCost = 2.0;
 
 const float g_alphaSensitivity = 2.5; // Responsiveness weight for zombie performance adjustments
-const float g_exponentK = 0.7; // Sub-linear team size exponent
+const float g_exponentK = 0.6; // Sub-linear team size exponent
 const float g_targetZombieDestruction = 0.15;
-const float g_minDailyBuff = 1.02;
-const float g_maxDailyBuff = 1.25;
+const float g_minZombieDailyBuff = 1.02;
+const float g_maxZombieDailyBuff = 1.25;
 
-const float g_baseT1ZombieHP = 200.0;
+const float g_baseT1ZombieHP = 250.0;
 const float g_baseT1ZombieAttack = 10.0;
 const float g_baseT1ZombieHackArmor = 0.35;
 const float g_baseT1ZombiePierceArmor = 0.40;

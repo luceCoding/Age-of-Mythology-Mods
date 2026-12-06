@@ -89,8 +89,8 @@ active
             g_alphaSensitivity,
             g_exponentK,
             g_targetZombieDestruction,
-            g_minDailyBuff,
-            g_maxDailyBuff
+            g_minZombieDailyBuff,
+            g_maxZombieDailyBuff
         );
         registerBuildingTracker();
         xsDisableSelf();

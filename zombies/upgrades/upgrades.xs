@@ -692,7 +692,7 @@ void addNobleHutCommands(int p = -1) {
         }
     );
 
-    addCommandWrapper(p, cUnitTypeNoblesHut, 3, 0, pow(zombieBaseGoldCost, 7), 75.0, "Gold",
+    addCommandWrapper(p, cUnitTypeNoblesHut, 2, 2, pow(zombieBaseGoldCost, 6), 60.0, "Gold",
         "Shifting Graves",
         "Your buildings can be shifted to new locations.",
         "resources\atlantean\static_color\technologies\temporal_chaos_icon.png",

@@ -89,7 +89,7 @@ void setupZombiesPost(){
         trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "Eject");
         trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "SetGatherPoint");
 
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeOnmoraki), p, cXSProtoEffectHitpoints, 0.25, cXSRelativityPercent);
+        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeOnmoraki), p, cXSProtoEffectHitpoints, 0.4, cXSRelativityPercent);
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNidhogg), p, cXSProtoEffectHitpoints, 0.2, cXSRelativityPercent);
 
         trGodPowerRedefine(p, "MeteorSPC", "resources\egyptian\static_color\god_powers\meteor_icon.png", "Comet", "Rains down a single meteor. Does bonus damage to walls.");
@@ -265,7 +265,14 @@ void permaBuffTrainableZombies(int p = -1, ref TrainableUnitData[] trainables, f
 
 void permaDailyBuffZombies(){
 
-    float finalHPBuff = max(g_director.processEndOfDay(), 1.02);
+    int createdCount = g_director.getTotalHumanBuildingsCreatedThisRotation();
+    int aliveCount = g_director.getTotalHumanBuildingsAliveThisRotation();
+    int destroyedCount = createdCount - aliveCount;
+    float finalHPBuff = max(g_director.processEndOfDay(), g_minZombieDailyBuff);
+    log(-1, "Daily zombie buff multiplier: " + finalHPBuff
+        + " | buildings created: " + createdCount
+        + ", destroyed: " + destroyedCount
+        + ", still alive: " + aliveCount);
     for (int p = 1; p < cNumberPlayers; p++) {
         if (g_finalTeams[p] == 2){
             trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAbsolute);
@@ -320,6 +327,8 @@ void onDayStartZombies(){
 void onNightStartZombies(){
     if (g_dayNumber > 1){
         permaDailyBuffZombies();
+    } else {
+        g_director.startBuildingRotation();
     }
     for (int p = 1; p <= cNumberPlayers-1; p++){
         for (int i = 0; i < g_trashZombieTypes.size(); i++) {
