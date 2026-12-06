@@ -69,8 +69,8 @@ void generate()
     // zombies/mapGen/tiles/swampTile.xs
     // zombies/mapGen/tileFactory.xs
 
-    // zombies/mapGen/director/buildingTracker.xs
-    // zombies/mapGen/director/director.xs
+    // zombies/director/buildingTracker.xs
+    // zombies/director/director.xs
 
     // zombies/skills/skills.xs
 
