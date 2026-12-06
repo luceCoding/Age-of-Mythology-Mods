@@ -58,16 +58,17 @@ void generate()
 
     // zombies/mapGen/sockets.xs
     // zombies/mapGen/tile.xs
+    // zombies/mapGen/room.xs
     // zombies/mapGen/map.xs
     // zombies/mapGen/waveFunctionCollapse.xs
     // zombies/mapGen/bsp.xs
     // zombies/mapGen/tiles/dungeonDefaultTile.xs
     // zombies/mapGen/tiles/tombTiles.xs
-    // zombies/mapGen/tiles/bossTile.xs
     // zombies/mapGen/tiles/vaultTile.xs
     // zombies/mapGen/tiles/obsidianTile.xs
     // zombies/mapGen/tiles/swampTile.xs
     // zombies/mapGen/tileFactory.xs
+    // zombies/mapGen/dungeon.xs
 
     // zombies/director/buildingTracker.xs
     // zombies/director/director.xs

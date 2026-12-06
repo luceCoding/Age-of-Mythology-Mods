@@ -1,28 +1,28 @@
-void spawnBossTileUnits() {
+void spawnBosses() {
     if (g_dayNumber <= 1) return; // Skip the first day
-    for (int i = 0; i < g_bossTileIds.size(); i++) {
-        int unitId = g_bossTileIds[i];
-        selectSingle(unitId);
-        if (trUnitAlive() == false) {
-            g_bossTileIds[i] = g_bossTileIds[g_bossTileIds.size() - 1];
-            g_bossTileIds.removeIndex(g_bossTileIds.size() - 1);
-            i--;
-            continue;
-        }
-        vector position = kbUnitGetTruePosition(unitId);
-        bool bossNearby = false;
-        for (int t = 0; t < g_bossTileUnitTypes.size(); t++) {
-            if (countUnitsInArea(position, 5.0, 0, g_bossTileUnitTypes[t], cUnitStateAlive) > 0) {
-                bossNearby = true;
-                break;
-            }
-        }
-        if (bossNearby) {
-            continue;
-        }
-        int unitType = g_bossTileUnitTypes[xsRandInt(0, min(g_bossTileUnitTypes.size() - 1, g_dayNumber))];
-        trUnitCreate(kbProtoUnitGetName(unitType), position.x, position.y, position.z, xsRandFloat(0, 359), 0, true);
-    }
+    // for (int i = 0; i < g_bossTileIds.size(); i++) {
+    //     int unitId = g_bossTileIds[i];
+    //     selectSingle(unitId);
+    //     if (trUnitAlive() == false) {
+    //         g_bossTileIds[i] = g_bossTileIds[g_bossTileIds.size() - 1];
+    //         g_bossTileIds.removeIndex(g_bossTileIds.size() - 1);
+    //         i--;
+    //         continue;
+    //     }
+    //     vector position = kbUnitGetTruePosition(unitId);
+    //     bool bossNearby = false;
+    //     for (int t = 0; t < g_miniBossUnitTypes.size(); t++) {
+    //         if (countUnitsInArea(position, 5.0, 0, g_miniBossUnitTypes[t], cUnitStateAlive) > 0) {
+    //             bossNearby = true;
+    //             break;
+    //         }
+    //     }
+    //     if (bossNearby) {
+    //         continue;
+    //     }
+    //     int unitType = g_miniBossUnitTypes[xsRandInt(0, min(g_miniBossUnitTypes.size() - 1, g_dayNumber))];
+    //     trUnitCreate(kbProtoUnitGetName(unitType), position.x, position.y, position.z, xsRandFloat(0, 359), 0, true);
+    // }
 }
 
 void applyDayNightLighting(int transitionSeconds = 0) {
@@ -49,7 +49,7 @@ void applyDayNightLighting(int transitionSeconds = 0) {
         }
         trChatSend(0, "Day is upon us!\n" + toForwardSlash(displayCompensatedIcon(128, 128, "resources/chinese/static_color/technologies/chasing_the_sun_icon.png")));
         onDayStartZombies();
-        spawnBossTileUnits();
+        spawnBosses();
     }
 }
 

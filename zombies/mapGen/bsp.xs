@@ -118,6 +118,8 @@ class Hallway {
     int startZ = 0;
     int endX = 0;
     int endZ = 0;
+    int fromRoomIndex = -1;
+    int toRoomIndex = -1;
     int width = cBSPMinimumCorridorWidth;
     bool horizontalFirst = true;
 
@@ -209,6 +211,19 @@ class Hallway {
 };
 
 Hallway[] g_bspHallways = default;
+
+Hallway createBSPHallway(ref Hallway source) {
+    Hallway hallway;
+    hallway.startX = source.startX;
+    hallway.startZ = source.startZ;
+    hallway.endX = source.endX;
+    hallway.endZ = source.endZ;
+    hallway.fromRoomIndex = source.fromRoomIndex;
+    hallway.toRoomIndex = source.toRoomIndex;
+    hallway.width = source.width;
+    hallway.horizontalFirst = source.horizontalFirst;
+    return hallway;
+}
 
 Cell createBSPCell(int x = 0, int z = 0, int width = 0, int height = 0,
                    int partitionIndex = -1) {
@@ -364,8 +379,12 @@ bool canConnectBSPRooms(ref Map map, ref Cell fromCell, ref Cell toCell) {
 }
 
 bool carveBSPHallwayBetween(ref Map map,
-                            ref Cell fromCell, ref Cell toCell) {
+                            ref Cell fromCell, ref Cell toCell,
+                            int fromRoomIndex = -1,
+                            int toRoomIndex = -1) {
     Hallway hallway;
+    hallway.fromRoomIndex = fromRoomIndex;
+    hallway.toRoomIndex = toRoomIndex;
     hallway.width = xsRandInt(
         cBSPMinimumCorridorWidth, cBSPMaximumCorridorWidth);
     configureBSPHallway(
@@ -378,7 +397,7 @@ bool carveBSPHallwayBetween(ref Map map,
         }
     }
     hallway.carve(map);
-    g_bspHallways.add(hallway);
+    g_bspHallways.add(createBSPHallway(hallway));
     return true;
 }
 
@@ -462,7 +481,7 @@ void carveBSPRoom(ref Cell cell, ref Map map) {
     }
 }
 
-void placeBSPRoomWalls(ref Cell cell, ref Map map) {
+void placeBSPRoomWalls(ref Cell cell, ref Map map, int roomIndex = -1) {
     int right = cell.x + cell.width;
     int bottom = cell.z + cell.height;
     for (int z = cell.z; z < bottom; z = z + 1) {
@@ -470,6 +489,7 @@ void placeBSPRoomWalls(ref Cell cell, ref Map map) {
             int cellData = map.getDataAt(x, z);
             if (cellData != cMapDataEmpty) continue;
             map.setUnitAt(x, z, cDefaultcUnitTypeWall, 0, 0);
+            if (roomIndex >= 0) map.setRoomIndexAt(x, z, roomIndex);
             map.setHeightAt(x, z, configMapBaseHeight);
         }
     }
@@ -667,6 +687,7 @@ bool beginBSPMapGeneration(ref Map map,
     g_bspCells = new Cell(0);
     g_bspPartitions = new BSPPartition(0);
     g_bspHallways = new Hallway(0);
+    resetDungeonRooms();
     g_bspGridWidth = 0;
     g_bspGridHeight = 0;
     g_bspGenerationComplete = false;
@@ -779,7 +800,8 @@ bool connectBSPRooms(ref Map map) {
         }
         Cell fromCell = g_bspCells[closestFrom];
         Cell toCell = g_bspCells[closestTo];
-        if (carveBSPHallwayBetween(map, fromCell, toCell) == false) {
+        if (carveBSPHallwayBetween(
+                map, fromCell, toCell, closestFrom, closestTo) == false) {
             return false;
         }
         hallwayCounts[closestFrom] = hallwayCounts[closestFrom] + 1;
@@ -810,7 +832,8 @@ bool connectBSPRooms(ref Map map) {
             if (closestRoom < 0) break;
 
             Cell otherRoomCell = g_bspCells[closestRoom];
-            if (carveBSPHallwayBetween(map, roomCell, otherRoomCell) == false) {
+            if (carveBSPHallwayBetween(
+                    map, roomCell, otherRoomCell, room, closestRoom) == false) {
                 return false;
             }
             connectedPairs[(room * roomCount) + closestRoom] = true;

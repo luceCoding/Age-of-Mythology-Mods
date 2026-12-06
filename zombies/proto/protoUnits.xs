@@ -362,10 +362,6 @@ void preModifyPlayerData(){
         }
     );
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeSentinelBase), "Collideable", false);
-    g_OnCreationListener.register(0, cUnitTypeSentinelBase, false, [](int unitId = -1) -> void {
-            g_bossTileIds.add(unitId);
-        }
-    );
 
     trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMinion), 0, cXSProtoEffectLifespan, cMaxFloat, cXSRelativityAssign);
 
@@ -438,13 +434,13 @@ void preModifyPlayerData(){
     );
 
     // Placeholder decorations
-    g_OnCreationListener.register(0, cUnitTypeCinematicBlockArea, true, [](int unitId = -1) -> void {
+    g_OnCreationListener.register(0, lootPlaceholderType, true, [](int unitId = -1) -> void {
             vector v = kbUnitGetTruePosition(unitId);
-            float jitterMax = 3.0;
+            float jitterMax = 1.0;
             float jitterX = xsRandFloat(0, jitterMax);
             float jitterZ = xsRandFloat(0, jitterMax);
             int unitType = g_placeHolderUnitTypes[xsRandInt(0, g_placeHolderUnitTypes.size()-1)];
-            trUnitCreate(kbProtoUnitGetName(unitType), v.x + jitterX, v.y, v.z + jitterZ, xsRandFloat(0, 359), 0, true);
+            trUnitCreate(kbProtoUnitGetName(unitType), v.x, v.y, v.z, xsRandFloat(0, 359), 0, true);
         }
     );
 
@@ -502,14 +498,6 @@ void postModifyPlayerData(){
         }
     }
 
-    setBonusAttackAganistType(0, cUnitTypeSerpent, cUnitTypeAbstractVillager, 0.25);
-    setBonusAttackAganistType(0, cUnitTypeSerpent, cUnitTypeHero, 0.5);
-    setBonusAttackAganistType(0, cUnitTypeLargeScorpion, cUnitTypeAbstractVillager, 0.25);
-    setBonusAttackAganistType(0, cUnitTypeLargeScorpion, cUnitTypeHero, 0.5);
-    setBonusAttackAganistType(0, cUnitTypeHadesShade, cUnitTypeAbstractVillager, 0.25);
-    setBonusAttackAganistType(0, cUnitTypeHadesShade, cUnitTypeHero, 1.0);
-    setBonusAttackAganistType(0, cUnitTypeMinion, cUnitTypeAbstractVillager, 0.25);
-    setBonusAttackAganistType(0, cUnitTypeMinion, cUnitTypeHero, 0.5);
     trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeChanequeIdol), "BeamAttack", 0, cXSActionEffectRange, 10.0, cXSRelativityAssign);
     trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeChanequeIdol), "BeamAttack", 0, cXSActionEffectDamageDivine, 0.0, cXSRelativityAssign);
 
@@ -520,9 +508,11 @@ void postModifyPlayerData(){
     trModifyProtounitData(kbProtoUnitGetName(cUnitTypeHamadryad), 0, cXSProtoEffectSpeed, 3.75, cXSRelativityAssign);
     setBonusAttackAganistType(0, cUnitTypeHamadryad, cUnitTypeHero, 0.25);
 
-    for (int i = 0; i < g_bossTileUnitTypes.size(); i++){
-        int bossType = g_bossTileUnitTypes[i];
-        setBonusAttackAganistType(0, bossType, cUnitTypeHero, 1.0);
+    for (int i = 0; i < g_miniBossUnitTypes.size(); i++){
+        int miniBossType = g_miniBossUnitTypes[i];
+        trModifyProtounitData(kbProtoUnitGetName(miniBossType), 0, cXSProtoEffectLOS, cBaseHumanLOS * 0.8, cXSRelativityAssign);
+        setBonusAttackAganistType(0, miniBossType, cUnitTypeHero, 1.0);
+        trProtounitModifySpawnData(kbProtoUnitGetName(miniBossType), 0, kbProtoUnitGetName(cUnitTypeDigPile), 0, 1.0, cXSRelativityAssign, -1, -1);
     }
 
     trModifyProtounitData(kbProtoUnitGetName(cDefaultcUnitTypeWall), 0, cXSProtoEffectHitpoints, cGaiaBaseWallHealth, cXSRelativityAssign);

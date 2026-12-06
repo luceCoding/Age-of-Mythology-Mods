@@ -29,12 +29,29 @@ Tile[] createVaultTileTypes() {
             -1, -1, -1);
         treasureTile.setPassability(
             true, true, true,
-            true, true, true,
+            true, false, true,
             true, true, true);
         treasureTile.setSocketsAndWeight(
             cSocketTypeAny, cSocketTypeAny,
             cSocketTypeAny, cSocketTypeAny,
             cTreasureTileWeight);
+        tileTypes.add(treasureTile);
+    }
+
+    {
+        Tile treasureTile;
+        treasureTile.setUnits(
+            -1, -1, -1,
+            cUnitTypeAutomaton, cUnitTypeOsirisPieceBox, cUnitTypeAutomaton,
+            -1, -1, -1);
+        treasureTile.setPassability(
+            true, true, true,
+            true, false, true,
+            true, true, true);
+        treasureTile.setSocketsAndWeight(
+            cSocketTypeAny, cSocketTypeAny,
+            cSocketTypeAny, cSocketTypeAny,
+            cTreasureTileWeight / 2);
         tileTypes.add(treasureTile);
         treasureTile = rotateMapTileClockwise(treasureTile);
         tileTypes.add(treasureTile);
@@ -53,7 +70,7 @@ Tile[] createVaultTileTypes() {
         automatonTile.setSocketsAndWeight(
             cSocketTypeAny, cSocketTypeAny,
             cSocketTypeAny, cSocketTypeAny,
-            cTreasureTileWeight * 2);
+            cTreasureTileWeight);
         tileTypes.add(automatonTile);
     }
 

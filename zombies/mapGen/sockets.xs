@@ -42,6 +42,10 @@ void initializeSocketAdjacencyTable() {
     allowSocketAdjacency(cSocketTypeAny, cSocketWall);
     allowSocketAdjacency(cSocketTypeAny, cSocketInteractable);
 
+    allowSocketAdjacency(cSocketInteractable, cSocketTypeAny);
+
+    allowSocketAdjacency(cSocketDecoration, cSocketTypeAny);
+
     allowSocketAdjacency(cSocketTomb, cSocketObelisk);
 
     // Edges facing outside the room may be anything except an obelisk edge.

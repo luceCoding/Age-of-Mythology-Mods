@@ -13,7 +13,7 @@ const int cDefaultcUnitTypeGate = cUnitTypeWallGate;
 const int cDefaultcUnitTypeGate2 = cUnitTypeWallGate;
 
 const int cStartingGold = 0;
-const float cGoldPickupMultiplier = 1.5;
+const float cGoldPickupMultiplier = 1.25;
 const int cGaiaBaseGateHealth = 1000;
 const int cGaiaBaseWallHealth = 4000;
 const int cBaseJailWallHealth = 100000;
@@ -61,6 +61,9 @@ const float g_baseT1ZombiePierceArmor = 0.40;
 
 const int goldEvery20Seconds = 1;
 
+const int lootPlaceholderType = cUnitTypeCinematicBlockArea;
+const int miniBossPlaceholderType = cUnitTypeCinematicBlockWaypoint;
+
 int[] g_humanInteractableTypes = default;
 int[] g_humanInteractableObjects = default;
 int[] g_treasureChestObjects = default;
@@ -91,8 +94,7 @@ GodPowerData[] g_zombieT2GodPowers = default;
 GodPowerData[] g_zombieT3GodPowers = default;
 GodPowerData[] g_zombieT4GodPowers = default;
 
-int[] g_bossTileIds = default;
-int[] g_bossTileUnitTypes = default;
+int[] g_miniBossUnitTypes = default;
 
 int[] g_playerIds = default;
 int[] g_playerCurrentHeroType = default;
@@ -137,25 +139,6 @@ void initializeGlobals(){
 
     g_zombieOverlordUnitTypes.add(cUnitTypeSetna);
 
-    g_placeHolderUnitTypes.add(cUnitTypeDigPile);
-    g_placeHolderUnitTypes.add(cUnitTypeDigPile);
-    g_placeHolderUnitTypes.add(cUnitTypeBonePileSmallWhite);
-    g_placeHolderUnitTypes.add(cUnitTypeBonePileMediumWhite);
-    g_placeHolderUnitTypes.add(cUnitTypeSpiderEgg);
-    g_placeHolderUnitTypes.add(cUnitTypeCracks);
-    g_placeHolderUnitTypes.add(cUnitTypeCocoon);
-    g_placeHolderUnitTypes.add(cUnitTypeTreeHades);
-    g_placeHolderUnitTypes.add(cUnitTypeObsidianShard);
-    g_placeHolderUnitTypes.add(cUnitTypeMinion);
-    g_placeHolderUnitTypes.add(cUnitTypeHadesShade);
-    // g_placeHolderUnitTypes.add(cUnitTypeCanopicJars);
-    g_placeHolderUnitTypes.add(cUnitTypeOsirisPieceBox);
-    g_placeHolderUnitTypes.add(cUnitTypeLargeScorpion);
-    g_placeHolderUnitTypes.add(cUnitTypeSerpent);
-    g_placeHolderUnitTypes.add(cUnitTypeBuildingRubble1x1);
-    g_placeHolderUnitTypes.add(cUnitTypeBuildingRubble2x2);
-    g_placeHolderUnitTypes.add(cUnitTypeRunestone);
-
     g_upgradeableHumanBuildings.add(cUnitTypeWallShort);
     g_upgradeableHumanBuildings.add(cUnitTypeWallMedium);
     g_upgradeableHumanBuildings.add(cUnitTypeWallLong);
@@ -176,13 +159,38 @@ void initializeGlobals(){
     g_upgradeableHumanBuildings.add(cUnitTypeSentinel);
     g_upgradeableHumanBuildings.add(cUnitTypeToriiGate);
 
-    g_bossTileUnitTypes.add(cUnitTypeMinotaur);
-    g_bossTileUnitTypes.add(cUnitTypeDraugr);
-    g_bossTileUnitTypes.add(cUnitTypeTroll);
-    g_bossTileUnitTypes.add(cUnitTypeScorpionMan);
-    g_bossTileUnitTypes.add(cUnitTypeArgus);
-    g_bossTileUnitTypes.add(cUnitTypeCentimanus);
-    g_bossTileUnitTypes.add(cUnitTypeSoulGuide);
+    g_placeHolderUnitTypes.add(cUnitTypeDigPile);
+    g_placeHolderUnitTypes.add(cUnitTypeBonePileSmallWhite);
+    g_placeHolderUnitTypes.add(cUnitTypeBonePileMediumWhite);
+    g_placeHolderUnitTypes.add(cUnitTypeSpiderEgg);
+    g_placeHolderUnitTypes.add(cUnitTypeCracks);
+    g_placeHolderUnitTypes.add(cUnitTypeCocoon);
+    g_placeHolderUnitTypes.add(cUnitTypeTreeHades);
+    g_placeHolderUnitTypes.add(cUnitTypeObsidianShard);
+    // g_placeHolderUnitTypes.add(cUnitTypeCanopicJars);
+    g_placeHolderUnitTypes.add(cUnitTypeOsirisPieceBox);
+    g_placeHolderUnitTypes.add(cUnitTypeBuildingRubble1x1);
+    g_placeHolderUnitTypes.add(cUnitTypeBuildingRubble2x2);
+    g_placeHolderUnitTypes.add(cUnitTypeRunestone);
+
+    g_miniBossUnitTypes.add(cUnitTypeSpiderEgg);
+    g_miniBossUnitTypes.add(cUnitTypeSerpent);
+    g_miniBossUnitTypes.add(cUnitTypeHadesShade);
+    g_miniBossUnitTypes.add(cUnitTypeMinion);
+    g_miniBossUnitTypes.add(cUnitTypeLargeScorpion);
+    g_miniBossUnitTypes.add(cUnitTypeAnubite);
+    g_miniBossUnitTypes.add(cUnitTypeWadjet);
+    g_miniBossUnitTypes.add(cUnitTypeMinotaur);
+    g_miniBossUnitTypes.add(cUnitTypeEinheri);
+    g_miniBossUnitTypes.add(cUnitTypeDraugr);
+    g_miniBossUnitTypes.add(cUnitTypeTroll);
+    g_miniBossUnitTypes.add(cUnitTypeWalkingWoodsHades);
+    g_miniBossUnitTypes.add(cUnitTypeScorpionMan);
+    g_miniBossUnitTypes.add(cUnitTypeArgus);
+    g_miniBossUnitTypes.add(cUnitTypeCentimanus);
+    g_miniBossUnitTypes.add(cUnitTypeChimera);
+    g_miniBossUnitTypes.add(cUnitTypeSoulGuide);
+    g_miniBossUnitTypes.add(cUnitTypeColossus);
 
     g_trashZombieTypes.add(cUnitTypeMinion);
     g_trashZombieTypes.add(cUnitTypeTlacanexquimilliSPC);

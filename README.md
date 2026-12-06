@@ -24,20 +24,26 @@ XS quirks:
 - Do as little polling as you can. If you want to know if a unit has died. The best technique is to set spawn replacement data for that unit to spawn another unit upon death. Then use the OnCreationListener to check if said unit has spawned to perform action. On top of that, query the kbStats of a player to check if the death count has increased since the last cache as another way to avoid unnecessary polling. Third option is to use the Hashed Timed Wheel scheduler and set the ms timer to something other than 1ms. This will avoid always polling every frame and instead poll every couple of frames if you must have that much fidelity.
 - There seems to be max number of parameters a method/function can have.
 
-### Dungeon room tile sets
+### Dungeon room types
 
-BSP rooms choose a tile set independently. The positive weights returned by
-`getDungeonRoomTileSetWeight` in `zombies/mapGen/tileFactory.xs` set relative
-room frequency (for example, weights of 100 and 25 produce a 4:1 ratio).
-`cDungeonDefaultRoomTileSetWeight` in
-`zombies/mapGen/tiles/dungeonDefaultTile.xs` controls the default set. Tile
-weights still control the frequency of individual tiles within a room.
+BSP rooms choose a room type independently. Each `RoomType` in
+`zombies/mapGen/room.xs` stores the relative selection weight, minimum and
+maximum number of rooms, and the set of `Tile` patterns used to generate that
+room. The room types are initialized in `initializeDungeonRoomTypes` in
+`zombies/mapGen/tileFactory.xs`; adding another type means adding its tile-file
+include and registering it in that function. Tile weights still control the
+frequency of individual tiles within a room. Each room type must start with a
+fully passable tile at index 0, which is used for the room center and spawn
+area.
 
-To add another set, include its tile file in `zombies/template.xs`, add its
-weight to `getDungeonRoomTileSetCount` and `getDungeonRoomTileSetWeight`, and
-dispatch its tile array from `createDungeonRoomTileSet`. Each room set must
-start with a fully passable tile at index 0, which is used for the room center
-and spawn area.
+The runtime `DungeonRoom` graph records hallway connections by BSP room index.
+The tomb room is the root: use `getDungeonRootRoomIndex` to find it,
+`getDungeonRoomTypeIndex` to identify a room's type,
+`getDungeonRoomConnectedRoomIndices` for direct neighbors, and
+`getDungeonRoomParentIndex` / `getDungeonRoomTreeDepth` for the
+rooted parent tree and room depth. After map placement,
+`getDungeonRoomUnitIds` returns the created unit IDs associated with a room,
+including its tiles and BSP walls.
 
 After the BSP regions are partitioned, `highFreqScheduler` carves one room
 every 500 ms. Once hallways are connected, it generates and places one room's

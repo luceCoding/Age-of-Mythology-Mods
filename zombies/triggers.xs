@@ -30,6 +30,9 @@ void startMapGeneration(){
             if (g_bspTileGenerationComplete == false) return true;
         }
 
+        if (assignDungeonMiniBossesByRoomDepth() == false) {
+            return false;
+        }
         //placeBSPHallwayDebugMarkers(g_generatedMap);
         return false;
     });

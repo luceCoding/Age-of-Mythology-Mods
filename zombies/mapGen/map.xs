@@ -12,6 +12,7 @@ class Map {
     int[] rotations = default;
     int[] owners = default;
     int[] data = default;
+    int[] roomIndices = default;
     bool[] passable = default;
     bool[] reserved = default;
     float[] heights = default;
@@ -36,6 +37,7 @@ class Map {
         rotations = new int(cellCount, 0);
         owners = new int(cellCount, 0);
         data = new int(cellCount, cMapDataEmpty);
+        roomIndices = new int(cellCount, -1);
         passable = new bool(cellCount, false);
         reserved = new bool(cellCount, false);
         heights = new float(cellCount, baseHeight);
@@ -113,6 +115,19 @@ class Map {
         return true;
     }
 
+    bool setRoomIndexAt(int x = 0, int z = 0, int roomIndex = -1) {
+        int index = getCellIndex(x, z);
+        if (index < 0) return false;
+        roomIndices[index] = roomIndex;
+        return true;
+    }
+
+    int getRoomIndexAt(int x = 0, int z = 0) {
+        int index = getCellIndex(x, z);
+        if (index < 0) return -1;
+        return roomIndices[index];
+    }
+
     int getDataAt(int x = 0, int z = 0) {
         int index = getCellIndex(x, z);
         if (index < 0) return cMapDataEmpty;
@@ -187,9 +202,17 @@ class Map {
                     + (cellSpacing * 0.5) + unitOffsetX[index];
                 float worldZ = originZ + (xsIntToFloat(z) * cellSpacing)
                     + (cellSpacing * 0.5) + unitOffsetZ[index];
-                trUnitCreateForced(
+                int unitId = trUnitCreateForced(
                     kbProtoUnitGetName(unitType), worldX, heights[index],
                     worldZ, xsIntToFloat(rotations[index]), owners[index]);
+                if (unitId < 0) {
+                    errorLog("Failed to place generated map unit.");
+                    continue;
+                }
+                int roomIndex = roomIndices[index];
+                if (roomIndex >= 0) {
+                    addDungeonRoomUnitId(roomIndex, unitId);
+                }
             }
         }
     }

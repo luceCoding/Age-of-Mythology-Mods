@@ -1,113 +1,80 @@
-const int numberOfTileSets = 6;
-const int cDungeonDefaultRoomTileSetWeight = 128;
-const int cDungeonGraveyardTileSetWeight = 16;
-const int cDungeonBossTileSetWeight = 16;
-const int cDungeonObsidianTileSetWeight = 16;
-const int cDungeonVaultTileSetWeight = 16;
-const int cDungeonSwampTileSetWeight = 16;
-
-const int cDungeonDefaultRoomTileSetMinimumRooms = 0;
-const int cDungeonDefaultRoomTileSetMaximumRooms = cMaxInt;
-
-const int cDungeonTombTileSetMinimumRooms = 1;
-const int cDungeonTombTileSetMaximumRooms = 1;
-
-const int cDungeonBossTileSetMinimumRooms = 1;
-const int cDungeonBossTileSetMaximumRooms = 4;
-
-const int cDungeonVaultTileSetMinimumRooms = 0;
-const int cDungeonVaultTileSetMaximumRooms = 2;
-
-const int cDungeonObsidianTileSetMinimumRooms = 0;
-const int cDungeonObsidianTileSetMaximumRooms = 2;
-
-const int cDungeonSwampTileSetMinimumRooms = 0;
-const int cDungeonSwampTileSetMaximumRooms = 2;
-
 const float cDungeonTileSize = 9.0;
 const int cDungeonConnectivityAttempts = 1000;
 const int cDungeonMinimumReachablePercent = 80;
 const int cBSPRoomWFCAttempts = 20;
 
+RoomType[] g_dungeonRoomTypes = default;
+
 Tile[] createDungeonTileTypes() {
     return createDungeonDefaultTileTypes();
 }
 
-int getDungeonRoomTileSetCount() {
-    return numberOfTileSets;
+RoomType createDungeonRoomType(ref Tile[] tileTypes, int weight = 0,
+                               int minimumRooms = 0,
+                               int maximumRooms = cMaxInt,
+                               bool isRoot = false) {
+    RoomType roomType;
+    roomType.configure(weight, minimumRooms, maximumRooms, isRoot);
+    roomType.setTileTypes(tileTypes);
+    return roomType;
 }
 
-int getDungeonRoomTileSetWeight(int tileSetIndex = 0) {
-    if (tileSetIndex == 0) return cDungeonDefaultRoomTileSetWeight;
-    if (tileSetIndex == 1) return cDungeonGraveyardTileSetWeight;
-    if (tileSetIndex == 2) return cDungeonBossTileSetWeight;
-    if (tileSetIndex == 3) return cDungeonVaultTileSetWeight;
-    if (tileSetIndex == 4) return cDungeonObsidianTileSetWeight;
-    if (tileSetIndex == 5) return cDungeonSwampTileSetWeight;
-    return 0;
+void initializeDungeonRoomTypes() {
+    g_dungeonRoomTypes = new RoomType(0);
+
+    Tile[] defaultTiles = createDungeonDefaultTileTypes();
+    g_dungeonRoomTypes.add(createDungeonRoomType(
+        defaultTiles, 64, 0, cMaxInt));
+
+    Tile[] tombTiles = createTombTileTypes();
+    g_dungeonRoomTypes.add(createDungeonRoomType(
+        tombTiles, 16, 1, 1, true));
+
+    Tile[] vaultTiles = createVaultTileTypes();
+    g_dungeonRoomTypes.add(createDungeonRoomType(
+        vaultTiles, 16, 0, 1));
+
+    Tile[] obsidianTiles = createObsidianTileTypes();
+    g_dungeonRoomTypes.add(createDungeonRoomType(
+        obsidianTiles, 16, 0, 1));
+
+    Tile[] swampTiles = createSwampTileTypes();
+    g_dungeonRoomTypes.add(createDungeonRoomType(
+        swampTiles, 16, 0, 2));
 }
 
-int getDungeonRoomTileSetMinimumRooms(int tileSetIndex = 0) {
-    if (tileSetIndex == 0) return cDungeonDefaultRoomTileSetMinimumRooms;
-    if (tileSetIndex == 1) return cDungeonTombTileSetMinimumRooms;
-    if (tileSetIndex == 2) return cDungeonBossTileSetMinimumRooms;
-    if (tileSetIndex == 3) return cDungeonVaultTileSetMinimumRooms;
-    if (tileSetIndex == 4) return cDungeonObsidianTileSetMinimumRooms;
-    if (tileSetIndex == 5) return cDungeonSwampTileSetMinimumRooms;
-    return 0;
-}
-
-int getDungeonRoomTileSetMaximumRooms(int tileSetIndex = 0) {
-    if (tileSetIndex == 0) return cDungeonDefaultRoomTileSetMaximumRooms;
-    if (tileSetIndex == 1) return cDungeonTombTileSetMaximumRooms;
-    if (tileSetIndex == 2) return cDungeonBossTileSetMaximumRooms;
-    if (tileSetIndex == 3) return cDungeonVaultTileSetMaximumRooms;
-    if (tileSetIndex == 4) return cDungeonObsidianTileSetMaximumRooms;
-    if (tileSetIndex == 5) return cDungeonSwampTileSetMaximumRooms;
-    return 0;
-}
-
-Tile[] createDungeonRoomTileSet(int tileSetIndex = 0) {
-    if (tileSetIndex == 0) return createDungeonDefaultTileTypes();
-    if (tileSetIndex == 1) return createTombTileTypes();
-    if (tileSetIndex == 2) return createBossTileTypes();
-    if (tileSetIndex == 3) return createVaultTileTypes();
-    if (tileSetIndex == 4) return createObsidianTileTypes();
-    if (tileSetIndex == 5) return createSwampTileTypes();
-    return new Tile(0);
-}
-
-int chooseDungeonRoomTileSet(ref int[] roomCounts) {
+int chooseDungeonRoomType(ref int[] roomCounts) {
     int totalWeight = 0;
-    for (int tileSetIndex = 0; tileSetIndex < getDungeonRoomTileSetCount();
-         tileSetIndex = tileSetIndex + 1) {
-        int weight = getDungeonRoomTileSetWeight(tileSetIndex);
-        int maximumRooms = getDungeonRoomTileSetMaximumRooms(tileSetIndex);
-        if (weight > 0 && roomCounts[tileSetIndex] < maximumRooms) {
-            totalWeight = totalWeight + weight;
+    for (int roomTypeIndex = 0; roomTypeIndex < g_dungeonRoomTypes.size();
+         roomTypeIndex = roomTypeIndex + 1) {
+        RoomType roomType = g_dungeonRoomTypes[roomTypeIndex];
+        if (roomType.weight > 0
+            && roomCounts[roomTypeIndex] < roomType.maximumRooms) {
+            totalWeight = totalWeight + roomType.weight;
         }
     }
     if (totalWeight <= 0) {
-        errorLog("No dungeon tile sets have remaining room capacity and positive weight.");
+        errorLog("No dungeon room types have remaining capacity and positive weight.");
         return -1;
     }
 
     int roll = xsRandInt(1, totalWeight);
     int cumulativeWeight = 0;
-    for (int tileSetIndex = 0; tileSetIndex < getDungeonRoomTileSetCount();
-         tileSetIndex = tileSetIndex + 1) {
-        int weight = getDungeonRoomTileSetWeight(tileSetIndex);
-        int maximumRooms = getDungeonRoomTileSetMaximumRooms(tileSetIndex);
-        if (weight <= 0 || roomCounts[tileSetIndex] >= maximumRooms) continue;
-        cumulativeWeight = cumulativeWeight + weight;
-        if (roll <= cumulativeWeight) return tileSetIndex;
+    for (int roomTypeIndex = 0; roomTypeIndex < g_dungeonRoomTypes.size();
+         roomTypeIndex = roomTypeIndex + 1) {
+        RoomType roomType = g_dungeonRoomTypes[roomTypeIndex];
+        if (roomType.weight <= 0
+            || roomCounts[roomTypeIndex] >= roomType.maximumRooms) continue;
+        cumulativeWeight = cumulativeWeight + roomType.weight;
+        if (roll <= cumulativeWeight) return roomTypeIndex;
     }
     return -1;
 }
 
 void writeTileToMap(ref Map map, ref Tile tile,
                     int startX = 0, int startZ = 0,
-                    bool placeUnitsOnReservedCells = false) {
+                    bool placeUnitsOnReservedCells = false,
+                    int roomIndex = -1) {
     int headingRotation = (4 - tile.rotation) % 4;
     int heading = headingRotation * 90;
     for (int position = 0; position < 9; position = position + 1) {
@@ -127,6 +94,7 @@ void writeTileToMap(ref Map map, ref Tile tile,
         }
         if (unitType < 0) continue;
         map.setUnitAt(x, z, unitType, heading, tile.getPlayerUnitAt(position));
+        if (roomIndex >= 0) map.setRoomIndexAt(x, z, roomIndex);
     }
 }
 
@@ -281,7 +249,7 @@ int getRoomCenterTileIndex(ref Tile[] tileTypes) {
         Tile tile = tileTypes[tileIndex];
         if (tile.forceAtRoomCenter == false) continue;
         if (foundCenterTile) {
-            errorLog("A room tile set cannot have multiple center-forced tiles.");
+            errorLog("A room type cannot have multiple center-forced tiles.");
             return -1;
         }
         centerTileIndex = tileIndex;
@@ -320,7 +288,8 @@ bool generateRoomLayout(ref Map map,
                         int roomLeft = 0, int roomTop = 0,
                         int roomRight = 0, int roomBottom = 0,
                         int roomCenterX = 0, int roomCenterZ = 0,
-                        int solidWallTileIndex = -1) {
+                        int solidWallTileIndex = -1,
+                        int roomIndex = -1) {
     int roomWidth = roomRight - roomLeft;
     int roomHeight = roomBottom - roomTop;
     int tilesWide = roomWidth / 3;
@@ -431,50 +400,98 @@ bool generateRoomLayout(ref Map map,
             bool isForcedCenterTile = mapIndex == centerMapIndex
                 && tile.forceAtRoomCenter;
             writeTileToMap(
-                map, tile, tileGridX, tileGridZ, isForcedCenterTile);
+                map, tile, tileGridX, tileGridZ,
+                isForcedCenterTile, roomIndex);
         }
     }
     return true;
 }
 
 int g_bspTileRoomIndex = 0;
-int[] g_bspTileSetByRoom = default;
+int[] g_bspRoomTypeByRoom = default;
 bool g_bspTileGenerationComplete = false;
 
-bool beginWaveFunctionCollapseToBSPRooms(ref Cell[] cells) {
-    int minimumGuaranteedRooms = 0;
-    int[] roomCounts = new int(getDungeonRoomTileSetCount(), 0);
-    for (int tileSetIndex = 0;
-         tileSetIndex < getDungeonRoomTileSetCount();
-         tileSetIndex = tileSetIndex + 1) {
-        int minimumRooms = getDungeonRoomTileSetMinimumRooms(tileSetIndex);
-        int maximumRooms = getDungeonRoomTileSetMaximumRooms(tileSetIndex);
-        if (minimumRooms < 0 || maximumRooms < 0
-            || minimumRooms > maximumRooms) {
-            errorLog("Dungeon tile-set room limits must be nonnegative and minimum cannot exceed maximum.");
+bool initializeDungeonRoomGraph(ref int[] roomTypeByRoom) {
+    int rootRoomTypeIndex = -1;
+    for (int roomTypeIndex = 0;
+         roomTypeIndex < g_dungeonRoomTypes.size();
+         roomTypeIndex = roomTypeIndex + 1) {
+        RoomType roomType = g_dungeonRoomTypes[roomTypeIndex];
+        if (roomType.isRoot == false) continue;
+        if (rootRoomTypeIndex >= 0) {
+            errorLog("Dungeon room types define more than one root type.");
             return false;
         }
-        minimumGuaranteedRooms = minimumGuaranteedRooms + minimumRooms;
+        rootRoomTypeIndex = roomTypeIndex;
     }
-    if (minimumGuaranteedRooms > cells.size()) {
-        errorLog("Guaranteed dungeon tile-set room counts exceed the available BSP rooms.");
+    if (rootRoomTypeIndex < 0) {
+        errorLog("Dungeon room types do not define a root type.");
         return false;
     }
 
-    g_bspTileSetByRoom = new int(cells.size(), -1);
+    int rootRoomIndex = -1;
+    for (int roomIndex = 0; roomIndex < roomTypeByRoom.size();
+         roomIndex = roomIndex + 1) {
+        if (roomTypeByRoom[roomIndex] != rootRoomTypeIndex) continue;
+        if (rootRoomIndex >= 0) {
+            errorLog("Dungeon root room type was assigned to multiple rooms.");
+            return false;
+        }
+        rootRoomIndex = roomIndex;
+    }
+    if (rootRoomIndex < 0) {
+        errorLog("Dungeon root room type was not assigned to a room.");
+        return false;
+    }
+
+    initializeDungeonRooms(roomTypeByRoom, rootRoomIndex);
+    for (int hallwayIndex = 0; hallwayIndex < g_bspHallways.size();
+         hallwayIndex = hallwayIndex + 1) {
+        Hallway hallway = g_bspHallways[hallwayIndex];
+        if (addDungeonRoomConnection(
+                hallway.fromRoomIndex, hallway.toRoomIndex) == false) {
+            return false;
+        }
+    }
+    return rootDungeonRoomGraph();
+}
+
+bool beginWaveFunctionCollapseToBSPRooms(ref Cell[] cells) {
+    initializeDungeonRoomTypes();
+    int minimumGuaranteedRooms = 0;
+    int[] roomCounts = new int(g_dungeonRoomTypes.size(), 0);
+    for (int roomTypeIndex = 0;
+         roomTypeIndex < g_dungeonRoomTypes.size();
+         roomTypeIndex = roomTypeIndex + 1) {
+        RoomType roomType = g_dungeonRoomTypes[roomTypeIndex];
+        if (roomType.minimumRooms < 0 || roomType.maximumRooms < 0
+            || roomType.minimumRooms > roomType.maximumRooms) {
+            errorLog("Dungeon room-type limits must be nonnegative and minimum cannot exceed maximum.");
+            return false;
+        }
+        minimumGuaranteedRooms = minimumGuaranteedRooms
+            + roomType.minimumRooms;
+    }
+    if (minimumGuaranteedRooms > cells.size()) {
+        errorLog("Guaranteed dungeon room counts exceed the available BSP rooms.");
+        return false;
+    }
+
+    g_bspRoomTypeByRoom = new int(cells.size(), -1);
     int guaranteedRoomsAssigned = 0;
-    for (int tileSetIndex = 0;
-         tileSetIndex < getDungeonRoomTileSetCount();
-         tileSetIndex = tileSetIndex + 1) {
-        int minimumRooms = getDungeonRoomTileSetMinimumRooms(tileSetIndex);
-        for (int guaranteedIndex = 0; guaranteedIndex < minimumRooms;
+    for (int roomTypeIndex = 0;
+         roomTypeIndex < g_dungeonRoomTypes.size();
+         roomTypeIndex = roomTypeIndex + 1) {
+        RoomType roomType = g_dungeonRoomTypes[roomTypeIndex];
+        for (int guaranteedIndex = 0;
+             guaranteedIndex < roomType.minimumRooms;
              guaranteedIndex = guaranteedIndex + 1) {
             int availableRooms = cells.size() - guaranteedRoomsAssigned;
             int roomChoice = xsRandInt(0, availableRooms - 1);
             int assignedRoomIndex = -1;
             for (int roomIndex = 0; roomIndex < cells.size();
                  roomIndex = roomIndex + 1) {
-                if (g_bspTileSetByRoom[roomIndex] >= 0) continue;
+                if (g_bspRoomTypeByRoom[roomIndex] >= 0) continue;
                 if (roomChoice == 0) {
                     assignedRoomIndex = roomIndex;
                     break;
@@ -482,27 +499,30 @@ bool beginWaveFunctionCollapseToBSPRooms(ref Cell[] cells) {
                 roomChoice = roomChoice - 1;
             }
             if (assignedRoomIndex < 0) {
-                errorLog("Failed to assign a guaranteed dungeon tile set.");
+                errorLog("Failed to assign a guaranteed dungeon room type.");
                 return false;
             }
-            g_bspTileSetByRoom[assignedRoomIndex] = tileSetIndex;
+            g_bspRoomTypeByRoom[assignedRoomIndex] = roomTypeIndex;
             guaranteedRoomsAssigned = guaranteedRoomsAssigned + 1;
-            roomCounts[tileSetIndex] = roomCounts[tileSetIndex] + 1;
+            roomCounts[roomTypeIndex] = roomCounts[roomTypeIndex] + 1;
         }
     }
 
     for (int roomIndex = 0; roomIndex < cells.size();
          roomIndex = roomIndex + 1) {
-        if (g_bspTileSetByRoom[roomIndex] >= 0) continue;
-        int tileSetIndex = chooseDungeonRoomTileSet(roomCounts);
-        if (tileSetIndex < 0) {
-            errorLog("Dungeon tile-set maximum room counts leave rooms without an available tile set.");
+        if (g_bspRoomTypeByRoom[roomIndex] >= 0) continue;
+        int roomTypeIndex = chooseDungeonRoomType(roomCounts);
+        if (roomTypeIndex < 0) {
+            errorLog("Dungeon room-type maximums leave rooms without an available type.");
             return false;
         }
-        g_bspTileSetByRoom[roomIndex] = tileSetIndex;
-        roomCounts[tileSetIndex] = roomCounts[tileSetIndex] + 1;
+        g_bspRoomTypeByRoom[roomIndex] = roomTypeIndex;
+        roomCounts[roomTypeIndex] = roomCounts[roomTypeIndex] + 1;
     }
 
+    if (initializeDungeonRoomGraph(g_bspRoomTypeByRoom) == false) {
+        return false;
+    }
     g_bspTileRoomIndex = 0;
     g_bspTileGenerationComplete = cells.size() == 0;
     return true;
@@ -513,13 +533,20 @@ bool generateNextBSPRoomLayout(ref Cell[] cells, ref Map map) {
 
     int roomIndex = g_bspTileRoomIndex;
     Cell cell = cells[roomIndex];
-    int tileSetIndex = g_bspTileSetByRoom[roomIndex];
-    if (tileSetIndex < 0) return false;
-    Tile[] tileTypes = createDungeonRoomTileSet(tileSetIndex);
-    Tile[] validationTileTypes = createDungeonRoomTileSet(tileSetIndex);
-    if (tileTypes.size() == 0 || validationTileTypes.size() == 0) {
-        errorLog("Dungeon room tile set " + tileSetIndex + " is empty.");
+    int roomTypeIndex = g_bspRoomTypeByRoom[roomIndex];
+    if (roomTypeIndex < 0) return false;
+    if (roomTypeIndex >= g_dungeonRoomTypes.size()) return false;
+    RoomType roomType = g_dungeonRoomTypes[roomTypeIndex];
+    Tile[] tileTypes = roomType.tileTypes;
+    if (tileTypes.size() == 0) {
+        errorLog("Dungeon room type " + roomTypeIndex + " has no tiles.");
         return false;
+    }
+    Tile[] validationTileTypes = new Tile(0);
+    for (int tileIndex = 0; tileIndex < tileTypes.size();
+         tileIndex = tileIndex + 1) {
+        Tile tile = tileTypes[tileIndex];
+        validationTileTypes.add(tile);
     }
     int solidWallTileIndex = validationTileTypes.size();
     Tile solidWallTile = createDungeonSolidWallTile();
@@ -527,11 +554,12 @@ bool generateNextBSPRoomLayout(ref Cell[] cells, ref Map map) {
     if (generateRoomLayout(
             map, tileTypes, validationTileTypes,
             cell.roomLeft, cell.roomTop, cell.roomRight, cell.roomBottom,
-            cell.roomX, cell.roomZ, solidWallTileIndex) == false) {
+            cell.roomX, cell.roomZ, solidWallTileIndex,
+            roomIndex) == false) {
         errorLog("Wave-function-collapse failed for BSP room " + roomIndex + ".");
         return false;
     }
-    placeBSPRoomWalls(cell, map);
+    placeBSPRoomWalls(cell, map, roomIndex);
 
     g_bspTileRoomIndex = g_bspTileRoomIndex + 1;
     g_bspTileGenerationComplete = g_bspTileRoomIndex >= cells.size();

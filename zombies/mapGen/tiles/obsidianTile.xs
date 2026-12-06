@@ -39,6 +39,25 @@ Tile[] createObsidianTileTypes() {
     }
 
     {
+        Tile ObsidianTile;
+        ObsidianTile.setUnits(
+            -1, -1, -1,
+            cUnitTypeChanequeIdol, cUnitTypeObsidianShard, cUnitTypeChanequeIdol,
+            -1, -1, -1);
+        ObsidianTile.setPassability(
+            true, true, true,
+            true, false, true,
+            true, true, true);
+        ObsidianTile.setSocketsAndWeight(
+            cSocketTypeAny, cSocketTypeAny,
+            cSocketTypeAny, cSocketTypeAny,
+            cObsidianTileWeight);
+        tileTypes.add(ObsidianTile);
+        ObsidianTile = rotateMapTileClockwise(ObsidianTile);
+        tileTypes.add(ObsidianTile);
+    }
+
+    {
         Tile chanequeTile;
         chanequeTile.setUnits(
             -1, -1, -1,

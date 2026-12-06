@@ -45,10 +45,6 @@ void setPickups(){
     );
 
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeSpiderEgg), 0, kbProtoUnitGetName(cUnitTypeDigPile), 0, 1.0, cXSRelativityAssign, -1, -1);
-    trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeHadesShade), 0, kbProtoUnitGetName(cUnitTypeDigPile), 0, 1.0, cXSRelativityAssign, -1, -1);
-    trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeMinion), 0, kbProtoUnitGetName(cUnitTypeDigPile), 0, 1.0, cXSRelativityAssign, -1, -1);
-    trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeLargeScorpion), 0, kbProtoUnitGetName(cUnitTypeDigPile), 0, 1.0, cXSRelativityAssign, -1, -1);
-    trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeSerpent), 0, kbProtoUnitGetName(cUnitTypeDigPile), 0, 1.0, cXSRelativityAssign, -1, -1);
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeAutomaton), 0, kbProtoUnitGetName(cUnitTypeDigPile), 0, 1.0, cXSRelativityAssign, -1, -1);
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeChanequeIdol), 0, kbProtoUnitGetName(cUnitTypeDigPile), 0, 1.0, cXSRelativityAssign, -1, -1);
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeHamadryad), 0, kbProtoUnitGetName(cUnitTypeDigPile), 0, 1.0, cXSRelativityAssign, -1, -1);
@@ -56,11 +52,10 @@ void setPickups(){
 
     trProtounitModifySpawnData(kbProtoUnitGetName(cUnitTypeObsidianShard), 0, kbProtoUnitGetName(cUnitTypeRelic), 0, 1.0, cXSRelativityAssign, -1, -1);
 
-    for (int i = 0; i < g_bossTileUnitTypes.size(); i++){
-        int unitType = g_bossTileUnitTypes[i];
-        trProtounitModifySpawnData(kbProtoUnitGetName(unitType), 0, kbProtoUnitGetName(cUnitTypeRelic), 0, 1.0, cXSRelativityAssign, -1, -1);
+    for (int i = 0; i < g_miniBossUnitTypes.size(); i++){
+        int unitType = g_miniBossUnitTypes[i];
         trProtounitModifySpawnData(kbProtoUnitGetName(unitType), 0, kbProtoUnitGetName(cUnitTypeDigPile), 0, 1.0, cXSRelativityAssign, -1, -1);
-        trModifyProtounitData(kbProtoUnitGetName(unitType), 0, cXSProtoEffectHitpoints, (cNumberPlayers / 3), cXSRelativityPercent);
+        trModifyProtounitData(kbProtoUnitGetName(unitType), 0, cXSProtoEffectHitpoints, (cNumberPlayers / 4), cXSRelativityPercent);
     }
 
     g_OnCreationListener.register(0, cUnitTypeDigPile, false, [](int unitId = -1) -> void {
