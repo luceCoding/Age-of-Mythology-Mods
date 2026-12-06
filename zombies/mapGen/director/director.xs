@@ -8,7 +8,7 @@ class Director {
     float m_minDailyFactor      = 1.0;  // Max daily nerf
     float m_maxDailyFactor      = 1.5;  // Max daily buff
 
-    float m_lastDailyFactor     = 1.00;  // Calculated relative factor for the upcoming day
+    float m_lastDailyFactor     = 1.00;  // Calculated relative factor for the upcoming night
 
     void initialize(float alphaSensitivity = 0.4, float exponentK = 0.70, float targetDestruction = 0.2, float minDailyFactor = 1.0, float maxDailyFactor = 1.5) {
         m_alphaSensitivity = alphaSensitivity;
@@ -18,29 +18,26 @@ class Director {
         m_maxDailyFactor = maxDailyFactor;
     }
 
-    int getTotalHumanAliveBuildings() {
+    int getTotalHumanBuildingsCreatedThisRotation() {
         int total = 0;
         for (int p = 1; p < cNumberPlayers; p++) {
-            if (g_finalTeams[p] == 2) continue; // Skip Zombie team
-            total = total + g_towerTracker.getAlivePlayerBuildingCount(p);
+            if (g_finalTeams[p] == 2) continue;
+            total = total + g_towerTracker.getRotationCreatedPlayerBuildingCount(p);
         }
         return total;
     }
 
-    int getTotalHumanDeadBuildingsToday() {
+    int getTotalHumanBuildingsAliveThisRotation() {
         int total = 0;
         for (int p = 1; p < cNumberPlayers; p++) {
             if (g_finalTeams[p] == 2) continue;
-            total = total + g_towerTracker.getDeadPlayerBuildingCount(p);
+            total = total + g_towerTracker.getRotationAlivePlayerBuildingCount(p);
         }
         return total;
     }
 
-    void resetHumanDeadBuildingsToday() {
-        for (int p = 1; p < cNumberPlayers; p++) {
-            if (g_finalTeams[p] == 2) continue;
-            g_towerTracker.resetDeadPlayerBuildingCount(p);
-        }
+    void startBuildingRotation() {
+        g_towerTracker.startNewRotation();
     }
 
     int getHumanPlayerCount() {
@@ -69,20 +66,19 @@ class Director {
         return getGenericTeamScale(myTeamSize, opposingTeamSize, m_exponentK, 1.0, cNumberPlayers);
     }
 
-    // Evaluated at Midnight/Dawn: Uses your tracker's alive and dead building counts
+    // Evaluated at nightfall using buildings created during the preceding night and day.
     float processEndOfDay() {
-        int aliveCount = getTotalHumanAliveBuildings();
-        int deadCount  = getTotalHumanDeadBuildingsToday();
-        int totalCapacity = aliveCount + deadCount;
+        int createdCount = getTotalHumanBuildingsCreatedThisRotation();
+        int aliveCount = getTotalHumanBuildingsAliveThisRotation();
 
-        if (totalCapacity <= 0) {
+        if (createdCount <= 0) {
             m_lastDailyFactor = 1.0;
-            resetHumanDeadBuildingsToday();
+            g_towerTracker.startNewRotation();
             return m_lastDailyFactor;
         }
 
-        // Actual Destruction = Dead Today / Total Capacity Today
-        float actualDestruction = (1.0 * deadCount) / (1.0 * totalCapacity);
+        int destroyedCount = createdCount - aliveCount;
+        float actualDestruction = (1.0 * destroyedCount) / (1.0 * createdCount);
         float delta = m_targetDestruction - actualDestruction;
 
         // Raw factor calculation
@@ -94,8 +90,7 @@ class Director {
 
         m_lastDailyFactor = rawFactor;
 
-        // Reset cumulative dead counters in the building tracker for the new day
-        resetHumanDeadBuildingsToday();
+        g_towerTracker.startNewRotation();
 
         return m_lastDailyFactor;
     }

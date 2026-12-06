@@ -3,14 +3,18 @@ class BuildingTracker
    int m_maxPlayers = cNumberPlayers+1;
    int m_maxBuildingsPerPlayer = 1024;
    int[] m_counts = default;
-   int[] m_deadCounts = default; // Cumulative buildings lost per player
+   int[] m_rotationCreatedCounts = default;
+   int[] m_rotationAliveCounts = default;
    int[] m_unitIds = default;
+   bool[] m_inCurrentRotation = default;
 
    void ensureInitialised(){
       if (m_counts.size() == 0) {
          m_counts = new int(m_maxPlayers, 0);
-         m_deadCounts = new int(m_maxPlayers, 0);
+         m_rotationCreatedCounts = new int(m_maxPlayers, 0);
+         m_rotationAliveCounts = new int(m_maxPlayers, 0);
          m_unitIds = new int(m_maxPlayers * m_maxBuildingsPerPlayer, -1);
+         m_inCurrentRotation = new bool(m_maxPlayers * m_maxBuildingsPerPlayer, false);
       }
    }
 
@@ -22,10 +26,14 @@ class BuildingTracker
       }
       int base = p * m_maxBuildingsPerPlayer;
       int last = m_counts[p] - 1;
+      if (m_inCurrentRotation[base + index]) {
+         m_rotationAliveCounts[p] = m_rotationAliveCounts[p] - 1;
+      }
       m_unitIds[base + index] = m_unitIds[base + last];
+      m_inCurrentRotation[base + index] = m_inCurrentRotation[base + last];
       m_unitIds[base + last] = -1;
+      m_inCurrentRotation[base + last] = false;
       m_counts[p] = last;
-      m_deadCounts[p] = m_deadCounts[p] + 1;
    }
 
    // Single pass; a swapped-in building is rechecked at the same index.
@@ -46,22 +54,33 @@ class BuildingTracker
       }
    }
 
-   void resetDeadPlayerBuildingCount(int p = -1){
+   void startNewRotation(){
       ensureInitialised();
-      if (p < 0 || p >= m_maxPlayers) {
-         return;
+      for (int p = 0; p < m_maxPlayers; p++) {
+         int base = p * m_maxBuildingsPerPlayer;
+         for (int i = 0; i < m_counts[p]; i++) {
+            m_inCurrentRotation[base + i] = false;
+         }
+         m_rotationCreatedCounts[p] = 0;
+         m_rotationAliveCounts[p] = 0;
       }
-      m_deadCounts[p] = 0;
    }
 
-   // Total buildings of this player that have died, including ones not yet pruned.
-   int getDeadPlayerBuildingCount(int p = -1){
+   int getRotationCreatedPlayerBuildingCount(int p = -1){
+      ensureInitialised();
+      if (p < 0 || p >= m_maxPlayers) {
+         return 0;
+      }
+      return m_rotationCreatedCounts[p];
+   }
+
+   int getRotationAlivePlayerBuildingCount(int p = -1){
       ensureInitialised();
       if (p < 0 || p >= m_maxPlayers) {
          return 0;
       }
       pruneDeadBuildings(p);
-      return m_deadCounts[p];
+      return m_rotationAliveCounts[p];
    }
 
    void addBuilding(int unitId = -1){
@@ -80,8 +99,12 @@ class BuildingTracker
             return;
          }
       }
-      m_unitIds[p * m_maxBuildingsPerPlayer + m_counts[p]] = unitId;
+      int index = p * m_maxBuildingsPerPlayer + m_counts[p];
+      m_unitIds[index] = unitId;
+      m_inCurrentRotation[index] = true;
       m_counts[p] = m_counts[p] + 1;
+      m_rotationCreatedCounts[p] = m_rotationCreatedCounts[p] + 1;
+      m_rotationAliveCounts[p] = m_rotationAliveCounts[p] + 1;
    }
 
    int getAlivePlayerBuildingCount(int p = -1){
@@ -132,6 +155,7 @@ class BuildingTracker
          return;
       }
       m_counts[p] = 0;
+      m_rotationAliveCounts[p] = 0;
    }
 };
 
