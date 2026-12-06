@@ -339,6 +339,9 @@ void preModifyPlayerData(){
 
     // Gaia Only
 
+    trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeDigPile), "Collideable", false);
+    trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeDigPile), "Selectable", false);
+
     trModifyProtounitResource(kbProtoUnitGetName(cUnitTypeTreeHades), "Wood", 0, cXSPUResourceEffectResourceAmount, 0, cXSRelativityAssign);
     trModifyProtounitResource(kbProtoUnitGetName(cUnitTypeTreeHades), "Gold", 0, cXSPUResourceEffectResourceAmount, 20.0, cXSRelativityAssign);
     trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeTreeHades), 0, "Golden Petrified Tree", "Golden Petrified Tree", "Golden Petrified Tree");
@@ -348,7 +351,7 @@ void preModifyPlayerData(){
         }
     );
 
-    trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeGoldPile), "ObscuredByUnits", true);
+    trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeDigPile), "ObscuredByUnits", true);
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeYanFeifengTomb), "Collideable", false);
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeYanFeifengTomb), "Invulnerable", true);
     g_OnCreationListener.register(0, cUnitTypeYanFeifengTomb, false, [](int unitId = -1) -> void {

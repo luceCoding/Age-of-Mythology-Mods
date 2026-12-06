@@ -68,7 +68,6 @@ int[] g_humanUnitTypes = default;
 int[] g_humanHeroTypes = default;
 int[] g_zombieOverlordUnitTypes = default;
 int[] g_placeHolderUnitTypes = default;
-int[] g_lootDrops = default;
 int[] g_upgradeableHumanBuildings = default;
 int[] g_trashZombieTypes = default;
 
@@ -138,8 +137,8 @@ void initializeGlobals(){
 
     g_zombieOverlordUnitTypes.add(cUnitTypeSetna);
 
-    g_placeHolderUnitTypes.add(cUnitTypeGoldPile);
-    g_placeHolderUnitTypes.add(cUnitTypeGoldPile);
+    g_placeHolderUnitTypes.add(cUnitTypeDigPile);
+    g_placeHolderUnitTypes.add(cUnitTypeDigPile);
     g_placeHolderUnitTypes.add(cUnitTypeBonePileSmallWhite);
     g_placeHolderUnitTypes.add(cUnitTypeBonePileMediumWhite);
     g_placeHolderUnitTypes.add(cUnitTypeSpiderEgg);
@@ -156,12 +155,6 @@ void initializeGlobals(){
     g_placeHolderUnitTypes.add(cUnitTypeBuildingRubble1x1);
     g_placeHolderUnitTypes.add(cUnitTypeBuildingRubble2x2);
     g_placeHolderUnitTypes.add(cUnitTypeRunestone);
-
-    g_lootDrops.add(cUnitTypeGoldPile);
-    g_lootDrops.add(cUnitTypeGoldPile);
-    g_lootDrops.add(cUnitTypeGoldPile);
-    g_lootDrops.add(cUnitTypeGoldPile);
-    g_lootDrops.add(cUnitTypeGoldPile);
 
     g_upgradeableHumanBuildings.add(cUnitTypeWallShort);
     g_upgradeableHumanBuildings.add(cUnitTypeWallMedium);

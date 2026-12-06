@@ -54,7 +54,7 @@ void processTreasureChests(){
                         float spawnRadius = xsRandFloat(0, 3.0); // Distance from the chest
                         float offsetX = spawnRadius * cosDeg(angle);
                         float offsetZ = spawnRadius * sinDeg(angle);
-                        trUnitCreateForced(kbProtoUnitGetName(cUnitTypeGoldPile), v.x + offsetX, v.y, v.z + offsetZ, xsRandInt(0, 359), 0);
+                        trUnitCreateForced(kbProtoUnitGetName(cUnitTypeDigPile), v.x + offsetX, v.y, v.z + offsetZ, xsRandInt(0, 359), 0);
                     }
                     selectSingle(unitId);
                     trUnitDestroy();
