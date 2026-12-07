@@ -201,6 +201,7 @@ void initializeGlobals(){
     g_otherZombieTypes.add(cUnitTypeCarnivora);
     g_otherZombieTypes.add(cUnitTypeInfestedDen);
     g_otherZombieTypes.add(cUnitTypeLargeScorpion);
+    g_otherZombieTypes.add(cUnitTypeShadeSPC);
 
     g_zombieT1Trainables.add(createTrainableUnitData(cUnitTypeHuskarl, pow(zombieBaseGoldCost, 1)));
     g_zombieT1Trainables.add(createTrainableUnitData(cUnitTypeFireArcher, pow(zombieBaseGoldCost, 2)));

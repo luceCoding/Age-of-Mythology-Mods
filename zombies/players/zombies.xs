@@ -122,6 +122,20 @@ void setupZombiesPost(){
         trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeTzitzimitl), p, "Zombie", "Smoother brains!", "Smoother brains!");
         trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeMummy), p, "Zombie", "Smoothest brains!!!", "Smoothest brains!!!");
 
+        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeShadeSPC), p, "Spirit Walker", "Cannot attack but can phase through walls", "Cannot attack but can phase through walls");
+        trProtoUnitMovementType(kbProtoUnitGetName(cUnitTypeShadeSPC), p, "air");
+        trProtoUnitActionSetEnabled(kbProtoUnitGetName(cUnitTypeShadeSPC), p, "HandAttack", false);
+        trProtoUnitSetFlag(p, kbProtoUnitGetName(cUnitTypeShadeSPC), "Invulnerable", false);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeShadeSPC), kbUnitTypeGetName(cUnitTypeLogicalTypeHandUnitsAutoAttack), true);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeShadeSPC), kbUnitTypeGetName(cUnitTypeLogicalTypeRangedUnitsAutoAttack), true);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeShadeSPC), kbUnitTypeGetName(cUnitTypeLogicalTypeHandUnitsAttack), true);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeShadeSPC), kbUnitTypeGetName(cUnitTypeLogicalTypeRangedUnitsAttack), true);
+        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectHitpoints, g_baseT1ZombieHP / 2, cXSRelativityAssign);
+        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectArmorHack, 0.2, cXSRelativityAssign);
+        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectArmorPierce, 0.2, cXSRelativityAssign);
+        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectUnitRegenRate, -1.0, cXSRelativityAssign);
+        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectSpeed, 2.0, cXSRelativityAssign);
+
         for (int i = 0; i < g_zombieOverlordUnitTypes.size(); i++) {
             int zombieType = g_zombieOverlordUnitTypes[i];
 
@@ -323,6 +337,10 @@ void onDayStartZombies(){
         setTrainableZombieRegen(p, g_zombieT4Trainables, -g_dayNumber*2);
         for (int i = 0; i < g_otherZombieTypes.size(); i++) {
             int zombieType = g_otherZombieTypes[i];
+            if (zombieType == cUnitTypeShadeSPC) { 
+                trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectUnitRegenRate, -1.0, cXSRelativityAbsolute);
+                continue; 
+            }
             trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectUnitRegenRate, -g_dayNumber*2, cXSRelativityAssign);
         }
     }
@@ -345,6 +363,7 @@ void onNightStartZombies(){
         setTrainableZombieRegen(p, g_zombieT4Trainables, 0);
         for (int i = 0; i < g_otherZombieTypes.size(); i++) {
             int zombieType = g_otherZombieTypes[i];
+            if (zombieType == cUnitTypeShadeSPC) { continue; }
             trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectUnitRegenRate, 0, cXSRelativityAssign);
         }
     }

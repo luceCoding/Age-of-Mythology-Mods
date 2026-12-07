@@ -1,6 +1,7 @@
 IntToIntcMinIntHashMap cPlantToCooldownHashMap;
 IntToIntcMinIntHashMap cPlantToUnitTypeHashMap;
 IntToIntcMinIntHashMap g_unitTypeToCostHashMap;
+IntToIntcMinIntHashMap g_spiritUnitIdToProtounitIdHashMap;
 
 int getCommadCostKey(int p = 1, int protoId = -1) {
     if (p < 0 || p > cNumberPlayers || protoId < 0) {
@@ -553,6 +554,24 @@ void addZombieArmoryTierCommands(int p = -1, ref TrainableUnitData[] trainables,
     }
 }
 
+void configureSpiritWalkForTrainables(
+        int p = -1, int plantType = -1,
+        ref TrainableUnitData[] trainables) {
+    if (p < 0 || p > cNumberPlayers || plantType < 0) {
+        errorLog("Cannot configure Spirit Walk for invalid player or plant.");
+        return;
+    }
+
+    for (int i = 0; i < trainables.size(); i++) {
+        TrainableUnitData trainable = trainables[i];
+        configureCommand(
+            p, trainable.unitType, plantType, 0, 5, 1, "Gold",
+            "Spirit Walk", "Transform into spirit form",
+            "resources\spc\player_color\units\shade_spc_icon.png");
+        setupForCommands(trainable.unitType, plantType, p);
+    }
+}
+
 void addNobleHutCommands(int p = -1) {
     if (p < 0 || p > cNumberPlayers) {
         return;
@@ -715,6 +734,90 @@ void addNobleHutCommands(int p = -1) {
             trPlayerTimeshiftAddEntry(p, kbProtoUnitGetName(cUnitTypeDwarvenArmory), 0.5, 1.0);
             trPlayerTimeshiftAddEntry(p, kbProtoUnitGetName(cUnitTypeMonumentToGods), 0.5, 1.0);
             trPlayerTimeshiftAddEntry(p, kbProtoUnitGetName(cUnitTypeNoblesHut), 0.5, 1.0);
+        }
+    );
+
+    addCommandWrapper(p, cUnitTypeNoblesHut, 3, 0, pow(zombieBaseGoldCost, 7), 75.0, "Gold",
+        "Spectral Passage",
+        "Your zombies gain the ability to transform between physical and spirit forms. While in spirit form, they cannot attack, are weaker and lose hp over time but can pass through obstacles.",
+        "resources\spc\player_color\units\shade_spc_icon.png",
+        true,
+        [](int unitId = -1) -> void {
+            int plantType = kbUnitGetProtoUnitID(unitId);
+            int p = kbUnitGetPlayerID(unitId);
+            trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeNoblesHut), p, kbProtoUnitGetName(kbUnitGetProtoUnitID(unitId)));
+            g_OnCreationListener.deregisterAll(p, plantType);
+            if (g_trashZombieTypes.size() == 0) {
+                errorLog("Cannot register Spirit Walk without trash zombie types.");
+                return;
+            }
+
+            int firstTargetProtoType = g_trashZombieTypes[0];
+            addCommandWithPlant(
+                p, firstTargetProtoType, plantType, 0, 5, 1, 0.01, "Gold",
+                "Spirit Walk", "Transform into spirit form",
+                "resources\spc\player_color\units\shade_spc_icon.png",
+                [](int commandUnitId = -1) -> void {
+                    vector v = kbUnitGetTruePosition(commandUnitId);
+                    int p = kbUnitGetPlayerID(commandUnitId);
+                    int[] unitIds = getUnitsInArea(v, 0.5, p);
+                    if (unitIds.size() == 1) {
+                        int unitId2 = unitIds[0];
+                        int protoId = kbUnitGetProtoUnitID(unitId2);
+                        selectSingle(unitId2);
+                        trUnitMutate(kbProtoUnitGetName(cUnitTypeShadeSPC));
+                        trUnitCreateForced(kbProtoUnitGetName(cUnitTypeVFXDissappear), v.x, v.y, v.z, xsRandInt(0, 359), p);
+                        playUnitSound(unitId2, "UFOBirth", SOUND_SET);
+                        g_spiritUnitIdToProtounitIdHashMap.put(unitId2, protoId);
+                    }
+                });
+
+            setupForCommands(firstTargetProtoType, plantType, p);
+            for (int i = 1; i < g_trashZombieTypes.size(); i++){
+                int targetProtoType = g_trashZombieTypes[i];
+                configureCommand(
+                    p, targetProtoType, plantType, 0, 5, 1, "Gold",
+                    "Spirit Walk", "Transform into spirit form",
+                    "resources\spc\player_color\units\shade_spc_icon.png");
+                setupForCommands(targetProtoType, plantType, p);
+            }
+            configureSpiritWalkForTrainables(
+                p, plantType, g_zombieT1Trainables);
+            configureSpiritWalkForTrainables(
+                p, plantType, g_zombieT2Trainables);
+            configureSpiritWalkForTrainables(
+                p, plantType, g_zombieT3Trainables);
+            configureSpiritWalkForTrainables(
+                p, plantType, g_zombieT4Trainables);
+
+            addCommandWrapper(p, cUnitTypeShadeSPC, 0, 4, 0, 0.01, "Gold",
+                "Physical Form",
+                "Transform into physical form",
+                "resources\atlantean\player_color\units\promethean_icon.png",
+                true,
+                [](int unitId = -1) -> void {
+                    int p = kbUnitGetPlayerID(unitId);
+                    vector v = kbUnitGetTruePosition(unitId);
+                    int[] unitIds = getUnitsInArea(v, 0.5, p);
+                    if (unitIds.size() == 1) {
+                        int unitId2 = unitIds[0];
+                        int protoId = g_spiritUnitIdToProtounitIdHashMap.get(unitId2);
+                        if (protoId > 0){
+                            selectSingle(unitId2);
+                            trUnitMutate(kbProtoUnitGetName(protoId));
+                            trUnitCreateForced(kbProtoUnitGetName(cUnitTypeVFXDissappear), v.x, v.y, v.z, xsRandInt(0, 359), p);
+                            playUnitSound(unitId2, "UFOBirth", SOUND_SET);
+                            g_spiritUnitIdToProtounitIdHashMap.remove(unitId2);
+                        }
+                        else{
+                            errorLog("Could not find original protounit for spirit unit " + unitId2);
+                        }
+                    }
+                }
+            );
+
+            selectSingle(unitId);
+            trUnitDestroy();
         }
     );
 
