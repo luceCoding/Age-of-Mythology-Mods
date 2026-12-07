@@ -1,4 +1,4 @@
-const int cTreasureTileWeight = 32;
+const int cTreasureTileWeight = 16;
 
 Tile[] createVaultTileTypes() {
     Tile[] tileTypes = createDungeonDefaultTileTypes();

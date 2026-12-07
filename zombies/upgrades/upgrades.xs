@@ -388,6 +388,16 @@ void addEconomicGuildCommands(int p = -1){
                     increaseCommandCost(unitId, 2.0);
                 }
             );
+    addCommandWrapper(p, cUnitTypeEconomicGuild, 0, 4, pow(humanBaseGoldCost, 1), 0.01, "Gold",
+                "+0.1 HP regen for self",
+                "+0.1 HP regen for self",
+                "resources\\atlantean\\static_color\\technologies\\heart_of_the_titans_icon.png",
+                false,
+                [](int unitId = -1) -> void {
+                    applyDataUpgradeToAllHumanTypes(unitId, cXSProtoEffectUnitRegenRate, 0.1, cXSRelativityAbsolute);
+                    increaseCommandCost(unitId, 2.0);
+                }
+            );
     addCommandWrapper(p, cUnitTypeEconomicGuild, 1, 0, pow(humanBaseGoldCost, 1), 0.01, "Gold",
                 "+2% Hack Armor for self",
                 "+2% Hack Armor for self",

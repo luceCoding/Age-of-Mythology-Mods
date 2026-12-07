@@ -117,6 +117,10 @@ void setupZombiesPost(){
         trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNidhogg), p, cXSProtoEffectTrainPoints, 45.0, cXSRelativityAssign);
 
         trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeMinion), p, "Zombie", "Brains!", "Brains!");
+        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeTlacanexquimilliSPC), p, "Zombie", "More brains!", "More brains!");
+        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeTartarianSpawn), p, "Zombie", "Smooth brains?!?!", "Smooth brains?!?!");
+        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeTzitzimitl), p, "Zombie", "Smoother brains!", "Smoother brains!");
+        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeMummy), p, "Zombie", "Smoothest brains!!!", "Smoothest brains!!!");
 
         for (int i = 0; i < g_zombieOverlordUnitTypes.size(); i++) {
             int zombieType = g_zombieOverlordUnitTypes[i];

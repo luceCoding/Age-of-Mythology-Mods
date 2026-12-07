@@ -1,5 +1,5 @@
-const int cSwampTileWeight = 32;
-const int cAmbushTileWeight = 32;
+const int cSwampTileWeight = 16;
+const int cAmbushTileWeight = 16;
 
 Tile[] createSwampTileTypes() {
     Tile[] tileTypes = createDungeonDefaultTileTypes();

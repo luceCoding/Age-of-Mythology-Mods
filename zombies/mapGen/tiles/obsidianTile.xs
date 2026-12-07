@@ -1,4 +1,4 @@
-const int cObsidianTileWeight = 32;
+const int cObsidianTileWeight = 16;
 
 Tile[] createObsidianTileTypes() {
     Tile[] tileTypes = createDungeonDefaultTileTypes();
