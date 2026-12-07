@@ -36,6 +36,11 @@ frequency of individual tiles within a room. Each room type must start with a
 fully passable tile at index 0, which is used for the room center and spawn
 area.
 
+Set a room type's `minimumTreeDepth` in its `createDungeonRoomType` entry to
+make it eligible only at that depth or deeper in the tomb-rooted hallway tree.
+The default is `0`. Guaranteed minimum room counts are assigned to eligible
+rooms first; generation fails if those counts cannot be satisfied.
+
 The runtime `DungeonRoom` graph records hallway connections by BSP room index.
 The tomb room is the root: use `getDungeonRootRoomIndex` to find it,
 `getDungeonRoomTypeIndex` to identify a room's type,

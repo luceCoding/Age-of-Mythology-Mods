@@ -12,9 +12,11 @@ Tile[] createDungeonTileTypes() {
 RoomType createDungeonRoomType(ref Tile[] tileTypes, int weight = 0,
                                int minimumRooms = 0,
                                int maximumRooms = cMaxInt,
-                               bool isRoot = false) {
+                               bool isRoot = false,
+                               int minimumTreeDepth = 0) {
     RoomType roomType;
-    roomType.configure(weight, minimumRooms, maximumRooms, isRoot);
+    roomType.configure(
+        weight, minimumRooms, maximumRooms, isRoot, minimumTreeDepth);
     roomType.setTileTypes(tileTypes);
     return roomType;
 }
@@ -32,23 +34,24 @@ void initializeDungeonRoomTypes() {
 
     Tile[] vaultTiles = createVaultTileTypes();
     g_dungeonRoomTypes.add(createDungeonRoomType(
-        vaultTiles, 16, 0, 1));
+        vaultTiles, 16, 0, 1, false, 1));
 
     Tile[] obsidianTiles = createObsidianTileTypes();
     g_dungeonRoomTypes.add(createDungeonRoomType(
-        obsidianTiles, 16, 0, 1));
+        obsidianTiles, 16, 0, 1, false, 1));
 
     Tile[] swampTiles = createSwampTileTypes();
     g_dungeonRoomTypes.add(createDungeonRoomType(
-        swampTiles, 16, 0, 2));
+        swampTiles, 16, 0, 2, false, 1));
 }
 
-int chooseDungeonRoomType(ref int[] roomCounts) {
+int chooseDungeonRoomType(ref int[] roomCounts, int treeDepth = 0) {
     int totalWeight = 0;
     for (int roomTypeIndex = 0; roomTypeIndex < g_dungeonRoomTypes.size();
          roomTypeIndex = roomTypeIndex + 1) {
         RoomType roomType = g_dungeonRoomTypes[roomTypeIndex];
-        if (roomType.weight > 0
+        if (roomType.minimumTreeDepth <= treeDepth
+            && roomType.weight > 0
             && roomCounts[roomTypeIndex] < roomType.maximumRooms) {
             totalWeight = totalWeight + roomType.weight;
         }
@@ -63,7 +66,8 @@ int chooseDungeonRoomType(ref int[] roomCounts) {
     for (int roomTypeIndex = 0; roomTypeIndex < g_dungeonRoomTypes.size();
          roomTypeIndex = roomTypeIndex + 1) {
         RoomType roomType = g_dungeonRoomTypes[roomTypeIndex];
-        if (roomType.weight <= 0
+        if (roomType.minimumTreeDepth > treeDepth
+            || roomType.weight <= 0
             || roomCounts[roomTypeIndex] >= roomType.maximumRooms) continue;
         cumulativeWeight = cumulativeWeight + roomType.weight;
         if (roll <= cumulativeWeight) return roomTypeIndex;
@@ -458,19 +462,43 @@ bool initializeDungeonRoomGraph(ref int[] roomTypeByRoom) {
 
 bool beginWaveFunctionCollapseToBSPRooms(ref Cell[] cells) {
     initializeDungeonRoomTypes();
-    int minimumGuaranteedRooms = 0;
+    if (cells.size() == 0) {
+        errorLog("Cannot assign room types when there are no BSP rooms.");
+        return false;
+    }
+
     int[] roomCounts = new int(g_dungeonRoomTypes.size(), 0);
+    int[] guaranteedRoomsRemaining = new int(g_dungeonRoomTypes.size(), 0);
+    int rootRoomTypeIndex = -1;
+    int minimumGuaranteedRooms = 0;
     for (int roomTypeIndex = 0;
          roomTypeIndex < g_dungeonRoomTypes.size();
          roomTypeIndex = roomTypeIndex + 1) {
         RoomType roomType = g_dungeonRoomTypes[roomTypeIndex];
         if (roomType.minimumRooms < 0 || roomType.maximumRooms < 0
-            || roomType.minimumRooms > roomType.maximumRooms) {
-            errorLog("Dungeon room-type limits must be nonnegative and minimum cannot exceed maximum.");
+            || roomType.minimumRooms > roomType.maximumRooms
+            || roomType.minimumTreeDepth < 0) {
+            errorLog("Dungeon room-type limits and minimum tree depth must be nonnegative, and minimum cannot exceed maximum.");
             return false;
+        }
+        if (roomType.isRoot) {
+            if (rootRoomTypeIndex >= 0) {
+                errorLog("Dungeon room types define more than one root type.");
+                return false;
+            }
+            rootRoomTypeIndex = roomTypeIndex;
         }
         minimumGuaranteedRooms = minimumGuaranteedRooms
             + roomType.minimumRooms;
+    }
+    if (rootRoomTypeIndex < 0) {
+        errorLog("Dungeon room types do not define a root type.");
+        return false;
+    }
+    RoomType rootRoomType = g_dungeonRoomTypes[rootRoomTypeIndex];
+    if (rootRoomType.maximumRooms < 1 || rootRoomType.minimumTreeDepth != 0) {
+        errorLog("Dungeon root room type must allow a room at tree depth zero.");
+        return false;
     }
     if (minimumGuaranteedRooms > cells.size()) {
         errorLog("Guaranteed dungeon room counts exceed the available BSP rooms.");
@@ -478,51 +506,112 @@ bool beginWaveFunctionCollapseToBSPRooms(ref Cell[] cells) {
     }
 
     g_bspRoomTypeByRoom = new int(cells.size(), -1);
-    int guaranteedRoomsAssigned = 0;
+    int rootRoomIndex = xsRandInt(0, cells.size() - 1);
+    g_bspRoomTypeByRoom[rootRoomIndex] = rootRoomTypeIndex;
+    roomCounts[rootRoomTypeIndex] = 1;
+    if (initializeDungeonRoomGraph(g_bspRoomTypeByRoom) == false) {
+        return false;
+    }
+
+    int maximumTreeDepth = 0;
+    for (int roomIndex = 0; roomIndex < cells.size();
+         roomIndex = roomIndex + 1) {
+        int treeDepth = getDungeonRoomTreeDepth(roomIndex);
+        if (treeDepth > maximumTreeDepth) maximumTreeDepth = treeDepth;
+    }
+
+    int remainingGuaranteedRooms = 0;
     for (int roomTypeIndex = 0;
          roomTypeIndex < g_dungeonRoomTypes.size();
          roomTypeIndex = roomTypeIndex + 1) {
         RoomType roomType = g_dungeonRoomTypes[roomTypeIndex];
-        for (int guaranteedIndex = 0;
-             guaranteedIndex < roomType.minimumRooms;
-             guaranteedIndex = guaranteedIndex + 1) {
-            int availableRooms = cells.size() - guaranteedRoomsAssigned;
-            int roomChoice = xsRandInt(0, availableRooms - 1);
-            int assignedRoomIndex = -1;
-            for (int roomIndex = 0; roomIndex < cells.size();
-                 roomIndex = roomIndex + 1) {
-                if (g_bspRoomTypeByRoom[roomIndex] >= 0) continue;
-                if (roomChoice == 0) {
-                    assignedRoomIndex = roomIndex;
-                    break;
-                }
-                roomChoice = roomChoice - 1;
+        int remaining = roomType.minimumRooms - roomCounts[roomTypeIndex];
+        if (remaining < 0) remaining = 0;
+        guaranteedRoomsRemaining[roomTypeIndex] = remaining;
+        remainingGuaranteedRooms = remainingGuaranteedRooms + remaining;
+    }
+
+    while (remainingGuaranteedRooms > 0) {
+        int selectedRoomTypeIndex = -1;
+        int selectedMinimumDepth = -1;
+        for (int roomTypeIndex = 0;
+             roomTypeIndex < g_dungeonRoomTypes.size();
+             roomTypeIndex = roomTypeIndex + 1) {
+            if (guaranteedRoomsRemaining[roomTypeIndex] <= 0) continue;
+            RoomType roomType = g_dungeonRoomTypes[roomTypeIndex];
+            if (roomType.minimumTreeDepth > selectedMinimumDepth) {
+                selectedRoomTypeIndex = roomTypeIndex;
+                selectedMinimumDepth = roomType.minimumTreeDepth;
             }
-            if (assignedRoomIndex < 0) {
-                errorLog("Failed to assign a guaranteed dungeon room type.");
+        }
+        if (selectedRoomTypeIndex < 0) {
+            errorLog("Failed to select a guaranteed dungeon room type.");
+            return false;
+        }
+
+        int eligibleRoomCount = 0;
+        for (int roomIndex = 0; roomIndex < cells.size();
+             roomIndex = roomIndex + 1) {
+            if (g_bspRoomTypeByRoom[roomIndex] >= 0) continue;
+            if (getDungeonRoomTreeDepth(roomIndex) >= selectedMinimumDepth) {
+                eligibleRoomCount = eligibleRoomCount + 1;
+            }
+        }
+        if (eligibleRoomCount <= 0) {
+            errorLog("A dungeon room type minimum count cannot be met at its minimum tree depth.");
+            return false;
+        }
+
+        int roomChoice = xsRandInt(0, eligibleRoomCount - 1);
+        int assignedRoomIndex = -1;
+        for (int roomIndex = 0; roomIndex < cells.size();
+             roomIndex = roomIndex + 1) {
+            if (g_bspRoomTypeByRoom[roomIndex] >= 0) continue;
+            if (getDungeonRoomTreeDepth(roomIndex) < selectedMinimumDepth) {
+                continue;
+            }
+            if (roomChoice == 0) {
+                assignedRoomIndex = roomIndex;
+                break;
+            }
+            roomChoice = roomChoice - 1;
+        }
+        if (assignedRoomIndex < 0) {
+            errorLog("Failed to assign a guaranteed dungeon room type at a valid tree depth.");
+            return false;
+        }
+        g_bspRoomTypeByRoom[assignedRoomIndex] = selectedRoomTypeIndex;
+        roomCounts[selectedRoomTypeIndex] =
+            roomCounts[selectedRoomTypeIndex] + 1;
+        guaranteedRoomsRemaining[selectedRoomTypeIndex] =
+            guaranteedRoomsRemaining[selectedRoomTypeIndex] - 1;
+        remainingGuaranteedRooms = remainingGuaranteedRooms - 1;
+    }
+
+    for (int treeDepth = 0; treeDepth <= maximumTreeDepth;
+         treeDepth = treeDepth + 1) {
+        for (int roomIndex = 0; roomIndex < cells.size();
+             roomIndex = roomIndex + 1) {
+            if (g_bspRoomTypeByRoom[roomIndex] >= 0
+                || getDungeonRoomTreeDepth(roomIndex) != treeDepth) continue;
+            int roomTypeIndex = chooseDungeonRoomType(roomCounts, treeDepth);
+            if (roomTypeIndex < 0) {
+                errorLog("Dungeon room-type depth and maximum limits leave a room without an available type.");
                 return false;
             }
-            g_bspRoomTypeByRoom[assignedRoomIndex] = roomTypeIndex;
-            guaranteedRoomsAssigned = guaranteedRoomsAssigned + 1;
+            g_bspRoomTypeByRoom[roomIndex] = roomTypeIndex;
             roomCounts[roomTypeIndex] = roomCounts[roomTypeIndex] + 1;
         }
     }
 
     for (int roomIndex = 0; roomIndex < cells.size();
          roomIndex = roomIndex + 1) {
-        if (g_bspRoomTypeByRoom[roomIndex] >= 0) continue;
-        int roomTypeIndex = chooseDungeonRoomType(roomCounts);
-        if (roomTypeIndex < 0) {
-            errorLog("Dungeon room-type maximums leave rooms without an available type.");
+        if (setDungeonRoomTypeIndex(
+                roomIndex, g_bspRoomTypeByRoom[roomIndex]) == false) {
             return false;
         }
-        g_bspRoomTypeByRoom[roomIndex] = roomTypeIndex;
-        roomCounts[roomTypeIndex] = roomCounts[roomTypeIndex] + 1;
     }
 
-    if (initializeDungeonRoomGraph(g_bspRoomTypeByRoom) == false) {
-        return false;
-    }
     g_bspTileRoomIndex = 0;
     g_bspTileGenerationComplete = cells.size() == 0;
     return true;

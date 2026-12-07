@@ -3,16 +3,19 @@ class RoomType {
     int minimumRooms = 0;
     int maximumRooms = cMaxInt;
     bool isRoot = false;
+    int minimumTreeDepth = 0;
     Tile[] tileTypes = default;
 
     void configure(int roomWeight = 0,
                    int minRooms = 0,
                    int maxRooms = cMaxInt,
-                   bool rootRoom = false) {
+                   bool rootRoom = false,
+                   int minTreeDepth = 0) {
         weight = roomWeight;
         minimumRooms = minRooms;
         maximumRooms = maxRooms;
         isRoot = rootRoom;
+        minimumTreeDepth = minTreeDepth;
     }
 
     void setTileTypes(ref Tile[] roomTileTypes) {
@@ -176,6 +179,18 @@ int getDungeonRoomTypeIndex(int roomIndex = -1) {
     }
     DungeonRoom room = g_dungeonRooms[roomIndex];
     return room.roomTypeIndex;
+}
+
+bool setDungeonRoomTypeIndex(int roomIndex = -1, int roomTypeIndex = -1) {
+    if (roomIndex < 0 || roomIndex >= g_dungeonRooms.size()
+        || roomTypeIndex < 0) {
+        errorLog("Cannot set the type for an invalid dungeon room.");
+        return false;
+    }
+    DungeonRoom room = g_dungeonRooms[roomIndex];
+    room.roomTypeIndex = roomTypeIndex;
+    g_dungeonRooms[roomIndex] = room;
+    return true;
 }
 
 int getDungeonRoomParentIndex(int roomIndex = -1) {
