@@ -46,6 +46,8 @@ void applyForAllZombies(int p = -1, int zombieType = -1){
     trProtoUnitSetFlag(p, kbProtoUnitGetName(zombieType), "KnockoutDeath", false);
     trModifyProtounitResource(kbProtoUnitGetName(zombieType), "Gold", p, cXSPUResourceEffectKillReward, trashZombieKillRewardGold, cXSRelativityAssign);
     trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "Pickup", false);
+    trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "Build", false);
+    trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "Repair", false);
 }
 
 void setupTrainableZombies(int p = -1, ref TrainableUnitData[] trainables, float scaleFactor = 1.0) {
@@ -157,6 +159,7 @@ void setupZombiesPost(){
             trModifyProtounitResource(kbProtoUnitGetName(zombieType), "Gold", p, cXSPUResourceEffectKillReward, cNumberPlayers, cXSRelativityAssign);
             trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
             trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "Pickup", true);
+            trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "Build", true);
             trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidBloodPactTarget), false);
         }
 
@@ -211,7 +214,7 @@ void setupZombiesPost(){
             godPower.redefineGodPower(p);
         }
 
-        // addZombieAutoAttackSkill(p);
+        addZombieAutoAttackSkill(p);
 
     }
 }

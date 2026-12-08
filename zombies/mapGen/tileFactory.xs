@@ -34,15 +34,15 @@ void initializeDungeonRoomTypes() {
 
     Tile[] vaultTiles = createVaultTileTypes();
     g_dungeonRoomTypes.add(createDungeonRoomType(
-        vaultTiles, 16, 0, 1, false, 1));
+        vaultTiles, 16, 0, 1, false, 2));
 
     Tile[] obsidianTiles = createObsidianTileTypes();
     g_dungeonRoomTypes.add(createDungeonRoomType(
-        obsidianTiles, 16, 0, 1, false, 1));
+        obsidianTiles, 16, 0, 1, false, 2));
 
     Tile[] swampTiles = createSwampTileTypes();
     g_dungeonRoomTypes.add(createDungeonRoomType(
-        swampTiles, 16, 0, 2, false, 1));
+        swampTiles, 16, 0, 2, false, 2));
 }
 
 int chooseDungeonRoomType(ref int[] roomCounts, int treeDepth = 0) {

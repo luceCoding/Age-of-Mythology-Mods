@@ -9,6 +9,7 @@ int addMutateToHeroCommand(int p = -1, int row = 0, int col = 0, float cost = 0.
             selectSingle(playerId);
             int heroType = g_playerCurrentHeroType[p];
             trUnitMutate(kbProtoUnitGetName(heroType), false);
+            playSoundForPlayer(p, "BirthMilitary", SOUND_SET);
         });
     if (plantType == -1) {
         return -1;
@@ -28,6 +29,7 @@ int addMutateToVillagerCommand(int p = -1, int row = 0, int col = 0, float cost 
             int playerId = g_playerIds[p];
             selectSingle(playerId);
             trUnitMutate(kbProtoUnitGetName(cUnitTypeVillagerAtlanteanHero), false);
+            playSoundForPlayer(p, "BirthVillager", SOUND_SET);
         });
     if (plantType == -1) {
         return -1;
@@ -97,6 +99,8 @@ void initializeHeroSkillTree() {
                 }
                 selectSingle(g_playerIds[p]);
                 trUnitMutate(kbProtoUnitGetName(heroType), false);
+                trUnitApplyEffectProtoUnit(cOnHitEffectAttach, 5.0, p, kbProtoUnitGetName(cUnitTypeVFXLastStand));
+                playSoundForPlayer(p, "BirthHero", SOUND_SET);
             }
         );
         if (nodeId == -1) {

@@ -42,6 +42,7 @@ void increaseCommandCost(int unitId = -1, float increment = 1.0) {
     int newCost = g_unitTypeToCostHashMap.get(key) + increment;
     g_unitTypeToCostHashMap.put(key, newCost);
     trModifyProtounitResource(kbProtoUnitGetName(protoId), "Gold", p, cXSPUResourceEffectCost, newCost, cXSRelativityAssign);
+    playSoundForPlayer(p, "ResearchComplete", SOUND_SET);
 }
 
 void applyActionUpgradeToAllHumanBuildings(int unitId = -1, int actionEffect = cXSActionEffectDamagePierce, float delta = 1.0, int relativity = cXSRelativityAbsolute) {
@@ -585,6 +586,8 @@ void addNobleHutCommands(int p = -1) {
         [](int unitId = -1) -> void {
             int p = kbUnitGetPlayerID(unitId);
             trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeNoblesHut), p, kbProtoUnitGetName(kbUnitGetProtoUnitID(unitId)));
+            playSoundForPlayer(p, "ResearchComplete", SOUND_SET);
+
             for (int i = 0; i < g_zombieOverlordUnitTypes.size(); i++) {
                 int zombieType = g_zombieOverlordUnitTypes[i];
                 trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectPopCapAddition, 20.0, cXSRelativityAbsolute);
@@ -600,6 +603,8 @@ void addNobleHutCommands(int p = -1) {
         [](int unitId = -1) -> void {
             int p = kbUnitGetPlayerID(unitId);
             trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeNoblesHut), p, kbProtoUnitGetName(kbUnitGetProtoUnitID(unitId)));
+            playSoundForPlayer(p, "ResearchComplete", SOUND_SET);
+
             for (int i = 0; i < g_trashZombieTypes.size(); i++){
                 int zombieType = g_trashZombieTypes[i];
                 trProtounitActionSpecialEffect(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectSnare, "All", -1, 3.0, 0.7);
@@ -645,6 +650,8 @@ void addNobleHutCommands(int p = -1) {
         [](int unitId = -1) -> void {
             int p = kbUnitGetPlayerID(unitId);
             trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeNoblesHut), p, kbProtoUnitGetName(kbUnitGetProtoUnitID(unitId)));
+            playSoundForPlayer(p, "ResearchComplete", SOUND_SET);
+
             for (int i = 0; i < g_trashZombieTypes.size(); i++){
                 int zombieType = g_trashZombieTypes[i];
                 trProtounitActionSpecialEffectProtoUnit(kbProtoUnitGetName(zombieType), "HandAttack", p, cOnHitEffectReincarnation, "All", kbProtoUnitGetName(cUnitTypeMinionReincarnated), 1.0, 0.0);
@@ -690,6 +697,8 @@ void addNobleHutCommands(int p = -1) {
         [](int unitId = -1) -> void {
             int p = kbUnitGetPlayerID(unitId);
             trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeNoblesHut), p, kbProtoUnitGetName(kbUnitGetProtoUnitID(unitId)));
+            playSoundForPlayer(p, "ResearchComplete", SOUND_SET);
+
             for (int i = 0; i < g_trashZombieTypes.size(); i++){
                 int zombieType = g_trashZombieTypes[i];
                 trProtounitModifySpawnData(kbProtoUnitGetName(zombieType), p, kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), cSpawnEventTypeDead, 1.0, cXSRelativityAbsolute, -1.0, -1.0);
@@ -729,6 +738,8 @@ void addNobleHutCommands(int p = -1) {
         [](int unitId = -1) -> void {
             int p = kbUnitGetPlayerID(unitId);
             trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeNoblesHut), p, kbProtoUnitGetName(kbUnitGetProtoUnitID(unitId)));
+            playSoundForPlayer(p, "ResearchComplete", SOUND_SET);
+
             trPlayerEnableTimeshift(p, true);
             trPlayerTimeshiftAddEntry(p, kbProtoUnitGetName(cUnitTypeWellOfUrd), 0.5, 1.0);
             trPlayerTimeshiftAddEntry(p, kbProtoUnitGetName(cUnitTypeDwarvenArmory), 0.5, 1.0);
@@ -746,6 +757,8 @@ void addNobleHutCommands(int p = -1) {
             int plantType = kbUnitGetProtoUnitID(unitId);
             int p = kbUnitGetPlayerID(unitId);
             trProtounitRemoveTrain(kbProtoUnitGetName(cUnitTypeNoblesHut), p, kbProtoUnitGetName(kbUnitGetProtoUnitID(unitId)));
+            playSoundForPlayer(p, "ResearchComplete", SOUND_SET);
+
             g_OnCreationListener.deregisterAll(p, plantType);
             if (g_trashZombieTypes.size() == 0) {
                 errorLog("Cannot register Spirit Walk without trash zombie types.");
