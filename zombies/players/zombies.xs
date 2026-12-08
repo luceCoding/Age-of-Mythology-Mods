@@ -61,161 +61,166 @@ void setupTrainableZombies(int p = -1, ref TrainableUnitData[] trainables, float
     }
 }
 
+void setupZombiePlayerPost(int p = -1, float scaleFactor = 1.0) {
+    if (p < 1 || p >= cNumberPlayers || g_finalTeams[p] != 2) {
+        return;
+    }
+
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, cXSProtoEffectBuildPoints, 30.0, cXSRelativityAssign);
+    trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeWellOfUrd), "AbstractTemple", true);
+    trModifyProtounitUnitType(kbProtoUnitGetName(cUnitTypeWellOfUrd), "Unit", p, cXSPUUnitTypeEffectAddNotContainType, 0.0, cXSRelativityAssign);
+    trModifyProtounitUnitType(kbProtoUnitGetName(cUnitTypeWellOfUrd), "LogicalTypePickable", p, cXSPUUnitTypeEffectAddContainType, g_trashZombieTypes.size()-1, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, cXSProtoEffectMaxContained, g_trashZombieTypes.size()-1, cXSRelativityAssign);
+    trProtounitAddCommand(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, "Delete", 3, 5);
+    trProtoUnitSetFlag(p, kbProtoUnitGetName(cUnitTypeWellOfUrd), "Deleteable", true);
+    trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, "Tomb of the Dead",
+        "Periodically spawns zombies. Capture relics to upgrade the tomb. Gain an extra Tomb of the Dead every night.",
+        "Periodically spawns zombies. Capture relics to upgrade the tomb. Gain an extra Tomb of the Dead every night.");
+
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeDwarvenArmory), p, cXSProtoEffectBuildPoints, 60.0, cXSRelativityAssign);
+    trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeDwarvenArmory), p, "", "Used to purchase special zombies.", "Used to purchase special zombies.");
+
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMonumentToGods), p, cXSProtoEffectBuildPoints, 60.0, cXSRelativityAssign);
+    trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeMonumentToGods), p, "", "Used to purchase zombie god powers.", "Used to purchase zombie god powers.");
+
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNoblesHut), p, cXSProtoEffectBuildPoints, 60.0, cXSRelativityAssign);
+    trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "", "Used to purchase zombie upgrades.", "Used to purchase zombie upgrades.");
+    trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "Eject");
+    trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "SetGatherPoint");
+
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeOnmoraki), p, cXSProtoEffectHitpoints, 0.4, cXSRelativityPercent);
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNidhogg), p, cXSProtoEffectHitpoints, 0.2, cXSRelativityPercent);
+
+    trGodPowerRedefine(p, "MeteorSPC", "resources\egyptian\static_color\god_powers\meteor_icon.png", "Comet", "Rains down a single meteor. Does bonus damage to walls.");
+    trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", p, cXSActionEffectDamageDivine, 0, cXSRelativityAssign);
+    trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", p, cXSActionEffectDamageCrush, 580, cXSRelativityAssign);
+    trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallShort), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
+    trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallMedium), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
+    trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallLong), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
+    trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallGate), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
+    trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeWall), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
+    trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeWall2), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
+    trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeWall3), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
+
+    trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), "SelfDestructAttack", p, cXSActionEffectDamageDivine, 10, cXSRelativityAssign);
+    trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), "SelfDestructAttack", kbUnitTypeGetName(cUnitTypeHero), p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
+
+    trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeCarnivora), "HandAttack", p, cXSActionEffectDamageCrush, 25, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeCarnivora), p, cXSProtoEffectArmorPierce, 0.9, cXSRelativityAssign);
+
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeInfestedDen), p, cXSProtoEffectLifespan, cMaxFloat, cXSRelativityAssign);
+
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMictlantecuhtli), p, cXSProtoEffectTrainPoints, 45.0, cXSRelativityAssign);
+
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNidhogg), p, cXSProtoEffectPopulationCount, 4.0, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNidhogg), p, cXSProtoEffectTrainPoints, 45.0, cXSRelativityAssign);
+
+    trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeMinion), p, "Zombie", "Brains!", "Brains!");
+    trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeTlacanexquimilliSPC), p, "Zombie", "More brains!", "More brains!");
+    trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeTartarianSpawn), p, "Zombie", "Smooth brains?!?!", "Smooth brains?!?!");
+    trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeTzitzimitl), p, "Zombie", "Smoother brains!", "Smoother brains!");
+    trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeMummy), p, "Zombie", "Smoothest brains!!!", "Smoothest brains!!!");
+
+    trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeShadeSPC), p, "Spirit Walker", "Cannot attack but can phase through walls", "Cannot attack but can phase through walls");
+    trProtoUnitMovementType(kbProtoUnitGetName(cUnitTypeShadeSPC), p, "air");
+    trProtoUnitActionSetEnabled(kbProtoUnitGetName(cUnitTypeShadeSPC), p, "HandAttack", false);
+    trProtoUnitSetFlag(p, kbProtoUnitGetName(cUnitTypeShadeSPC), "Invulnerable", false);
+    trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeShadeSPC), kbUnitTypeGetName(cUnitTypeLogicalTypeHandUnitsAutoAttack), true);
+    trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeShadeSPC), kbUnitTypeGetName(cUnitTypeLogicalTypeRangedUnitsAutoAttack), true);
+    trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeShadeSPC), kbUnitTypeGetName(cUnitTypeLogicalTypeHandUnitsAttack), true);
+    trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeShadeSPC), kbUnitTypeGetName(cUnitTypeLogicalTypeRangedUnitsAttack), true);
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectHitpoints, g_baseT1ZombieHP / 2, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectArmorHack, 0.2, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectArmorPierce, 0.2, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectUnitRegenRate, -1.0, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectSpeed, 2.0, cXSRelativityAssign);
+
+    for (int i = 0; i < g_zombieOverlordUnitTypes.size(); i++) {
+        int zombieType = g_zombieOverlordUnitTypes[i];
+
+        applyForAllZombies(p, zombieType);
+
+        trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectPopCapAddition, xsIntToFloat((xsIntToFloat(max(g_humanUnitCount, 1)) / xsIntToFloat(g_zombieUnitCount)) * 30.0), cXSRelativityAssign);
+        trProtounitModifySpawnData(kbProtoUnitGetName(zombieType), p, kbProtoUnitGetName(cUnitTypeCinematicBlockSpawnPoint), 0, 1.0, cXSRelativityAssign, -1, -1);
+        trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectHitpoints, g_humanUnitCount+1, cXSRelativityPercent);
+        trModifyProtounitAction(kbProtoUnitGetName(zombieType), "RangedAttack", p, cXSActionEffectRange, 10.0, cXSRelativityAssign);
+        trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "RangedAttackMyth", false);
+        trModifyProtounitResource(kbProtoUnitGetName(zombieType), "Gold", p, cXSPUResourceEffectKillReward, cNumberPlayers, cXSRelativityAssign);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
+        trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "Pickup", true);
+        trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidBloodPactTarget), false);
+    }
+    for (int i = 0; i < g_zombieOverlordUnitTypes.size(); i++) {
+        int zombieType = g_zombieOverlordUnitTypes[i];
+        addTrainBuilding(kbProtoUnitGetName(zombieType), cUnitTypeWellOfUrd, p, 0, 2, 0);
+        addTrainBuilding(kbProtoUnitGetName(zombieType), cUnitTypeDwarvenArmory, p, 0, 3, 1);
+        addTrainBuilding(kbProtoUnitGetName(zombieType), cUnitTypeMonumentToGods, p, 0, 4, 1);
+        addTrainBuilding(kbProtoUnitGetName(zombieType), cUnitTypeNoblesHut, p, 0, 5, 1);
+        trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "Build", true);
+    }
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAssign);
+    trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNoblesHut), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAssign);
+
+    float hp = g_baseT1ZombieHP;
+    float attack = g_baseT1ZombieAttack;
+    float hackArmor = g_baseT1ZombieHackArmor;
+    float pierceArmor = g_baseT1ZombiePierceArmor;
+
+    for (int i = 0; i < g_trashZombieTypes.size(); i++) {
+        int zombieType = g_trashZombieTypes[i];
+        trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectHitpoints, hp, cXSRelativityAssign);
+        trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectArmorHack, hackArmor, cXSRelativityAssign);
+        trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectArmorPierce, pierceArmor, cXSRelativityAssign);
+
+        trModifyProtounitAction(kbProtoUnitGetName(zombieType), "HandAttack", p, cXSActionEffectDamageHack, attack, cXSRelativityAssign);
+        trModifyProtounitAction(kbProtoUnitGetName(zombieType), "RangedAttack", p, cXSActionEffectDamagePierce, attack, cXSRelativityAssign);
+        hp = hp * 1.2;
+        attack = attack * 1.2;
+
+        trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectPopulationCount, 0, cXSRelativityAssign);
+        trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectLifespan, cMaxFloat, cXSRelativityAssign);
+        trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectHitpoints, scaleFactor, cXSRelativityPercent);
+        trModifyProtounitAction(kbProtoUnitGetName(zombieType), "HandAttack", p, cXSActionEffectDamageCrush, i * 2, cXSRelativityAssign);
+        trModifyProtounitAction(kbProtoUnitGetName(zombieType), "RangedAttack", p, cXSActionEffectDamageCrush, i * 2, cXSRelativityAssign);
+        applyForAllZombies(p, zombieType);
+    }
+
+    setupTrainableZombies(p, g_zombieT1Trainables, scaleFactor);
+    setupTrainableZombies(p, g_zombieT2Trainables, scaleFactor);
+    setupTrainableZombies(p, g_zombieT3Trainables, scaleFactor);
+    setupTrainableZombies(p, g_zombieT4Trainables, scaleFactor);
+    for (int i = 0; i < g_otherZombieTypes.size(); i++) {
+        int zombieType = g_otherZombieTypes[i];
+        trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectHitpoints, scaleFactor, cXSRelativityPercent);
+        applyForAllZombies(p, zombieType);
+    }
+
+    for (int i = 0; i < g_zombieT1GodPowers.size(); i++) {
+        GodPowerData godPower = g_zombieT1GodPowers[i];
+        godPower.redefineGodPower(p);
+    }
+    for (int i = 0; i < g_zombieT2GodPowers.size(); i++) {
+        GodPowerData godPower = g_zombieT2GodPowers[i];
+        godPower.redefineGodPower(p);
+    }
+    for (int i = 0; i < g_zombieT3GodPowers.size(); i++) {
+        GodPowerData godPower = g_zombieT3GodPowers[i];
+        godPower.redefineGodPower(p);
+    }
+    for (int i = 0; i < g_zombieT4GodPowers.size(); i++) {
+        GodPowerData godPower = g_zombieT4GodPowers[i];
+        godPower.redefineGodPower(p);
+    }
+
+    addZombieAutoAttackSkill(p);
+}
+
 void setupZombiesPost(){
-
     float scaleFactor = g_director.getTeamSizeScale(g_zombieUnitCount, g_humanUnitCount);
-
     for (int p = 1; p <= cNumberPlayers-1; p++){
-
-        if (g_finalTeams[p] != 2) { continue; }
-
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, cXSProtoEffectBuildPoints, 30.0, cXSRelativityAssign);
-        trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeWellOfUrd), "AbstractTemple", true);
-        trModifyProtounitUnitType(kbProtoUnitGetName(cUnitTypeWellOfUrd), "Unit", p, cXSPUUnitTypeEffectAddNotContainType, 0.0, cXSRelativityAssign);
-        trModifyProtounitUnitType(kbProtoUnitGetName(cUnitTypeWellOfUrd), "LogicalTypePickable", p, cXSPUUnitTypeEffectAddContainType, g_trashZombieTypes.size()-1, cXSRelativityAssign);
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, cXSProtoEffectMaxContained, g_trashZombieTypes.size()-1, cXSRelativityAssign);
-        trProtounitAddCommand(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, "Delete", 3, 5);
-        trProtoUnitSetFlag(p, kbProtoUnitGetName(cUnitTypeWellOfUrd), "Deleteable", true);
-        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, "Tomb of the Dead",
-            "Periodically spawns zombies. Capture relics to upgrade the tomb. Gain an extra Tomb of the Dead every night.",
-            "Periodically spawns zombies. Capture relics to upgrade the tomb. Gain an extra Tomb of the Dead every night.");
-
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeDwarvenArmory), p, cXSProtoEffectBuildPoints, 60.0, cXSRelativityAssign);
-        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeDwarvenArmory), p, "", "Used to purchase special zombies.", "Used to purchase special zombies.");
-
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMonumentToGods), p, cXSProtoEffectBuildPoints, 60.0, cXSRelativityAssign);
-        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeMonumentToGods), p, "", "Used to purchase zombie god powers.", "Used to purchase zombie god powers.");
-
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNoblesHut), p, cXSProtoEffectBuildPoints, 60.0, cXSRelativityAssign);
-        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "", "Used to purchase zombie upgrades.", "Used to purchase zombie upgrades.");
-        trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "Eject");
-        trProtounitRemoveCommand(kbProtoUnitGetName(cUnitTypeNoblesHut), p, "SetGatherPoint");
-
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeOnmoraki), p, cXSProtoEffectHitpoints, 0.4, cXSRelativityPercent);
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNidhogg), p, cXSProtoEffectHitpoints, 0.2, cXSRelativityPercent);
-
-        trGodPowerRedefine(p, "MeteorSPC", "resources\egyptian\static_color\god_powers\meteor_icon.png", "Comet", "Rains down a single meteor. Does bonus damage to walls.");
-        trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", p, cXSActionEffectDamageDivine, 0, cXSRelativityAssign);
-        trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", p, cXSActionEffectDamageCrush, 580, cXSRelativityAssign);
-        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallShort), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
-        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallMedium), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
-        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallLong), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
-        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cUnitTypeWallGate), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
-        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeWall), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
-        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeWall2), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
-        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeMeteorSPC), "HandAttack", kbUnitTypeGetName(cDefaultcUnitTypeWall3), p, cXSActionProtoEffectDamageBonus, 2.5, cXSRelativityAssign);
-
-        trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), "SelfDestructAttack", p, cXSActionEffectDamageDivine, 10, cXSRelativityAssign);
-        trModifyProtounitActionUnitType(kbProtoUnitGetName(cUnitTypeArgusAcidBlobDamage), "SelfDestructAttack", kbUnitTypeGetName(cUnitTypeHero), p, cXSActionProtoEffectDamageBonus, 1.0, cXSRelativityAssign);
-
-        trModifyProtounitAction(kbProtoUnitGetName(cUnitTypeCarnivora), "HandAttack", p, cXSActionEffectDamageCrush, 25, cXSRelativityAssign);
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeCarnivora), p, cXSProtoEffectArmorPierce, 0.9, cXSRelativityAssign);
-
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeInfestedDen), p, cXSProtoEffectLifespan, cMaxFloat, cXSRelativityAssign);
-
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeMictlantecuhtli), p, cXSProtoEffectTrainPoints, 45.0, cXSRelativityAssign);
-
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNidhogg), p, cXSProtoEffectPopulationCount, 4.0, cXSRelativityAssign);
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNidhogg), p, cXSProtoEffectTrainPoints, 45.0, cXSRelativityAssign);
-
-        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeMinion), p, "Zombie", "Brains!", "Brains!");
-        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeTlacanexquimilliSPC), p, "Zombie", "More brains!", "More brains!");
-        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeTartarianSpawn), p, "Zombie", "Smooth brains?!?!", "Smooth brains?!?!");
-        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeTzitzimitl), p, "Zombie", "Smoother brains!", "Smoother brains!");
-        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeMummy), p, "Zombie", "Smoothest brains!!!", "Smoothest brains!!!");
-
-        trProtoUnitChangeName(kbProtoUnitGetName(cUnitTypeShadeSPC), p, "Spirit Walker", "Cannot attack but can phase through walls", "Cannot attack but can phase through walls");
-        trProtoUnitMovementType(kbProtoUnitGetName(cUnitTypeShadeSPC), p, "air");
-        trProtoUnitActionSetEnabled(kbProtoUnitGetName(cUnitTypeShadeSPC), p, "HandAttack", false);
-        trProtoUnitSetFlag(p, kbProtoUnitGetName(cUnitTypeShadeSPC), "Invulnerable", false);
-        trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeShadeSPC), kbUnitTypeGetName(cUnitTypeLogicalTypeHandUnitsAutoAttack), true);
-        trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeShadeSPC), kbUnitTypeGetName(cUnitTypeLogicalTypeRangedUnitsAutoAttack), true);
-        trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeShadeSPC), kbUnitTypeGetName(cUnitTypeLogicalTypeHandUnitsAttack), true);
-        trProtoUnitSetUnitType(p, kbProtoUnitGetName(cUnitTypeShadeSPC), kbUnitTypeGetName(cUnitTypeLogicalTypeRangedUnitsAttack), true);
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectHitpoints, g_baseT1ZombieHP / 2, cXSRelativityAssign);
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectArmorHack, 0.2, cXSRelativityAssign);
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectArmorPierce, 0.2, cXSRelativityAssign);
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectUnitRegenRate, -1.0, cXSRelativityAssign);
-        trModifyProtounitData(kbProtoUnitGetName(cUnitTypeShadeSPC), p, cXSProtoEffectSpeed, 2.0, cXSRelativityAssign);
-
-        for (int i = 0; i < g_zombieOverlordUnitTypes.size(); i++) {
-            int zombieType = g_zombieOverlordUnitTypes[i];
-
-            applyForAllZombies(p, zombieType);
-
-            addTrainBuilding(kbProtoUnitGetName(zombieType), cUnitTypeWellOfUrd, p, 0, 2, 0);
-            addTrainBuilding(kbProtoUnitGetName(zombieType), cUnitTypeDwarvenArmory, p, 0, 3, 1);
-            addTrainBuilding(kbProtoUnitGetName(zombieType), cUnitTypeMonumentToGods, p, 0, 4, 1);
-            addTrainBuilding(kbProtoUnitGetName(zombieType), cUnitTypeNoblesHut, p, 0, 5, 1);
-
-            trModifyProtounitData(kbProtoUnitGetName(cUnitTypeWellOfUrd), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAssign);
-            trModifyProtounitData(kbProtoUnitGetName(cUnitTypeNoblesHut), p, cXSProtoEffectBuildLimit, 1, cXSRelativityAssign);
-
-            trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectPopCapAddition, xsIntToFloat((xsIntToFloat(max(g_humanUnitCount, 1)) / xsIntToFloat(g_zombieUnitCount)) * 30.0), cXSRelativityAssign);
-            trProtounitModifySpawnData(kbProtoUnitGetName(zombieType), p, kbProtoUnitGetName(cUnitTypeCinematicBlockSpawnPoint), 0, 1.0, cXSRelativityAssign, -1, -1);
-            trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectHitpoints, g_humanUnitCount+1, cXSRelativityPercent);
-            trModifyProtounitAction(kbProtoUnitGetName(zombieType), "RangedAttack", p, cXSActionEffectRange, 10.0, cXSRelativityAssign);
-            trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "RangedAttackMyth", false);
-            trModifyProtounitResource(kbProtoUnitGetName(zombieType), "Gold", p, cXSPUResourceEffectKillReward, cNumberPlayers, cXSRelativityAssign);
-            trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidShiftingSandsTarget), false);
-            trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "Pickup", true);
-            trProtoUnitActionSetEnabled(kbProtoUnitGetName(zombieType), p, "Build", true);
-            trProtoUnitSetUnitType(p, kbProtoUnitGetName(zombieType), kbUnitTypeGetName(cUnitTypeLogicalTypeValidBloodPactTarget), false);
+        if (g_finalTeams[p] == 2) {
+            setupZombiePlayerPost(p, scaleFactor);
         }
-
-        float hp = g_baseT1ZombieHP;
-        float attack = g_baseT1ZombieAttack;
-        float hackArmor = g_baseT1ZombieHackArmor;
-        float pierceArmor = g_baseT1ZombiePierceArmor;
-
-        for (int i = 0; i < g_trashZombieTypes.size(); i++) {
-            int zombieType = g_trashZombieTypes[i];
-            trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectHitpoints, hp, cXSRelativityAssign);
-            trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectArmorHack, hackArmor, cXSRelativityAssign);
-            trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectArmorPierce, pierceArmor, cXSRelativityAssign);
-
-            trModifyProtounitAction(kbProtoUnitGetName(zombieType), "HandAttack", p, cXSActionEffectDamageHack, attack, cXSRelativityAssign);
-            trModifyProtounitAction(kbProtoUnitGetName(zombieType), "RangedAttack", p, cXSActionEffectDamagePierce, attack, cXSRelativityAssign);
-            hp = hp * 1.2;
-            attack = attack * 1.2;
-
-            trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectPopulationCount, 0, cXSRelativityAssign);
-            trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectLifespan, cMaxFloat, cXSRelativityAssign);
-            trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectHitpoints, scaleFactor, cXSRelativityPercent);
-            trModifyProtounitAction(kbProtoUnitGetName(zombieType), "HandAttack", p, cXSActionEffectDamageCrush, i * 2, cXSRelativityAssign);
-            trModifyProtounitAction(kbProtoUnitGetName(zombieType), "RangedAttack", p, cXSActionEffectDamageCrush, i * 2, cXSRelativityAssign);
-            applyForAllZombies(p, zombieType);
-        }
-
-        setupTrainableZombies(p, g_zombieT1Trainables, scaleFactor);
-        setupTrainableZombies(p, g_zombieT2Trainables, scaleFactor);
-        setupTrainableZombies(p, g_zombieT3Trainables, scaleFactor);
-        setupTrainableZombies(p, g_zombieT4Trainables, scaleFactor);
-        for (int i = 0; i < g_otherZombieTypes.size(); i++) {
-            int zombieType = g_otherZombieTypes[i];
-            trModifyProtounitData(kbProtoUnitGetName(zombieType), p, cXSProtoEffectHitpoints, scaleFactor, cXSRelativityPercent);
-            applyForAllZombies(p, zombieType);
-        }
-
-        for (int i = 0; i < g_zombieT1GodPowers.size(); i++) {
-            GodPowerData godPower = g_zombieT1GodPowers[i];
-            godPower.redefineGodPower(p);
-        }
-        for (int i = 0; i < g_zombieT2GodPowers.size(); i++) {
-            GodPowerData godPower = g_zombieT2GodPowers[i];
-            godPower.redefineGodPower(p);
-        }
-        for (int i = 0; i < g_zombieT3GodPowers.size(); i++) {
-            GodPowerData godPower = g_zombieT3GodPowers[i];
-            godPower.redefineGodPower(p);
-        }
-        for (int i = 0; i < g_zombieT4GodPowers.size(); i++) {
-            GodPowerData godPower = g_zombieT4GodPowers[i];
-            godPower.redefineGodPower(p);
-        }
-
-        addZombieAutoAttackSkill(p);
-
     }
 }
 
@@ -468,20 +473,31 @@ void registerZombieRespawn(int player = -1){
     }
     g_OnCreationListener.register(player, cUnitTypeCinematicBlockSpawnPoint, true, [](int unitId = -1) -> void {
             int p = kbUnitGetPlayerID(unitId);
-            if (g_finalTeams[p] == 1){
-                if (countLivingHumanPlayers() == 0) {
-                    endGameTeamTwoWin();
-                    return;
-                }
-                trChatSend(0, kbPlayerGetName(p) + " has been defeated!\n" + toForwardSlash(displayCompensatedIcon(128, 128, "resources/egyptian/static_color/abilities/mummy_ability_icon.png")));
-                g_humanUnitCount = g_humanUnitCount - 1;
-                g_zombieUnitCount = g_zombieUnitCount + 1;
-                trPlayerKillAllGodPowers(p);
-            }
-            if (trPlayerIsDefeatedOrResigned(p)){
+            if (p < 1 || p >= g_finalTeams.size()) {
+                errorLog("Cannot handle zombie respawn for an invalid player.");
                 return;
             }
-            if (g_finalTeams[p] == 2) {
+            if (trPlayerIsDefeatedOrResigned(p)) {
+                return;
+            }
+            if (g_finalTeams[p] == 1){
+                trChatSend(0, kbPlayerGetName(p) + " has been infected!\n" + toForwardSlash(displayCompensatedIcon(128, 128, "resources/egyptian/static_color/abilities/mummy_ability_icon.png")));
+                g_humanUnitCount = g_humanUnitCount - 1;
+                g_zombieUnitCount = g_zombieUnitCount + 1;
+                trPlayerKillAllBuildings(p);
+                trPlayerKillAllGodPowers(p);
+                switchPlayerToZombieTeam(p);
+                int zombieLordId = createZombieLord(p, g_bspZombieSpawnLocation);
+                setupZombiePlayerPost(p, g_director.getTeamSizeScale(g_zombieUnitCount, g_humanUnitCount));
+                if (zombieLordId < 0) {
+                    errorLog("Failed to convert player " + p + " by spawning a zombie lord.");
+                }
+                if (countLivingHumanPlayers() == 0) {
+                    endGameTeamTwoWin();
+                }
+                playSound("aotg\barks\kronos\wt_vortex\AOTG_BARK_KRONOS_WORLD_TWIST_05.wav", SOUND_FN);
+            }
+            else{
                 spawnZombieLord(p, g_bspZombieSpawnLocation);
             }
         }
