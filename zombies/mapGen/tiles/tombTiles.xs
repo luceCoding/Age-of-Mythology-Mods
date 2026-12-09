@@ -4,9 +4,9 @@ Tile[] createTombTileTypes() {
     {
         Tile openTile;
         openTile.setUnits(
-            -1, -1, -1,
-            -1, cUnitTypeOsirisPieceBox, -1,
-            -1, -1, -1);
+            -2, -2, -2,
+            -2, cUnitTypeOsirisPieceBox, -2,
+            -2, -2, -2);
         openTile.setPassability(
             true, true, true,
             true, false, true,
@@ -20,7 +20,7 @@ Tile[] createTombTileTypes() {
     {
         Tile obeliskTile;
         obeliskTile.setUnits(
-            -1, -1, -1,
+            -2, -2, -2,
             cUnitTypeRugs, cUnitTypeRugs, cUnitTypeRugs,
             cUnitTypeRugs, cUnitTypeObeliskProp, cUnitTypeRugs);
         obeliskTile.setPassability(
@@ -41,9 +41,9 @@ Tile[] createTombTileTypes() {
     {
         Tile rugTile;
         rugTile.setUnits(
-            -1, -1, -1,
-            -1, cUnitTypeRugs, -1,
-            -1, -1, -1);
+            -2, -2, -2,
+            -2, cUnitTypeRugs, -2,
+            -2, -2, -2);
         rugTile.setPassability(
             true, true, true,
             true, true, true,
@@ -62,9 +62,9 @@ Tile[] createTombTileTypes() {
     {
         Tile placeholderTile;
         placeholderTile.setUnits(
-            -1, -1, -1,
-            -1, -1, -1,
-            -1, cUnitTypeSpiderEgg, -1);
+            -2, -2, -2,
+            -2, -2, -2,
+            -2, cUnitTypeSpiderEgg, -2);
         placeholderTile.setPassability(
             true, true, true,
             true, true, true,
@@ -83,9 +83,9 @@ Tile[] createTombTileTypes() {
     {
         Tile tombTile;
         tombTile.setUnits(
-            -1, -1, -1,
-            -1, cUnitTypeYanFeifengTomb, -1,
-            -1, -1, -1);
+            -2, -2, -2,
+            -2, cUnitTypeYanFeifengTomb, -2,
+            -2, -2, -2);
         tombTile.setPassability(
             true, true, true,
             true, false, true,

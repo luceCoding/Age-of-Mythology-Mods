@@ -3,13 +3,13 @@ const int cSingleWallTileWeight = 128;
 const int cCornerWeight = 16;
 const int ctBoneWallTileWeight = 32;
 const int cCrossTileWeight = 32;
-const int cLargeOpenTileWeight = 32;
 const int cInteractableWeight = 32;
 const int cLootTileWeight = 32;
 const int cMiniBossTileWeight = 16;
 const int cEdgeTileWeight = 16;
 const int cTrapTileWeight = 8;
 const int cLargeWallTileWeight = 8;
+const int cPrisonTileWeight = 4;
 
 Tile[] createDungeonDefaultTileTypes() {
     Tile[] tileTypes = new Tile(0);
@@ -26,47 +26,15 @@ Tile[] createDungeonDefaultTileTypes() {
             true, true, true);
         openTile.setSocketsAndWeight(
             cSocketTypeAny, cSocketTypeAny, cSocketTypeAny, cSocketTypeAny,
-            cOpenTileWeight);
+            cOpenTileWeight + cLootTileWeight + cMiniBossTileWeight);
         tileTypes.add(openTile);
-    }
-
-    {
-        Tile lootTile;
-        lootTile.setUnits(
-            -1, -1, -1,
-            -1, lootPlaceholderType, -1,
-            -1, -1, -1);
-        lootTile.setPassability(
-            true, true, true,
-            true, true, true,
-            true, true, true);
-        lootTile.setSocketsAndWeight(
-            cSocketTypeAny, cSocketTypeAny, cSocketTypeAny, cSocketTypeAny,
-            cLootTileWeight);
-        tileTypes.add(lootTile);
-    }
-
-    {
-        Tile miniBossTile;
-        miniBossTile.setUnits(
-            -1, -1, -1,
-            -1, miniBossPlaceholderType, -1,
-            -1, -1, -1);
-        miniBossTile.setPassability(
-            true, true, true,
-            true, true, true,
-            true, true, true);
-        miniBossTile.setSocketsAndWeight(
-            cSocketTypeAny, cSocketTypeAny, cSocketTypeAny, cSocketTypeAny,
-            cMiniBossTileWeight);
-        tileTypes.add(miniBossTile);
     }
 
     {
         Tile trapTile;
         trapTile.setUnits(
             -1, -1, -1,
-            -1, lootPlaceholderType, -1,
+            -1, -1, -1,
             -1, cUnitTypeStatueChimera, -1);
         trapTile.setPassability(
             true, true, true,
@@ -100,7 +68,7 @@ Tile[] createDungeonDefaultTileTypes() {
         Tile edgeTile;
         edgeTile.setUnits(
             -1, -1, -1,
-            -1, lootPlaceholderType, -1,
+            -1, -1, -1,
             -1, cDefaultcUnitTypeWall, -1);
         edgeTile.setPassability(
             true, true, true,
@@ -109,76 +77,12 @@ Tile[] createDungeonDefaultTileTypes() {
         edgeTile.setSocketsAndWeight(
             cSocketTypeAny, cSocketTypeAny,
             cSocketWall, cSocketTypeAny, 
-            cEdgeTileWeight / 4);
+            (cEdgeTileWeight + cMiniBossTileWeight) / 4);
         tileTypes.add(edgeTile);
         for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
             Tile rotatedTile = rotateMapTileClockwise(edgeTile);
             tileTypes.add(rotatedTile);
             edgeTile = rotatedTile;
-        }
-    }
-
-    {
-        Tile miniBossEdgeTile;
-        miniBossEdgeTile.setUnits(
-            -1, -1, -1,
-            -1, miniBossPlaceholderType, -1,
-            -1, cDefaultcUnitTypeWall, -1);
-        miniBossEdgeTile.setPassability(
-            true, true, true,
-            true, true, true,
-            true, false, true);
-        miniBossEdgeTile.setSocketsAndWeight(
-            cSocketTypeAny, cSocketTypeAny,
-            cSocketWall, cSocketTypeAny, 
-            cMiniBossTileWeight / 4);
-        tileTypes.add(miniBossEdgeTile);
-        for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
-            Tile rotatedTile = rotateMapTileClockwise(miniBossEdgeTile);
-            tileTypes.add(rotatedTile);
-            miniBossEdgeTile = rotatedTile;
-        }
-    }
-
-    {
-        Tile lootTile;
-        lootTile.setUnits(
-            -1, -1, -1,
-            -1, -1, -1,
-            -1, lootPlaceholderType, -1);
-        lootTile.setPassability(
-            true, true, true,
-            true, true, true,
-            true, true, true);
-        lootTile.setSocketsAndWeight(
-            cSocketTypeAny, cSocketTypeAny, cSocketWall, cSocketTypeAny, 
-            cLootTileWeight / 4);
-        tileTypes.add(lootTile);
-        for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
-            Tile rotatedTile = rotateMapTileClockwise(lootTile);
-            tileTypes.add(rotatedTile);
-            lootTile = rotatedTile;
-        }
-    }
-
-    {
-        Tile miniBossTile;
-        miniBossTile.setUnits(
-            -1, -1, -1,
-            -1, -1, -1,
-            -1, miniBossPlaceholderType, -1);
-        miniBossTile.setPassability(
-            true, true, true,
-            true, true, true,
-            true, true, true);
-        miniBossTile.setSocketsAndWeight(
-            cSocketTypeAny, cSocketTypeAny, cSocketWall, cSocketTypeAny, 
-            cMiniBossTileWeight / 4);
-        tileTypes.add(miniBossTile);
-        for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
-            Tile rotatedTile = rotateMapTileClockwise(miniBossTile);
-            tileTypes.add(rotatedTile);
-            miniBossTile = rotatedTile;
         }
     }
 
@@ -199,6 +103,27 @@ Tile[] createDungeonDefaultTileTypes() {
         tileTypes.add(singleWallTile);
         Tile rotatedTile = rotateMapTileClockwise(singleWallTile);
         tileTypes.add(rotatedTile);
+    }
+
+    {
+        Tile diagonalWallTile;
+        diagonalWallTile.setUnits(
+            -1, -1, -1,
+            cDefaultcUnitTypeWall, -1, -1,
+            -1, cDefaultcUnitTypeWall, -1);
+        diagonalWallTile.setPassability(
+            true, true, true,
+            false, true, true,
+            true, false, false);
+        diagonalWallTile.setSocketsAndWeight(
+            cSocketTypeAny, cSocketTypeAny, cSocketTypeAny, cSocketWall,
+            cSingleWallTileWeight / 4);
+        tileTypes.add(diagonalWallTile);
+        for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
+            Tile rotatedTile = rotateMapTileClockwise(diagonalWallTile);
+            tileTypes.add(rotatedTile);
+            diagonalWallTile = rotatedTile;
+        }
     }
 
     {
@@ -223,7 +148,7 @@ Tile[] createDungeonDefaultTileTypes() {
         tBoneWallTile.setUnits(
             -1, -1, -1,
             cDefaultcUnitTypeWall, cDefaultcUnitTypeWall, cDefaultcUnitTypeWall,
-            lootPlaceholderType, cDefaultcUnitTypeWall, lootPlaceholderType);
+            -1, cDefaultcUnitTypeWall, -1);
         tBoneWallTile.setPassability(
             true, true, true,
             false, false, false,
@@ -231,7 +156,7 @@ Tile[] createDungeonDefaultTileTypes() {
         tBoneWallTile.setSocketsAndWeight(
             cSocketOpen, cSocketWall,
             cSocketWall, cSocketWall,
-            ctBoneWallTileWeight / 4);
+            (ctBoneWallTileWeight + cMiniBossTileWeight) / 4);
         tileTypes.add(tBoneWallTile);
         for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
             Tile rotatedTile = rotateMapTileClockwise(tBoneWallTile);
@@ -241,33 +166,11 @@ Tile[] createDungeonDefaultTileTypes() {
     }
 
     {
-        Tile tBoneWallMiniBossTile;
-        tBoneWallMiniBossTile.setUnits(
-            -1, -1, -1,
-            cDefaultcUnitTypeWall, cDefaultcUnitTypeWall, cDefaultcUnitTypeWall,
-            miniBossPlaceholderType, cDefaultcUnitTypeWall, miniBossPlaceholderType);
-        tBoneWallMiniBossTile.setPassability(
-            true, true, true,
-            false, false, false,
-            true, false, true);
-        tBoneWallMiniBossTile.setSocketsAndWeight(
-            cSocketOpen, cSocketWall,
-            cSocketWall, cSocketWall,
-            cMiniBossTileWeight / 4);
-        tileTypes.add(tBoneWallMiniBossTile);
-        for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
-            Tile rotatedTile = rotateMapTileClockwise(tBoneWallMiniBossTile);
-            tileTypes.add(rotatedTile);
-            tBoneWallMiniBossTile = rotatedTile;
-        }
-    }
-
-    {
         Tile cornerTile;
         cornerTile.setUnits(
             -1, -1, -1,
             -1, cDefaultcUnitTypeWall, cDefaultcUnitTypeWall,
-            -1, cDefaultcUnitTypeWall, lootPlaceholderType);
+            -1, cDefaultcUnitTypeWall, -1);
         cornerTile.setPassability(
             true, true, true,
             true, false, false,
@@ -275,51 +178,13 @@ Tile[] createDungeonDefaultTileTypes() {
         cornerTile.setSocketsAndWeight(
             cSocketOpen, cSocketWall,
             cSocketWall, cSocketOpen,
-            cCornerWeight / 4);
+            (cCornerWeight + cMiniBossTileWeight) / 4);
         tileTypes.add(cornerTile);
         for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
             Tile rotatedTile = rotateMapTileClockwise(cornerTile);
             tileTypes.add(rotatedTile);
             cornerTile = rotatedTile;
         }
-    }
-
-    {
-        Tile cornerMiniBossTile;
-        cornerMiniBossTile.setUnits(
-            -1, -1, -1,
-            -1, cDefaultcUnitTypeWall, cDefaultcUnitTypeWall,
-            -1, cDefaultcUnitTypeWall,  miniBossPlaceholderType);
-        cornerMiniBossTile.setPassability(
-            true, true, true,
-            true, false, false,
-            true, false, true);
-        cornerMiniBossTile.setSocketsAndWeight(
-            cSocketOpen, cSocketWall,
-            cSocketWall, cSocketOpen,
-            cMiniBossTileWeight / 4);
-        tileTypes.add(cornerMiniBossTile);
-        for (int rotation = 0; rotation < 3; rotation = rotation + 1) {
-            Tile rotatedTile = rotateMapTileClockwise(cornerMiniBossTile);
-            tileTypes.add(rotatedTile);
-            cornerMiniBossTile = rotatedTile;
-        }
-    }
-
-    {
-        Tile largeOpenTile;
-        largeOpenTile.setUnits(
-            -1, -1, -1,
-            -1, -1, -1,
-            -1, -1, -1);
-        largeOpenTile.setPassability(
-            true, true, true,
-            true, true, true,
-            true, true, true);
-        largeOpenTile.setSocketsAndWeight(
-            cSocketOpen, cSocketOpen, cSocketOpen, cSocketOpen,
-            cLargeOpenTileWeight);
-        tileTypes.add(largeOpenTile);
     }
 
     {
@@ -360,6 +225,48 @@ Tile[] createDungeonDefaultTileTypes() {
             tileTypes.add(rotatedTile);
             interactableTile = rotatedTile;
         }
+    }
+
+    {
+        Tile prisonTreasureTile;
+        prisonTreasureTile.setUnits(
+            -1, cUnitTypeWallJail, -1,
+            cUnitTypeWallJail, cUnitTypeOsirisPieceBox, cUnitTypeWallJail,
+            -1, cUnitTypeWallJail, -1);
+        prisonTreasureTile.setUnitRotation(3, 1);
+        prisonTreasureTile.setUnitRotation(5, 1);
+        prisonTreasureTile.setPassability(
+            true, true, true,
+            true, false, true,
+            true, true, true);
+        prisonTreasureTile.setSocketsAndWeight(
+            cSocketTypeAny, cSocketTypeAny,
+            cSocketTypeAny, cSocketTypeAny,
+            cPrisonTileWeight / 2);
+        tileTypes.add(prisonTreasureTile);
+        Tile rotatedTile = rotateMapTileClockwise(prisonTreasureTile);
+        tileTypes.add(rotatedTile);
+    }
+
+    {
+        Tile prisonShardTile;
+        prisonShardTile.setUnits(
+            -1, cUnitTypeWallJail, -1,
+            cUnitTypeWallJail, cUnitTypeObsidianShard, cUnitTypeWallJail,
+            -1, cUnitTypeWallJail, -1);
+        prisonShardTile.setUnitRotation(3, 1);
+        prisonShardTile.setUnitRotation(5, 1);
+        prisonShardTile.setPassability(
+            true, true, true,
+            true, false, true,
+            true, true, true);
+        prisonShardTile.setSocketsAndWeight(
+            cSocketTypeAny, cSocketTypeAny,
+            cSocketTypeAny, cSocketTypeAny,
+            cPrisonTileWeight / 2);
+        tileTypes.add(prisonShardTile);
+        Tile rotatedTile = rotateMapTileClockwise(prisonShardTile);
+        tileTypes.add(rotatedTile);
     }
 
     return tileTypes;

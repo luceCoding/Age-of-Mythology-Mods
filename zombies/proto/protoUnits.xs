@@ -126,6 +126,7 @@ void preModifyPlayerData(){
             if (p != cHumanAIPlayer){
                 trModifyProtounitData(kbProtoUnitGetName(g_humanInteractableTypes[i]), p, cXSProtoEffectMaxContained, 0.0, cXSRelativityAssign);
             }
+            trProtoUnitSetIcon(kbProtoUnitGetName(g_humanInteractableTypes[i]), p, "", "ui\minimap\minimap_village_center");
         }
     }
 
@@ -340,6 +341,8 @@ void preModifyPlayerData(){
     trProtoUnitSetUnitType(cHumanAIPlayer, kbProtoUnitGetName(cUnitTypeWallJail), kbUnitTypeGetName(cUnitTypeLogicalTypeHandUnitsAutoAttack), true);
     trProtoUnitSetUnitType(cHumanAIPlayer, kbProtoUnitGetName(cUnitTypeWallJail), kbUnitTypeGetName(cUnitTypeLogicalTypeRangedUnitsAutoAttack), true);
 
+    trProtoUnitSetIcon(kbProtoUnitGetName(cUnitTypeOsirisPieceBox), cHumanAIPlayer, "", "ui\minimap\minimap_highlighted_item");
+
     // Gaia Only
 
     trProtoUnitSetFlag(0, kbProtoUnitGetName(cUnitTypeDigPile), "Collideable", false);
@@ -398,6 +401,12 @@ void preModifyPlayerData(){
         }
     );
 
+    g_OnCreationListener.register(0, cUnitTypeObsidianShard, false, [](int unitId = -1) -> void {
+            selectSingle(unitId);
+            trUnitApplyEffectProtoUnit(cOnHitEffectAttach, cMaxFloat, 0, kbProtoUnitGetName(cUnitTypeMapObjective));
+        }
+    );
+
     trProtoUnitSetUnitType(0, kbProtoUnitGetName(cDefaultcUnitTypeWall), kbUnitTypeGetName(cUnitTypeLogicalTypeWitherable), true);
     trProtoUnitSetUnitType(0, kbProtoUnitGetName(cDefaultcUnitTypeWall2), kbUnitTypeGetName(cUnitTypeLogicalTypeWitherable), true);
     trProtoUnitSetUnitType(0, kbProtoUnitGetName(cDefaultcUnitTypeWall3), kbUnitTypeGetName(cUnitTypeLogicalTypeWitherable), true);
@@ -430,17 +439,6 @@ void preModifyPlayerData(){
                 vector v = kbUnitGetTruePosition(unitId);
                 trUnitCreate(kbProtoUnitGetName(cUnitTypeSpiderEgg), v.x, v.y, v.z, xsRandFloat(0, 359), 0, true);
             }
-        }
-    );
-
-    // Placeholder decorations
-    g_OnCreationListener.register(0, lootPlaceholderType, true, [](int unitId = -1) -> void {
-            vector v = kbUnitGetTruePosition(unitId);
-            float jitterMax = 1.0;
-            float jitterX = xsRandFloat(0, jitterMax);
-            float jitterZ = xsRandFloat(0, jitterMax);
-            int unitType = g_placeHolderUnitTypes[xsRandInt(0, g_placeHolderUnitTypes.size()-1)];
-            trUnitCreate(kbProtoUnitGetName(unitType), v.x, v.y, v.z, xsRandFloat(0, 359), 0, true);
         }
     );
 

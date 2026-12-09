@@ -8,6 +8,33 @@ class Tile {
     int bottomLeftUnit = -1;
     int bottomCenterUnit = -1;
     int bottomRightUnit = -1;
+    int topLeftUnitRotation = 0;
+    int topCenterUnitRotation = 0;
+    int topRightUnitRotation = 0;
+    int middleLeftUnitRotation = 0;
+    int centerUnitRotation = 0;
+    int middleRightUnitRotation = 0;
+    int bottomLeftUnitRotation = 0;
+    int bottomCenterUnitRotation = 0;
+    int bottomRightUnitRotation = 0;
+    float topLeftUnitOffsetX = 0.0;
+    float topLeftUnitOffsetZ = 0.0;
+    float topCenterUnitOffsetX = 0.0;
+    float topCenterUnitOffsetZ = 0.0;
+    float topRightUnitOffsetX = 0.0;
+    float topRightUnitOffsetZ = 0.0;
+    float middleLeftUnitOffsetX = 0.0;
+    float middleLeftUnitOffsetZ = 0.0;
+    float centerUnitOffsetX = 0.0;
+    float centerUnitOffsetZ = 0.0;
+    float middleRightUnitOffsetX = 0.0;
+    float middleRightUnitOffsetZ = 0.0;
+    float bottomLeftUnitOffsetX = 0.0;
+    float bottomLeftUnitOffsetZ = 0.0;
+    float bottomCenterUnitOffsetX = 0.0;
+    float bottomCenterUnitOffsetZ = 0.0;
+    float bottomRightUnitOffsetX = 0.0;
+    float bottomRightUnitOffsetZ = 0.0;
     int topLeftPlayer = 0;
     int topCenterPlayer = 0;
     int topRightPlayer = 0;
@@ -47,6 +74,98 @@ class Tile {
         bottomLeftUnit = bottomLeft;
         bottomCenterUnit = bottomCenter;
         bottomRightUnit = bottomRight;
+    }
+
+    void setUnitRotation(int position = 0, int rotationValue = 0) {
+        int normalizedRotation = rotationValue % 4;
+        if (position == 0) topLeftUnitRotation = normalizedRotation;
+        if (position == 1) topCenterUnitRotation = normalizedRotation;
+        if (position == 2) topRightUnitRotation = normalizedRotation;
+        if (position == 3) middleLeftUnitRotation = normalizedRotation;
+        if (position == 4) centerUnitRotation = normalizedRotation;
+        if (position == 5) middleRightUnitRotation = normalizedRotation;
+        if (position == 6) bottomLeftUnitRotation = normalizedRotation;
+        if (position == 7) bottomCenterUnitRotation = normalizedRotation;
+        if (position == 8) bottomRightUnitRotation = normalizedRotation;
+    }
+
+    int getUnitRotation(int position = 0) {
+        if (position == 0) return topLeftUnitRotation;
+        if (position == 1) return topCenterUnitRotation;
+        if (position == 2) return topRightUnitRotation;
+        if (position == 3) return middleLeftUnitRotation;
+        if (position == 4) return centerUnitRotation;
+        if (position == 5) return middleRightUnitRotation;
+        if (position == 6) return bottomLeftUnitRotation;
+        if (position == 7) return bottomCenterUnitRotation;
+        if (position == 8) return bottomRightUnitRotation;
+        return 0;
+    }
+
+    void setUnitOffset(int position = 0,
+                       float offsetX = 0.0, float offsetZ = 0.0) {
+        if (position == 0) {
+            topLeftUnitOffsetX = offsetX;
+            topLeftUnitOffsetZ = offsetZ;
+        }
+        if (position == 1) {
+            topCenterUnitOffsetX = offsetX;
+            topCenterUnitOffsetZ = offsetZ;
+        }
+        if (position == 2) {
+            topRightUnitOffsetX = offsetX;
+            topRightUnitOffsetZ = offsetZ;
+        }
+        if (position == 3) {
+            middleLeftUnitOffsetX = offsetX;
+            middleLeftUnitOffsetZ = offsetZ;
+        }
+        if (position == 4) {
+            centerUnitOffsetX = offsetX;
+            centerUnitOffsetZ = offsetZ;
+        }
+        if (position == 5) {
+            middleRightUnitOffsetX = offsetX;
+            middleRightUnitOffsetZ = offsetZ;
+        }
+        if (position == 6) {
+            bottomLeftUnitOffsetX = offsetX;
+            bottomLeftUnitOffsetZ = offsetZ;
+        }
+        if (position == 7) {
+            bottomCenterUnitOffsetX = offsetX;
+            bottomCenterUnitOffsetZ = offsetZ;
+        }
+        if (position == 8) {
+            bottomRightUnitOffsetX = offsetX;
+            bottomRightUnitOffsetZ = offsetZ;
+        }
+    }
+
+    float getUnitOffsetX(int position = 0) {
+        if (position == 0) return topLeftUnitOffsetX;
+        if (position == 1) return topCenterUnitOffsetX;
+        if (position == 2) return topRightUnitOffsetX;
+        if (position == 3) return middleLeftUnitOffsetX;
+        if (position == 4) return centerUnitOffsetX;
+        if (position == 5) return middleRightUnitOffsetX;
+        if (position == 6) return bottomLeftUnitOffsetX;
+        if (position == 7) return bottomCenterUnitOffsetX;
+        if (position == 8) return bottomRightUnitOffsetX;
+        return 0.0;
+    }
+
+    float getUnitOffsetZ(int position = 0) {
+        if (position == 0) return topLeftUnitOffsetZ;
+        if (position == 1) return topCenterUnitOffsetZ;
+        if (position == 2) return topRightUnitOffsetZ;
+        if (position == 3) return middleLeftUnitOffsetZ;
+        if (position == 4) return centerUnitOffsetZ;
+        if (position == 5) return middleRightUnitOffsetZ;
+        if (position == 6) return bottomLeftUnitOffsetZ;
+        if (position == 7) return bottomCenterUnitOffsetZ;
+        if (position == 8) return bottomRightUnitOffsetZ;
+        return 0.0;
     }
 
     void setPlayerUnit(int position = 0, int player = 0) {
@@ -147,6 +266,33 @@ Tile rotateMapTileClockwise(ref Tile source) {
         source.getUnitAt(6), source.getUnitAt(3), source.getUnitAt(0),
         source.getUnitAt(7), source.getUnitAt(4), source.getUnitAt(1),
         source.getUnitAt(8), source.getUnitAt(5), source.getUnitAt(2));
+    tile.setUnitRotation(0, source.getUnitRotation(6));
+    tile.setUnitRotation(1, source.getUnitRotation(3));
+    tile.setUnitRotation(2, source.getUnitRotation(0));
+    tile.setUnitRotation(3, source.getUnitRotation(7));
+    tile.setUnitRotation(4, source.getUnitRotation(4));
+    tile.setUnitRotation(5, source.getUnitRotation(1));
+    tile.setUnitRotation(6, source.getUnitRotation(8));
+    tile.setUnitRotation(7, source.getUnitRotation(5));
+    tile.setUnitRotation(8, source.getUnitRotation(2));
+    tile.setUnitOffset(
+        0, -source.getUnitOffsetZ(6), source.getUnitOffsetX(6));
+    tile.setUnitOffset(
+        1, -source.getUnitOffsetZ(3), source.getUnitOffsetX(3));
+    tile.setUnitOffset(
+        2, -source.getUnitOffsetZ(0), source.getUnitOffsetX(0));
+    tile.setUnitOffset(
+        3, -source.getUnitOffsetZ(7), source.getUnitOffsetX(7));
+    tile.setUnitOffset(
+        4, -source.getUnitOffsetZ(4), source.getUnitOffsetX(4));
+    tile.setUnitOffset(
+        5, -source.getUnitOffsetZ(1), source.getUnitOffsetX(1));
+    tile.setUnitOffset(
+        6, -source.getUnitOffsetZ(8), source.getUnitOffsetX(8));
+    tile.setUnitOffset(
+        7, -source.getUnitOffsetZ(5), source.getUnitOffsetX(5));
+    tile.setUnitOffset(
+        8, -source.getUnitOffsetZ(2), source.getUnitOffsetX(2));
     tile.setPlayerUnit(0, source.getPlayerUnitAt(6));
     tile.setPlayerUnit(1, source.getPlayerUnitAt(3));
     tile.setPlayerUnit(2, source.getPlayerUnitAt(0));

@@ -61,8 +61,8 @@ const float g_baseT1ZombiePierceArmor = 0.40;
 
 const int goldEvery20Seconds = 1;
 
-const int lootPlaceholderType = cUnitTypeCinematicBlockArea;
-const int miniBossPlaceholderType = cUnitTypeCinematicBlockWaypoint;
+const float minibossSpawnChance = 0.02;
+const float lootSpawnChance = 0.04;
 
 int[] g_humanInteractableTypes = default;
 int[] g_humanInteractableObjects = default;
@@ -70,7 +70,7 @@ int[] g_treasureChestObjects = default;
 int[] g_humanUnitTypes = default;
 int[] g_humanHeroTypes = default;
 int[] g_zombieOverlordUnitTypes = default;
-int[] g_placeHolderUnitTypes = default;
+int[] g_dungeonLootUnitTypes = default;
 int[] g_upgradeableHumanBuildings = default;
 int[] g_trashZombieTypes = default;
 
@@ -159,19 +159,19 @@ void initializeGlobals(){
     g_upgradeableHumanBuildings.add(cUnitTypeSentinel);
     g_upgradeableHumanBuildings.add(cUnitTypeToriiGate);
 
-    g_placeHolderUnitTypes.add(cUnitTypeDigPile);
-    g_placeHolderUnitTypes.add(cUnitTypeBonePileSmallWhite);
-    g_placeHolderUnitTypes.add(cUnitTypeBonePileMediumWhite);
-    g_placeHolderUnitTypes.add(cUnitTypeSpiderEgg);
-    g_placeHolderUnitTypes.add(cUnitTypeCracks);
-    g_placeHolderUnitTypes.add(cUnitTypeCocoon);
-    g_placeHolderUnitTypes.add(cUnitTypeTreeHades);
-    g_placeHolderUnitTypes.add(cUnitTypeObsidianShard);
-    // g_placeHolderUnitTypes.add(cUnitTypeCanopicJars);
-    g_placeHolderUnitTypes.add(cUnitTypeOsirisPieceBox);
-    g_placeHolderUnitTypes.add(cUnitTypeBuildingRubble1x1);
-    g_placeHolderUnitTypes.add(cUnitTypeBuildingRubble2x2);
-    g_placeHolderUnitTypes.add(cUnitTypeRunestone);
+    g_dungeonLootUnitTypes.add(cUnitTypeDigPile);
+    g_dungeonLootUnitTypes.add(cUnitTypeSpiderEgg);
+    g_dungeonLootUnitTypes.add(cUnitTypeCanopicJars);
+    g_dungeonLootUnitTypes.add(cUnitTypeBuildingRubble1x1);
+    g_dungeonLootUnitTypes.add(cUnitTypeBuildingRubble2x2);
+    g_dungeonLootUnitTypes.add(cUnitTypeRunestone);
+    g_dungeonLootUnitTypes.add(cUnitTypeBonePileSmallWhite);
+    g_dungeonLootUnitTypes.add(cUnitTypeBonePileMediumWhite);
+    g_dungeonLootUnitTypes.add(cUnitTypeCracks);
+    g_dungeonLootUnitTypes.add(cUnitTypeCocoon);
+    g_dungeonLootUnitTypes.add(cUnitTypeTreeHades);
+    g_dungeonLootUnitTypes.add(cUnitTypeObsidianShard);
+    g_dungeonLootUnitTypes.add(cUnitTypeOsirisPieceBox);
 
     g_miniBossUnitTypes.add(cUnitTypeSpiderEgg);
     g_miniBossUnitTypes.add(cUnitTypeSerpent);

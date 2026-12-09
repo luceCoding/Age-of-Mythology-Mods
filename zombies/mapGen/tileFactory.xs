@@ -95,9 +95,18 @@ void writeTileToMap(ref Map map, ref Tile tile,
 
         if (isReserved == false) {
             map.setPassableAt(x, z, tile.isPassableAt(position));
+            if (roomIndex >= 0) map.setRoomIndexAt(x, z, roomIndex);
+        }
+        if (unitType == -2) {
+            // Preserve empty cells that must not receive generated content.
+            map.setUnitAt(x, z, -2);
+            continue;
         }
         if (unitType < 0) continue;
-        map.setUnitAt(x, z, unitType, heading, tile.getPlayerUnitAt(position));
+        int unitHeading = (headingRotation + tile.getUnitRotation(position)) % 4;
+        map.setUnitAt(
+            x, z, unitType, unitHeading * 90, tile.getPlayerUnitAt(position),
+            tile.getUnitOffsetX(position), tile.getUnitOffsetZ(position));
         if (roomIndex >= 0) map.setRoomIndexAt(x, z, roomIndex);
     }
 }
